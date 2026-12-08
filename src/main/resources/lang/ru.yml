@@ -1,0 +1,191 @@
+bulk-confirm: "Удалить открытия всех игроков? /antixray forget all confirm"
+reveal-confirm: "Синтаксис /antixray reveal-all {player} confirm"
+last-world: "Отключение {world} выключит защиту на всём сервере. /antixray world {world} off confirm"
+see-usage: "Синтаксис /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Синтаксис /antixray world WORLD on|off"
+admin-denied: "Нужны права администратора."
+self-denied: "Для своего обзора требуется vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Установлен и <red>выключен</red>. Включить для всех: <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> ненадолго покажет вам настоящий мир). Сначала просчитайте мир: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Выключен: {reason}"
+protection-on: "<green>Анти-иксрей включён: под поверхностью игроки видят камень, пока не дойдут до пещер и комнат."
+protection-off: "<yellow>Анти-иксрей выключен: игроки снова видят обычный мир."
+is-off: "<red>Анти-иксрей на этом сервере выключен: {reason}"
+unknown-player: "<red>Неизвестный игрок или не в сети: {player}"
+unknown-world: "<red>Неизвестный мир: {world}"
+revealed-all: "<yellow>Для {player} всё открыто ({chunks} чанков отправлено заново). /antixray reset {player} снова маскирует."
+reset-done: "<green>{player} начинает заново ({chunks} чанков отправлено заново)."
+forget-done: "<green>Увиденное игроком {player} забыто: оно снова скрыто, пока он туда не доберётся."
+forget-all: "<green>Увиденные места забыты для {players} игроков."
+world-on: "<green>{world} защищён."
+world-off: "<yellow>{world} не защищён."
+see:
+  needs-player: "<red>С консоли укажите игрока: /antixray see ИГРОК [on|off|renew]"
+  others-need-admin: "<red>Чтобы переключить для другого игрока, нужно право vystormantixray.admin."
+  already-on: "<yellow>{player} уже получает настоящий мир."
+  already-off: "<yellow>{player} уже замаскирован, как все игроки."
+  "on": "<green>Теперь вы получаете настоящий мир (/antixray see). Он сам выключится через {minutes} мин., при выходе и при перезапуске. /antixray see off снова замаскирует вас."
+  on-no-limit: "<green>Теперь вы получаете настоящий мир (/antixray see). Он сам выключится при выходе и при перезапуске. /antixray see off снова замаскирует вас."
+  on-other: "<green>{player} теперь получает настоящий мир, не дольше {minutes} мин."
+  on-other-no-limit: "<green>{player} теперь получает настоящий мир, пока его не выключат, игрок не выйдет или сервер не перезапустится."
+  "off": "<yellow>Вы снова замаскированы, как все игроки."
+  off-other: "<yellow>{player} снова замаскирован."
+  expired: "<yellow>Настоящий мир закончился через {minutes} мин.; вы снова замаскированы. /antixray see включит его снова."
+  state-on: "<green>Вы получаете настоящий мир, осталось {minutes} мин. /antixray see off завершит."
+  state-on-no-limit: "<green>Вы получаете настоящий мир. /antixray see off завершит."
+  state-off: "<gray>Вы замаскированы, как все игроки. /antixray see на время покажет настоящий мир."
+  reminder: "<gold>Anti-Xray: вы видите настоящий мир · осталось {minutes} мин. · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: вы видите настоящий мир · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>включён для всех игроков"
+  "off": "<red>выключен ({reason})"
+  switched-off: "<yellow>выключен (главный переключатель; /antixray on включает)"
+  selftest: "<gray>Самопроверка: {result} · {platform}"
+  players: "<gray>Замаскированных игроков: <white>{masked}</white> из {online}"
+  chunks: "<gray>Замаскировано чанков: <white>{chunks}</white> · без съёмки (закрыто): {failClosed} · задержано {held}, истекло {timeouts} · сэкономлено байт {saved} · мкс на чанк (медиана/95 %) {micros}"
+  reveals: "<gray>Открыто: <white>{pairs}</white> частей комнат, {cells} блоков, {kb} КБ · копанием {digs} · помощь при застревании {rescues} · поздние исправления {corrections}"
+  world: "<gray>{world}: {state} · съёмки загруженных чанков {surveyed}/{loaded} · открытые клетки {cells} · анти-иксрей Paper {paper}"
+  protected: "защищён"
+  unprotected: "не защищён"
+  compat: "<yellow>Также на этом сервере: {notes}"
+  see: "<gray>Настоящий мир включён (/antixray see): <white>{players}"
+  memory: "<gray>Память увиденного: <white>{players}</white> игроков загружено, <white>{chunks}</white> чанков сохранено, <white>{hits}</white> чанков отправлено из памяти"
+  memory-off: "<gray>Память увиденного: выключена"
+menu:
+  hub: "В главное меню"
+  close: "Закрыть"
+  filter: "Фильтр по имени"
+  forget-question: "Забыть открытия игрока {player}?"
+  title: "Anti-Xray"
+  status: "Состояние"
+  switches: "Переключатель"
+  worlds: "Защищённые миры"
+  chest-on: "<green>Анти-иксрей: ВКЛ (нажмите, чтобы выключить)"
+  chest-off: "<red>Анти-иксрей: ВЫКЛ (нажмите, чтобы включить)"
+  see: "Я вижу настоящий мир"
+  see-off: "Выкл.: вы замаскированы, как все игроки"
+  see-on: "Вкл., осталось {minutes} мин."
+  see-on-no-limit: "Вкл., пока вы не выключите или не выйдете"
+  chest-see-on: "<gold>Настоящий мир: ВКЛ. для вас (нажмите, чтобы завершить)"
+  chest-see-off: "<gray>Настоящий мир: выкл. (нажмите: посмотреть на время)"
+  players: "Игроки"
+  players-desc: "Каждый игрок онлайн: замаскирован или нет, настоящий мир, исправления"
+  players-title: "Anti-Xray: игроки"
+  players-none: "Нет подходящих игроков в сети."
+  players-pick: "Выберите игрока."
+  players-actions: "Для этого игрока"
+  players-masked: "замаскирован"
+  players-revealed: "всё открыто (исправление)"
+  players-real: "настоящий мир"
+  players-seeing: "видит настоящий мир"
+  players-see: "Настоящий мир"
+  players-see-desc: "Этот игрок на время получает настоящий мир (записывается в журнал; заканчивается при выходе, перезапуске или по лимиту времени)"
+  players-chest-see-on: "<gold>Настоящий мир: ВКЛ. для {player} (нажмите, чтобы завершить)"
+  players-chest-see-off: "<gray>Настоящий мир: выкл. (нажмите: показать {player})"
+  players-reveal: "Открыть всё"
+  players-reveal-desc: "Исправление: один раз отправляет этому игроку весь настоящий мир"
+  players-reveal-title: "Открыть всё?"
+  players-reveal-question: "{player} получает каждый блок вокруг себя как есть, до «Сбросить вид» или повторного входа. Только как исправление; записывается в журнал. Клиент может сохранить открытые блоки. /antixray reset {player}"
+  players-reveal-again: "<red>Нажмите ещё раз: открыть всё для {player}"
+  players-reset: "Сбросить вид"
+  players-reset-desc: "Маскирует этого игрока заново с нуля (его чанки отправляются снова)"
+  players-forget: "Забыть"
+  players-forget-desc: "Снова скрывает то, что этот игрок уже видел (пещеры, комнаты)"
+  players-memory: "Помнит {chunks} чанков ({cells} клеток)"
+  players-memory-off: "Память увиденного выключена"
+  players-selected: "Выбран"
+  players-click: "Нажмите: выбрать"
+  back: "Назад"
+switches:
+  protection: "Всё под поверхностью отправляется как камень, пока игроки туда не дойдут (главный переключатель)"
+  entities: "Мобы, предметы и игроки в недостигнутых местах не отправляются"
+  stuck-check: "Игроку, застрявшему в ложном камне, открываются блоки вокруг"
+  seen-memory: "Открытое игроком остаётся открытым для него (и после перезахода или перезапуска)"
+switch-names:
+  protection: "Анти-иксрей"
+  entities: "Скрывать существ под землёй"
+  stuck-check: "Помощь при застревании"
+  seen-memory: "Память увиденного"
+commands:
+  antixray:
+    description: "Анти-иксрей: состояние, переключатель, миры, исправления"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Подготовить выбранные миры вокруг точек появления"
+      status:
+        name: status
+        aliases: []
+        description: "Что сейчас делает анти-иксрей"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Включить анти-иксрей для всех игроков"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Выключить анти-иксрей"
+      see:
+        name: see
+        aliases: []
+        description: "Самому на время видеть настоящий мир (on/off) или переключить для игрока"
+        args:
+          player: ИГРОК
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Починка: показать этому игроку весь настоящий мир"
+        args:
+          player: ИГРОК
+      reset:
+        name: reset
+        aliases: []
+        description: "Снова маскировать этого игрока с нуля"
+        args:
+          player: ИГРОК
+      forget:
+        name: forget
+        aliases: []
+        description: "Забыть, что видел этот игрок (или все) · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Защищать мир или нет"
+        args:
+          world: МИР
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Открыть своё меню Anti-Xray"
+      stats:
+        name: stats
+        aliases: []
+        description: "Все счётчики (для отчётов об ошибках)"
+
+filter-disconnect: "Подключитесь ещё раз. При повторном сбое сообщите администрации об ошибке фильтра соединения AntiXray."
+live-failure: "Проверка пакетов завершилась с ошибкой. Защита всех миров отключена. Проверьте консоль и перезапустите сервер после исправления."
+paper-on: "включено"
+paper-off: "выключено"
+paper-unknown: "неизвестно"
+activation-conflict: "Отключите другой античит для руд или настройку Paper в указанном мире: {names}"
+startup-failure: "Проверьте версии сервера и Core и /antixray stats, затем перезапустите сервер"
+survey-start: "Обзор {world} ({x}, {z}) ±{radius}"
+survey-progress: "Ход обзора {world} {done}/{total}"
+unsupported-server: "Используйте Paper, Purpur или Spigot 26.2 либо 26.3"
+format-failure: "Сбой проверки формата чанков. Проверьте /antixray stats и обновите плагин перед включением."
+reminder-label: "Интервал напоминаний See"
+reminder-desc: "Секунды между напоминаниями. Ноль оставляет уведомления при включении и перед истечением срока."
+exclude-label: "Исключённые миры"
+exclude-desc: "Миры, пропускаемые при пустом списке включения."
+selftest-pending: "Ожидание"
+repair-overrides: "Полное раскрытие включено для: {players}"
+compat-protocol: "ProtocolLib получает пакеты до маскирования."
+compat-via: "ViaVersion переводит пакеты после маскирования. Старые клиенты не проверялись."
+compat-edits: "Core обнаруживает изменения {plugin} без событий при проверке мира."
+compat-chunky: "Chunky: используйте /antixray prepare для обзора мира."

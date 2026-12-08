@@ -1,0 +1,43 @@
+plugins { id 'java' }
+group = 'at.esoren'
+version = providers.gradleProperty('pluginVersion').get()
+def pluginName = providers.gradleProperty('pluginName').get()
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+def coreJar = providers.gradleProperty('vystormCoreJar').getOrElse('libs/Vystorm_Core.jar')
+dependencies {
+    compileOnly files(coreJar)
+    testImplementation files(coreJar)
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    // Netty comes with the server; only the pipeline handlers use it
+    compileOnly 'io.netty:netty-transport:4.1.118.Final'
+    testImplementation 'io.netty:netty-transport:4.1.118.Final'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.1'
+    testImplementation 'org.mockito:mockito-core:5.20.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.0.1'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+def compatLibraries = file(providers.gradleProperty('paper1206Libraries').getOrElse((System.getProperty('user.home') + '/source/tools/smoke-1206/libraries')))
+tasks.register('compat1206', JavaCompile) {
+    group = 'verification'
+    description = 'Compiles main sources against Paper 1.20.6 with Java 21 bytecode (the plugin must load there and say why it stays off).'
+    source = sourceSets.main.java
+    classpath = files(coreJar) + fileTree(compatLibraries) { include '**/*.jar' }
+    destinationDirectory = layout.buildDirectory.dir('classes/java/compat1206')
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+check { dependsOn tasks.named('compat1206') }
+test {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+}
+processResources {
+    inputs.property('version', project.version)
+    inputs.property('name', pluginName)
+    filesMatching('plugin.yml') { expand(version: project.version, name: pluginName) }
+}
+jar { archiveFileName = "${pluginName}-${project.version}.jar"; from('LICENSE') }

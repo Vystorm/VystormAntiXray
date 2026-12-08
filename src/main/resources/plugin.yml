@@ -1,0 +1,15 @@
+name: ${name}
+version: '${version}'
+main: at.esoren.vystormantixray.AntiXrayPlugin
+api-version: '1.20.6'
+author: Esoren
+depend: [vystorm_core]
+website: https://vystorm.net
+description: "Anti-xray on Vystorm Core's world survey: everything below the surface is sent as stone; caves and rooms appear when players get there."
+permissions:
+  vystormantixray.admin:
+    description: /antixray (status, switch, worlds, repair) and /antixray see for other players.
+    default: op
+  vystormantixray.see:
+    description: /antixray see switches the real world on for yourself (ends on quit, restart and after see.max-minutes). Nobody is exempt without it.
+    default: op

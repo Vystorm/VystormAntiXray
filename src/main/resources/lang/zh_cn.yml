@@ -1,0 +1,191 @@
+bulk-confirm: "删除所有玩家的探索记录？ /antixray forget all confirm"
+reveal-confirm: "用法 /antixray reveal-all {player} confirm"
+last-world: "关闭 {world} 将停用整个服务器的保护。 /antixray world {world} off confirm"
+see-usage: "用法 /antixray see [PLAYER] [on|off|renew]"
+world-usage: "用法 /antixray world WORLD on|off"
+admin-denied: "需要管理员权限。"
+self-denied: "切换自己的视野需要 vystormantixray.see 权限。"
+hint-off: "<gray>[Anti-Xray] 已安装，当前为<red>关闭</red>状态。用 <yellow>/antixray on</yellow> 为所有人开启（<yellow>/antixray see</yellow> 可让你暂时看到真实世界）。请先预计算世界：<yellow>/vadmin survey start {world} 3000</yellow>。"
+hint-broken: "<red>[Anti-Xray] 已关闭：{reason}"
+protection-on: "<green>反透视已开启：玩家到达洞穴和房间之前，地表以下都显示为石头。"
+protection-off: "<yellow>反透视已关闭：玩家重新看到正常的世界。"
+is-off: "<red>本服务器的反透视已关闭：{reason}"
+unknown-player: "<red>未知或不在线的玩家：{player}"
+unknown-world: "<red>未知的世界：{world}"
+revealed-all: "<yellow>已为 {player} 显示全部内容（重新发送了 {chunks} 个区块）。/antixray reset {player} 可重新遮蔽。"
+reset-done: "<green>{player} 从头开始（重新发送了 {chunks} 个区块）。"
+forget-done: "<green>已忘记 {player} 看到过的地方：在他再次到达之前会重新隐藏。"
+forget-all: "<green>已为 {players} 名玩家忘记看到过的地方。"
+world-on: "<green>{world} 已受保护。"
+world-off: "<yellow>{world} 不受保护。"
+see:
+  needs-player: "<red>在控制台中请指定玩家：/antixray see 玩家 [on|off|renew]"
+  others-need-admin: "<red>为其他玩家切换需要权限 vystormantixray.admin。"
+  already-on: "<yellow>{player} 已经在接收真实世界。"
+  already-off: "<yellow>{player} 已经和所有玩家一样被遮蔽。"
+  "on": "<green>你现在接收真实世界（/antixray see）。它会在 {minutes} 分钟后、你离开时以及重启时自动关闭。/antixray see off 会重新遮蔽你。"
+  on-no-limit: "<green>你现在接收真实世界（/antixray see）。它会在你离开时以及重启时自动关闭。/antixray see off 会重新遮蔽你。"
+  on-other: "<green>{player} 现在接收真实世界，最多 {minutes} 分钟。"
+  on-other-no-limit: "<green>{player} 现在接收真实世界，直到被关闭、玩家离开或服务器重启。"
+  "off": "<yellow>你又和所有玩家一样被遮蔽了。"
+  off-other: "<yellow>{player} 又被遮蔽了。"
+  expired: "<yellow>真实世界在 {minutes} 分钟后结束；你又被遮蔽了。/antixray see 可再次开启。"
+  state-on: "<green>你在接收真实世界，还剩 {minutes} 分钟。/antixray see off 结束。"
+  state-on-no-limit: "<green>你在接收真实世界。/antixray see off 结束。"
+  state-off: "<gray>你和所有玩家一样被遮蔽。/antixray see 让你暂时看到真实世界。"
+  reminder: "<gold>Anti-Xray：你看到的是真实世界 · 还剩 {minutes} 分钟 · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray：你看到的是真实世界 · /antixray see off"
+status:
+  title: "<gold>Anti-Xray：{state}"
+  "on": "<green>对所有玩家开启"
+  "off": "<red>关闭（{reason}）"
+  switched-off: "<yellow>关闭（主开关；/antixray on 开启）"
+  selftest: "<gray>自检：{result} · {platform}"
+  players: "<gray>被遮蔽的玩家：<white>{masked}</white> / {online}"
+  chunks: "<gray>已遮蔽区块：<white>{chunks}</white> · 无勘测（封闭发送）：{failClosed} · 暂缓 {held}，超时 {timeouts} · 节省字节 {saved} · 每区块微秒（中位数/95 %）{micros}"
+  reveals: "<gray>显示：<white>{pairs}</white> 个房间部分，{cells} 个方块，{kb} KB · 挖掘 {digs} · 卡住救援 {rescues} · 延迟修正 {corrections}"
+  world: "<gray>{world}：{state} · 已加载区块的勘测 {surveyed}/{loaded} · 开放格 {cells} · Paper 反透视 {paper}"
+  protected: "受保护"
+  unprotected: "不受保护"
+  compat: "<yellow>本服务器上还有：{notes}"
+  see: "<gray>已开启真实世界（/antixray see）：<white>{players}"
+  memory: "<gray>已见记忆：已加载 <white>{players}</white> 名玩家，保存 <white>{chunks}</white> 个区块，从记忆发送 <white>{hits}</white> 个区块"
+  memory-off: "<gray>已见记忆：关闭"
+menu:
+  hub: "返回中心菜单"
+  close: "关闭"
+  filter: "按名字筛选"
+  forget-question: "忘记玩家 {player} 的探索记录？"
+  title: "Anti-Xray"
+  status: "状态"
+  switches: "开关"
+  worlds: "受保护的世界"
+  chest-on: "<green>反透视：开（点击关闭）"
+  chest-off: "<red>反透视：关（点击开启）"
+  see: "我看到真实世界"
+  see-off: "关闭：你和所有玩家一样被遮蔽"
+  see-on: "开启，还剩 {minutes} 分钟"
+  see-on-no-limit: "开启，直到你关闭或离开"
+  chest-see-on: "<gold>真实世界：对你开启（点击结束）"
+  chest-see-off: "<gray>真实世界：关闭（点击：暂时查看）"
+  players: "玩家"
+  players-desc: "每位在线玩家：是否遮蔽、真实世界、修复"
+  players-title: "Anti-Xray：玩家"
+  players-none: "没有匹配的在线玩家。"
+  players-pick: "请选择一名玩家。"
+  players-actions: "针对该玩家"
+  players-masked: "已遮蔽"
+  players-revealed: "全部显示（修复）"
+  players-real: "真实世界"
+  players-seeing: "看到真实世界"
+  players-see: "真实世界"
+  players-see-desc: "该玩家暂时获得真实世界（会记录日志；离开、重启或到达时限时结束）"
+  players-chest-see-on: "<gold>真实世界：对 {player} 开启（点击结束）"
+  players-chest-see-off: "<gray>真实世界：关闭（点击：显示给 {player}）"
+  players-reveal: "全部显示"
+  players-reveal-desc: "修复：向该玩家发送一次完整的真实世界"
+  players-reveal-title: "全部显示？"
+  players-reveal-question: "{player} 将按原样获得周围的每个方块，直到重置视图或重新进入。仅作修复使用；会记录日志。 客户端可能保留已显示的方块。 /antixray reset {player}"
+  players-reveal-again: "<red>再次点击：为 {player} 全部显示"
+  players-reset: "重置视图"
+  players-reset-desc: "从头重新遮蔽该玩家（重新发送他的区块）"
+  players-forget: "忘记已见"
+  players-forget-desc: "重新隐藏此玩家已经看到过的地方（洞穴、房间）"
+  players-memory: "记住 {chunks} 个区块（{cells} 个格子）"
+  players-memory-off: "已见记忆已关闭"
+  players-selected: "已选择"
+  players-click: "点击：选择"
+  back: "返回"
+switches:
+  protection: "玩家到达之前，地表以下的一切都以石头发送（总开关）"
+  entities: "不向玩家发送他尚未到达之处的生物、物品和玩家"
+  stuck-check: "卡在假石头里的玩家会看到周围方块被显示"
+  seen-memory: "玩家揭开过的地方对他保持可见（重新登录或重启后也一样）"
+switch-names:
+  protection: "反透视"
+  entities: "隐藏地下实体"
+  stuck-check: "卡住救援"
+  seen-memory: "已见记忆"
+commands:
+  antixray:
+    description: "反透视：状态、开关、世界、修复"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "预计算选定世界出生点附近的区域"
+      status:
+        name: status
+        aliases: []
+        description: "反透视当前在做什么"
+      "on":
+        name: "on"
+        aliases: []
+        description: "为所有玩家开启反透视"
+      "off":
+        name: "off"
+        aliases: []
+        description: "关闭反透视"
+      see:
+        name: see
+        aliases: []
+        description: "自己暂时查看真实世界（on/off），或为某个玩家切换"
+        args:
+          player: 玩家
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "修复：向该玩家显示整个真实世界"
+        args:
+          player: 玩家
+      reset:
+        name: reset
+        aliases: []
+        description: "从头重新遮蔽该玩家"
+        args:
+          player: 玩家
+      forget:
+        name: forget
+        aliases: []
+        description: "忘记此玩家（或所有人）看到过的地方 · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "是否保护某个世界"
+        args:
+          world: 世界
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "打开你的防透视菜单"
+      stats:
+        name: stats
+        aliases: []
+        description: "所有计数器（用于错误报告）"
+
+filter-disconnect: "请重新连接一次。如果再次发生，请向管理员报告反透视连接过滤器故障。"
+live-failure: "数据包检查失败，所有世界的保护已关闭。请查看控制台诊断，排除原因后重启。"
+paper-on: "已开启"
+paper-off: "已关闭"
+paper-unknown: "未知"
+activation-conflict: "请关闭其他反透视插件或指定世界中的 Paper 反透视设置: {names}"
+startup-failure: "请检查服务器和核心版本，查看 /antixray stats 后重启"
+survey-start: "勘测中心和半径 {world} ({x}, {z}) ±{radius}"
+survey-progress: "勘测进度 {world} {done}/{total}"
+unsupported-server: "请使用 Paper、Purpur 或 Spigot 26.2 或 26.3"
+format-failure: "区块格式检查失败。请查看 /antixray stats 并在启用保护前更新插件。"
+reminder-label: "真实视野提醒间隔"
+reminder-desc: "额外提醒的间隔秒数。零表示仅在开启及即将到期时提醒。"
+exclude-label: "排除的世界"
+exclude-desc: "包含列表为空时跳过这些世界。"
+selftest-pending: "等待中"
+repair-overrides: "已启用全部显示的玩家: {players}"
+compat-protocol: "ProtocolLib 在掩蔽前读取数据包。"
+compat-via: "ViaVersion 在掩蔽后转换数据包，旧版客户端尚未测试。"
+compat-edits: "核心会在勘测审核时检测 {plugin} 未触发事件的编辑。"
+compat-chunky: "使用 Chunky 时可运行 /antixray prepare 勘测世界。"

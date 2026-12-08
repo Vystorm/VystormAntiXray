@@ -1,0 +1,191 @@
+bulk-confirm: "Apagar as descobertas de todos os jogadores? /antixray forget all confirm"
+reveal-confirm: "Sintaxe /antixray reveal-all {player} confirm"
+last-world: "Desativar {world} desliga a proteção em todo o servidor. /antixray world {world} off confirm"
+see-usage: "Sintaxe /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Sintaxe /antixray world WORLD on|off"
+admin-denied: "É necessária a permissão de administrador."
+self-denied: "Sua própria visão requer vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Instalado e <red>desligado</red>. Ligue para todos com <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> mostra a você o mundo real por um tempo). Antes, pré-calcule o mundo: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Desligado: {reason}"
+protection-on: "<green>O anti-xray está ligado: abaixo da superfície os jogadores recebem pedra até chegarem a cavernas e salas."
+protection-off: "<yellow>O anti-xray está desligado: os jogadores recebem o mundo normal de novo."
+is-off: "<red>O anti-xray está desligado neste servidor: {reason}"
+unknown-player: "<red>Jogador desconhecido ou offline: {player}"
+unknown-world: "<red>Mundo desconhecido: {world}"
+revealed-all: "<yellow>Tudo revelado para {player} ({chunks} chunks enviados de novo). /antixray reset {player} mascara de novo."
+reset-done: "<green>{player} começa do zero ({chunks} chunks enviados de novo)."
+forget-done: "<green>O que {player} tinha visto foi esquecido: fica oculto de novo até ele chegar lá."
+forget-all: "<green>Lugares vistos esquecidos para {players} jogadores."
+world-on: "<green>{world} está protegido."
+world-off: "<yellow>{world} não está protegido."
+see:
+  needs-player: "<red>No console, informe o jogador: /antixray see JOGADOR [on|off|renew]"
+  others-need-admin: "<red>Mudar para outro jogador exige a permissão vystormantixray.admin."
+  already-on: "<yellow>{player} já recebe o mundo real."
+  already-off: "<yellow>{player} já está mascarado como todo jogador."
+  "on": "<green>Agora você recebe o mundo real (/antixray see). Ele se desliga sozinho após {minutes} minutos, quando você sai e ao reiniciar. /antixray see off mascara você de novo."
+  on-no-limit: "<green>Agora você recebe o mundo real (/antixray see). Ele se desliga sozinho quando você sai e ao reiniciar. /antixray see off mascara você de novo."
+  on-other: "<green>{player} agora recebe o mundo real, por no máximo {minutes} minutos."
+  on-other-no-limit: "<green>{player} agora recebe o mundo real, até ser desligado, ele sair ou o servidor reiniciar."
+  "off": "<yellow>Você está mascarado de novo como todo jogador."
+  off-other: "<yellow>{player} está mascarado de novo."
+  expired: "<yellow>O mundo real terminou após {minutes} minutos; você está mascarado de novo. /antixray see liga de novo."
+  state-on: "<green>Você recebe o mundo real, faltam {minutes} min. /antixray see off termina."
+  state-on-no-limit: "<green>Você recebe o mundo real. /antixray see off termina."
+  state-off: "<gray>Você está mascarado como todo jogador. /antixray see mostra o mundo real por um tempo."
+  reminder: "<gold>Anti-Xray: você vê o mundo real · faltam {minutes} min · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: você vê o mundo real · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>ligado para todos os jogadores"
+  "off": "<red>desligado ({reason})"
+  switched-off: "<yellow>desligado (interruptor principal; /antixray on liga)"
+  selftest: "<gray>Autoteste: {result} · {platform}"
+  players: "<gray>Jogadores mascarados: <white>{masked}</white> de {online}"
+  chunks: "<gray>Chunks mascarados: <white>{chunks}</white> · sem levantamento (fechados): {failClosed} · retidos {held}, tempo esgotado {timeouts} · bytes economizados {saved} · µs por chunk (mediana/95 %) {micros}"
+  reveals: "<gray>Revelações: <white>{pairs}</white> partes de salas, {cells} blocos, {kb} KB · cavando {digs} · ajudas ao ficar preso {rescues} · correções tardias {corrections}"
+  world: "<gray>{world}: {state} · levantamentos dos chunks carregados {surveyed}/{loaded} · células abertas {cells} · anti-xray do Paper {paper}"
+  protected: "protegido"
+  unprotected: "não protegido"
+  compat: "<yellow>Também neste servidor: {notes}"
+  see: "<gray>Mundo real ligado (/antixray see): <white>{players}"
+  memory: "<gray>Memória de lugares vistos: <white>{players}</white> jogadores carregados, <white>{chunks}</white> chunks guardados, <white>{hits}</white> chunks enviados da memória"
+  memory-off: "<gray>Memória de lugares vistos: desligada"
+menu:
+  hub: "Voltar ao menu central"
+  close: "Fechar"
+  filter: "Filtrar por nome"
+  forget-question: "Esquecer as descobertas de {player}?"
+  title: "Anti-Xray"
+  status: "Estado"
+  switches: "Interruptor"
+  worlds: "Mundos protegidos"
+  chest-on: "<green>Anti-xray: LIGADO (clique para desligar)"
+  chest-off: "<red>Anti-xray: DESLIGADO (clique para ligar)"
+  see: "Eu vejo o mundo real"
+  see-off: "Desligado: você está mascarado como todo jogador"
+  see-on: "Ligado, faltam {minutes} min"
+  see-on-no-limit: "Ligado, até você desligar ou sair"
+  chest-see-on: "<gold>Mundo real: LIGADO para você (clique para encerrar)"
+  chest-see-off: "<gray>Mundo real: desligado (clique: ver por um tempo)"
+  players: "Jogadores"
+  players-desc: "Cada jogador online: mascarado ou não, mundo real, reparos"
+  players-title: "Anti-Xray: jogadores"
+  players-none: "Nenhum jogador online corresponde ao filtro."
+  players-pick: "Escolha um jogador."
+  players-actions: "Para este jogador"
+  players-masked: "mascarado"
+  players-revealed: "tudo revelado (reparo)"
+  players-real: "mundo real"
+  players-seeing: "vê o mundo real"
+  players-see: "Mundo real"
+  players-see-desc: "Este jogador recebe o mundo real por um tempo (registrado; termina ao sair, ao reiniciar ou no limite de tempo)"
+  players-chest-see-on: "<gold>Mundo real: LIGADO para {player} (clique para encerrar)"
+  players-chest-see-off: "<gray>Mundo real: desligado (clique: mostrar a {player})"
+  players-reveal: "Revelar tudo"
+  players-reveal-desc: "Reparo: envia uma vez todo o mundo real a este jogador"
+  players-reveal-title: "Revelar tudo?"
+  players-reveal-question: "{player} recebe cada bloco ao redor como ele é, até Redefinir ou uma nova entrada. Só como reparo; fica registrado. O cliente pode guardar os blocos revelados. /antixray reset {player}"
+  players-reveal-again: "<red>Clique de novo: revelar tudo para {player}"
+  players-reset: "Redefinir"
+  players-reset-desc: "Mascara este jogador de novo do zero (os chunks dele são reenviados)"
+  players-forget: "Esquecer"
+  players-forget-desc: "Oculta de novo o que este jogador já tinha visto (cavernas, salas)"
+  players-memory: "Lembra {chunks} chunks ({cells} células)"
+  players-memory-off: "A memória de lugares vistos está desligada"
+  players-selected: "Escolhido"
+  players-click: "Clique: escolher"
+  back: "Voltar"
+switches:
+  protection: "Tudo abaixo da superfície é enviado como pedra até os jogadores chegarem lá (interruptor principal)"
+  entities: "Mobs, itens e jogadores em lugares não alcançados não são enviados"
+  stuck-check: "Um jogador preso em pedra falsa tem os blocos ao redor revelados"
+  seen-memory: "O que um jogador revelou continua revelado para ele (também depois de reentrar ou reiniciar)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Esconder entidades no subsolo"
+  stuck-check: "Ajuda ao ficar preso"
+  seen-memory: "Memória de lugares vistos"
+commands:
+  antixray:
+    description: "Anti-xray: estado, interruptor, mundos, reparos"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Prepare os mundos selecionados ao redor do spawn"
+      status:
+        name: status
+        aliases: []
+        description: "O que o anti-xray está fazendo agora"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Ligar o anti-xray para todos os jogadores"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Desligar o anti-xray"
+      see:
+        name: see
+        aliases: []
+        description: "Ver você mesmo o mundo real por um tempo (on/off), ou mudar para um jogador"
+        args:
+          player: JOGADOR
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Reparo: mostrar a este jogador todo o mundo real"
+        args:
+          player: JOGADOR
+      reset:
+        name: reset
+        aliases: []
+        description: "Mascarar este jogador de novo desde o início"
+        args:
+          player: JOGADOR
+      forget:
+        name: forget
+        aliases: []
+        description: "Esquecer o que este jogador (ou todos) tinha visto · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Proteger um mundo ou não"
+        args:
+          world: MUNDO
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Abrir seu menu Anti-Xray"
+      stats:
+        name: stats
+        aliases: []
+        description: "Todos os contadores (para relatar erros)"
+
+filter-disconnect: "Reconecte uma vez. Se acontecer novamente, informe à equipe que o filtro de conexão AntiXray falhou."
+live-failure: "A verificação de pacotes falhou. Todos os mundos estão sem proteção. Verifique o console e reinicie após corrigir a causa."
+paper-on: "ligado"
+paper-off: "desligado"
+paper-unknown: "desconhecido"
+activation-conflict: "Desative o outro plugin anti-xray ou a opção do Paper no mundo indicado: {names}"
+startup-failure: "Confira as versões do servidor e do Core e /antixray stats, depois reinicie"
+survey-start: "Mapeamento {world} ({x}, {z}) ±{radius}"
+survey-progress: "Progresso {world} {done}/{total}"
+unsupported-server: "Use Paper, Purpur ou Spigot 26.2 ou 26.3"
+format-failure: "Falha na verificação do formato dos chunks. Consulte /antixray stats e atualize o plugin antes de ativar."
+reminder-label: "Intervalo de lembretes See"
+reminder-desc: "Segundos entre lembretes. Zero mostra apenas ativação e aviso de expiração."
+exclude-label: "Mundos excluídos"
+exclude-desc: "Mundos a omitir quando a lista de inclusão está vazia."
+selftest-pending: "Pendente"
+repair-overrides: "Revelação total ativa para: {players}"
+compat-protocol: "ProtocolLib recebe os pacotes antes do mascaramento."
+compat-via: "ViaVersion traduz após o mascaramento. Clientes antigos não foram testados."
+compat-edits: "O Core detecta edições de {plugin} sem eventos na auditoria."
+compat-chunky: "Chunky: use /antixray prepare para mapear."

@@ -1,0 +1,58 @@
+# Vystorm AntiXray: everything below the surface is sent to players as stone (deepslate below y 0,
+# netherrack in the Nether, end stone in the End); trees and rooms with a window are always real, closed rooms above
+# the ground are filled with their floor material. Caves, mineshafts, dungeons and the inside of closed buildings show up when a player really gets there. The world itself is never changed. Texts: plugins/<plugin>/lang/<language>.yml.
+#
+# Needs Vystorm Core 0.71.0 or newer (its world survey). Pre-compute your worlds with Core, for example overnight:
+#   /vadmin survey start world 3000
+# Paper, Purpur and Spigot 26.2 and 26.3 in this version.
+
+protection:
+  # The master switch. OFF after installing: survey your worlds first, then /antixray on (or this key and
+  # /vadmin config). While off, nobody is masked.
+  enabled: false
+  # Worlds that are protected. Empty = every world.
+  worlds: []
+  # When worlds is empty, omit only these names. Future worlds stay protected.
+  excluded-worlds: []
+
+# Mobs, dropped items and other players standing in hidden places (a cave the player has not reached yet) are not
+# sent to him. Players stay in the tab list.
+entities:
+  enabled: true
+
+# Safety net: a player whose own surroundings his client has as fake stone for more than `seconds` gets the blocks
+# around him revealed (logged once per case).
+stuck-check:
+  enabled: true
+  seconds: 3
+
+# What a player has had revealed (caves, rooms, tunnels he reached or dug) stays revealed for him after he leaves the
+# area, relogs or the server restarts, as long as the chunk is unchanged since: any block changed in a chunk (or in a
+# chunk next to it) forgets it there. Kept per player id in plugins/VystormAntiXray/seen/ (at most max-chunks chunks per player, oldest first
+# out; chunks not visited for max-days days are dropped, 0 = never). /antixray forget <player|all> clears it.
+memory:
+  enabled: true
+  max-chunks: 4096
+  max-days: 30
+
+# A chunk whose survey is not ready when it is sent waits up to this long (and everything after it on that
+# player's connection), then goes out with everything below the top blocks hidden. 0 = never wait.
+hold-millis: 0
+
+# Nobody is exempt from the masking, ops and players in spectator mode included. /antixray see switches the real
+# world on for one player (permission vystormantixray.see, op by default). It is never saved: it ends when the player
+# leaves, when the server restarts and after this many minutes (0 = no limit).
+see:
+  max-minutes: 30
+  # Seconds between additional action bar reminders. 0 = activation and final minute only.
+  reminder-seconds: 0
+
+reveal:
+  # Rooms reached within this many steps through open blocks are revealed.
+  lead: 24
+  # Everything in line of sight within this distance, from the eyes and from the spots reachable within `reach` blocks.
+  sight-range: 48
+  rays: 384
+  reach: 3
+  # Bytes of reveals per player and tick (big reveals are spread over a few ticks). Digging is never delayed.
+  bytes-per-tick: 49152
