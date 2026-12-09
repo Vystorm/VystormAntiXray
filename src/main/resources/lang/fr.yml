@@ -177,7 +177,7 @@ activation-conflict: "Désactivez l’autre plugin anti-xray ou le réglage Pape
 startup-failure: "Vérifiez les versions du serveur et de Core et /antixray stats puis redémarrez"
 survey-start: "Relevé {world} ({x}, {z}) ±{radius}"
 survey-progress: "Progression {world} {done}/{total}"
-unsupported-server: "Utilisez Paper, Purpur ou Spigot 26.2 ou 26.3"
+unsupported-server: "Utilisez Paper, Purpur ou Spigot 26.2 ou plus récent (26.x)"
 format-failure: "Échec du contrôle du format des chunks. Consultez /antixray stats et mettez le plugin à jour avant activation."
 reminder-label: "Intervalle des rappels See"
 reminder-desc: "Secondes entre les rappels. Zéro limite les avis à l’activation et à la fin."

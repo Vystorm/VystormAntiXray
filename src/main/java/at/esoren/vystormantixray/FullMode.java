@@ -58,7 +58,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 /**
  * Anti-xray on Vystorm Core's world survey: everything below the surface goes to the client as stone (deepslate
  * below y 0); rooms, caves and interiors are revealed when the player really gets there. The world is never changed.
- * Paper, Purpur and Spigot 26.2 and 26.3 in this version; anywhere else the plugin stays off and says why.
+ * Paper, Purpur and Spigot 26.2 and newer 26.x in this version; anywhere else the plugin stays off and says why.
  */
 public final class FullMode implements Listener {
     final JavaPlugin owner;
@@ -129,7 +129,7 @@ public final class FullMode implements Listener {
         String platform = Platform.check();
         if (platform != null) { startupDiagnosis = "unsupported-server"; off(platform); return; }
         try { nms = Nms.load(); }
-        catch (ReflectiveOperationException | RuntimeException | LinkageError e) { off("this server's internals differ from Paper, Purpur and Spigot 26.2 and 26.3 (" + e + "); the plugin stays off."); return; }
+        catch (ReflectiveOperationException | RuntimeException | LinkageError e) { off("this server's internals differ from Paper, Purpur and Spigot 26.2 to 26.4 (" + e + "); the plugin stays off."); return; }
         core.tasks().of(owner, "antixray-start").now(this::start);
     }
 

@@ -177,7 +177,7 @@ activation-conflict: "Отключите другой античит для ру
 startup-failure: "Проверьте версии сервера и Core и /antixray stats, затем перезапустите сервер"
 survey-start: "Обзор {world} ({x}, {z}) ±{radius}"
 survey-progress: "Ход обзора {world} {done}/{total}"
-unsupported-server: "Используйте Paper, Purpur или Spigot 26.2 либо 26.3"
+unsupported-server: "Используйте Paper, Purpur или Spigot 26.2 или новее (26.x)"
 format-failure: "Сбой проверки формата чанков. Проверьте /antixray stats и обновите плагин перед включением."
 reminder-label: "Интервал напоминаний See"
 reminder-desc: "Секунды между напоминаниями. Ноль оставляет уведомления при включении и перед истечением срока."

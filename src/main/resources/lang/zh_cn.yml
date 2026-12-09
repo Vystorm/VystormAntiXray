@@ -177,7 +177,7 @@ activation-conflict: "请关闭其他反透视插件或指定世界中的 Paper 
 startup-failure: "请检查服务器和核心版本，查看 /antixray stats 后重启"
 survey-start: "勘测中心和半径 {world} ({x}, {z}) ±{radius}"
 survey-progress: "勘测进度 {world} {done}/{total}"
-unsupported-server: "请使用 Paper、Purpur 或 Spigot 26.2 或 26.3"
+unsupported-server: "请使用 Paper、Purpur 或 Spigot 26.2 或更新版本（26.x）"
 format-failure: "区块格式检查失败。请查看 /antixray stats 并在启用保护前更新插件。"
 reminder-label: "真实视野提醒间隔"
 reminder-desc: "额外提醒的间隔秒数。零表示仅在开启及即将到期时提醒。"

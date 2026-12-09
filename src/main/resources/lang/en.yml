@@ -177,7 +177,7 @@ activation-conflict: "Disable the other anti-xray plugin or the Paper anti-xray 
 startup-failure: "Check the supported server and Core versions, inspect /antixray stats, then restart"
 survey-start: "Survey {world} ({x}, {z}) ±{radius}"
 survey-progress: "Survey progress {world} {done}/{total}"
-unsupported-server: "Use Paper, Purpur or Spigot 26.2 or 26.3"
+unsupported-server: "Use Paper, Purpur or Spigot 26.2 or newer (26.x)"
 format-failure: "Chunk format check failed. Check /antixray stats and update the plugin before enabling protection."
 reminder-label: "See reminder interval"
 reminder-desc: "Seconds between additional reminders. Zero shows only activation and expiry warnings."

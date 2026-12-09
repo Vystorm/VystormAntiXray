@@ -29,7 +29,7 @@ public final class SectionIndex implements Terrain.Sections {
             } else uniform[sec] = -1;
             SectionCodec.skip(r, 4096, 8);
             biomesStart[sec] = r.p;
-            SectionCodec.skip(r, 64, 3);
+            SectionCodec.skip(r, BiomeLayout.current().entries(), BiomeLayout.current().maxIndirect());
         }
     }
 

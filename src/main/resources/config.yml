@@ -4,7 +4,7 @@
 #
 # Needs Vystorm Core 0.71.0 or newer (its world survey). Pre-compute your worlds with Core, for example overnight:
 #   /vadmin survey start world 3000
-# Paper, Purpur and Spigot 26.2 and 26.3 in this version.
+# Paper, Purpur and Spigot 26.2 and newer 26.x (26.4 since 0.4.2) in this version.
 
 protection:
   # The master switch. OFF after installing: survey your worlds first, then /antixray on (or this key and

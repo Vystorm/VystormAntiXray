@@ -177,7 +177,7 @@ activation-conflict: "Disattiva l’altro plugin anti-xray o la relativa opzione
 startup-failure: "Controlla le versioni del server e di Core e /antixray stats, poi riavvia"
 survey-start: "Rilevamento {world} ({x}, {z}) ±{radius}"
 survey-progress: "Avanzamento {world} {done}/{total}"
-unsupported-server: "Usa Paper, Purpur o Spigot 26.2 o 26.3"
+unsupported-server: "Usa Paper, Purpur o Spigot 26.2 o più recente (26.x)"
 format-failure: "Controllo del formato dei chunk fallito. Consulta /antixray stats e aggiorna il plugin prima di attivarlo."
 reminder-label: "Intervallo promemoria See"
 reminder-desc: "Secondi tra promemoria. Zero mostra solo attivazione e avviso di scadenza."

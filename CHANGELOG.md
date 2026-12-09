@@ -1,3 +1,7 @@
+## 0.4.2 — 2026-12-09
+
+- Minecraft 26.4 (Paper 26.4): the plugin no longer switches itself off there. 26.4 stores one biome per block in the chunk data; the plugin reads that layout from the server, and its start check with a real chunk still decides whether the protection runs. Later 26.x versions are tried the same way and stay off with a console line when that check fails. With a Vystorm Core older than 0.84.0 it uses its own packet handlers there (Core's packet view runs on 26.4 from Core 0.84.0).
+
 ## 0.4.1 — 2026-12-07
 
 Menus, confirmations and a list of smaller fixes. Requires Vystorm Core 0.71.0 or newer (free).

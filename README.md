@@ -1,6 +1,6 @@
 # Vystorm AntiXray
 
-Free anti-xray for **Paper, Purpur and Spigot 26.2 and 26.3**, Java 21 or newer. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) **0.71.0 or newer** (free), whose world survey knows where the surface, the caves and the closed rooms of your worlds are. With an older Core the plugin loads, stays off and names the Core version it needs in one console line.
+Free anti-xray for **Paper, Purpur and Spigot 26.2 and newer 26.x**, Java 21 or newer. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) **0.71.0 or newer** (free), whose world survey knows where the surface, the caves and the closed rooms of your worlds are. With an older Core the plugin loads, stays off and names the Core version it needs in one console line.
 
 **This is an early version.** Run the trial on a staging server before enabling production protection.
 
@@ -10,6 +10,7 @@ Free anti-xray for **Paper, Purpur and Spigot 26.2 and 26.3**, Java 21 or newer.
 | --- | --- | --- |
 | Paper, Purpur | 26.3, 26.2 | Supported |
 | Spigot | 26.3, 26.2 | Supported (since 0.1.2) |
+| Paper | 26.4 | Starts and passes its start check (since 0.4.2; tested on the Paper 26.4 alpha) |
 | Paper 1.20.6 and other older versions | | Loads, stays off and says in one console line which servers are supported |
 
 On every supported server the plugin first checks with a real chunk that it reads and writes this server's chunk format exactly (`Self-test: PASS` in `/antixray status`). If anything differs, it stays off and says why; it never sends a chunk it does not understand.

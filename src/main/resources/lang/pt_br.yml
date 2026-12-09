@@ -177,7 +177,7 @@ activation-conflict: "Desative o outro plugin anti-xray ou a opção do Paper no
 startup-failure: "Confira as versões do servidor e do Core e /antixray stats, depois reinicie"
 survey-start: "Mapeamento {world} ({x}, {z}) ±{radius}"
 survey-progress: "Progresso {world} {done}/{total}"
-unsupported-server: "Use Paper, Purpur ou Spigot 26.2 ou 26.3"
+unsupported-server: "Use Paper, Purpur ou Spigot 26.2 ou mais recente (26.x)"
 format-failure: "Falha na verificação do formato dos chunks. Consulte /antixray stats e atualize o plugin antes de ativar."
 reminder-label: "Intervalo de lembretes See"
 reminder-desc: "Segundos entre lembretes. Zero mostra apenas ativação e aviso de expiração."

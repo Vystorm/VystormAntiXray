@@ -177,7 +177,7 @@ activation-conflict: "Anderes Anti-Xray-Plugin oder die Paper-Einstellung in der
 startup-failure: "Server- und Core-Versionen sowie /antixray stats prüfen und neu starten"
 survey-start: "Vermessung {world} ({x}, {z}) ±{radius}"
 survey-progress: "Fortschritt {world} {done}/{total}"
-unsupported-server: "Paper, Purpur oder Spigot 26.2 oder 26.3 verwenden"
+unsupported-server: "Paper, Purpur oder Spigot 26.2 oder neuer (26.x) verwenden"
 format-failure: "Chunk-Formatprüfung fehlgeschlagen. /antixray stats prüfen und das Plugin vor der Aktivierung aktualisieren."
 reminder-label: "See-Erinnerungsintervall"
 reminder-desc: "Sekunden zwischen Erinnerungen. Null zeigt nur Aktivierung und Ablaufwarnung."

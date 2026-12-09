@@ -6,8 +6,8 @@ import java.util.Arrays;
 /**
  * The chunk section wire format of Minecraft 26.x: per section a short block count, a short fluid count, the block
  * states container (bits byte; 0 = one varint value; up to 8 = varint palette; above = global ids; then the packed
- * longs WITHOUT a length prefix, values do not span longs) and the biome container (same layout, 64 entries, palette up
- * to 3 bits). Cell index {@code k = y << 8 | z << 4 | x} inside the section.
+ * longs WITHOUT a length prefix, values do not span longs) and the biome container (same layout; 64 entries with palettes
+ * up to 3 bits until 26.3, 4096 entries with palettes up to 8 bits on 26.4: {@link BiomeLayout}). Cell index {@code k = y << 8 | z << 4 | x} inside the section.
  */
 public final class SectionCodec {
     private SectionCodec() {}
@@ -138,7 +138,7 @@ public final class SectionCodec {
             int blocksStart = r.p;
             skip(r, 4096, 8);
             int biomesStart = r.p;
-            skip(r, 64, 3);
+            skip(r, BiomeLayout.current().entries(), BiomeLayout.current().maxIndirect());
             int end = r.p;
             long[] m = shown == null || sec >= shown.length ? null : shown[sec];
             if (m == null || Cells.isAll(m)) { w.bytes(buf, start, end - start); res.sectionsKept++; continue; }
@@ -201,7 +201,7 @@ public final class SectionCodec {
             d.blockCount[sec] = r.s16();
             d.fluidCount[sec] = r.s16();
             readBlocks(r, d.ids[sec]);
-            skip(r, 64, 3);
+            skip(r, BiomeLayout.current().entries(), BiomeLayout.current().maxIndirect());
         }
         d.trailing = buf.length - r.p;
         return d;

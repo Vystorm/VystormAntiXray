@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 /** Which server and version pass the first gate (the self-test decides after it). */
 class PlatformTest {
     @Test void paperAndPurpur26() {
-        for (String mc : new String[] {"26.2", "26.2.1", "26.3", "26.3.2"}) {
+        for (String mc : new String[] {"26.2", "26.2.1", "26.3", "26.3.2", "26.4", "26.4.1", "26.20"}) {
             assertNull(Platform.check(Kind.PAPER, "Paper", mc), mc);
             assertNull(Platform.check(Kind.PAPER, "Purpur", mc), mc);
         }
@@ -27,8 +27,9 @@ class PlatformTest {
         assertTrue(paper1206.contains("1.20.6"), paper1206);
         assertNotNull(Platform.check(Kind.SPIGOT, "CraftBukkit", "1.21.11"));
         assertNotNull(Platform.check(Kind.PAPER, "Paper", "26.1"));
-        assertNotNull(Platform.check(Kind.PAPER, "Paper", "26.4"));
-        assertNotNull(Platform.check(Kind.PAPER, "Paper", "26.20"));
+        assertNotNull(Platform.check(Kind.PAPER, "Paper", "27.1"));
+        assertNotNull(Platform.check(Kind.PAPER, "Paper", "26"));
+        assertNotNull(Platform.check(Kind.PAPER, "Paper", "26.x"));
     }
 
     @Test void unknownServersStayOff() {
@@ -39,6 +40,6 @@ class PlatformTest {
 
     @Test void theLineNamesEveryPlatform() {
         assertTrue(Platform.SUPPORTED.contains("Paper") && Platform.SUPPORTED.contains("Purpur") && Platform.SUPPORTED.contains("Spigot"));
-        assertTrue(Platform.SUPPORTED.contains("26.2") && Platform.SUPPORTED.contains("26.3"));
+        assertTrue(Platform.SUPPORTED.contains("26.2"));
     }
 }
