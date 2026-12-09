@@ -170,3 +170,7 @@ The plugin's name is set in `gradle.properties` (`pluginName`).
 Copyright (c) 2026 Esoren / Vystorm
 
 Licensed under the GNU General Public License v3.0 (GPL-3.0), see [LICENSE](LICENSE).
+
+## Support
+
+Questions, bug reports and update news: [Vystorm Discord](https://discord.gg/U9DK6Huv7z)
