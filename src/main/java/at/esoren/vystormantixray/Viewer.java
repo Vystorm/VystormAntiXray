@@ -39,8 +39,9 @@ public final class Viewer {
     public final java.util.Map<Long, Integer> retried = new ConcurrentHashMap<>();
     final AtomicBoolean searching = new AtomicBoolean();
     volatile double[] pendingEye;
-    long lastEyeCell = Long.MIN_VALUE, lastSearchMillis;
-    long stuckSince;
+    /** Written on the player's own thread (Folia) and read by the timers: volatile. */
+    volatile long lastEyeCell = Long.MIN_VALUE, lastSearchMillis;
+    volatile long stuckSince;
     /** Whether the filter is in this viewer's connection. */
     volatile boolean tapped;
 

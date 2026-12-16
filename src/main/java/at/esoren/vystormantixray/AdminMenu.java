@@ -143,7 +143,7 @@ final class AdminMenu {
                 Consumer<Player> action = c.actions.get(e.getRawSlot());
                 if (action == null) return;
                 // Opening a different inventory inside InventoryClickEvent can overwrite the new view.
-                c.plugin.core().tasks().of(c.plugin.owner, "antixray-menu").now(() -> {
+                c.plugin.tasks().entity(p, () -> {
                     if (p.isOnline() && p.getOpenInventory().getTopInventory().getHolder() == c) c.run(p, action);
                 });
             }

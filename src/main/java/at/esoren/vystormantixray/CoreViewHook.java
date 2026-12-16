@@ -405,11 +405,18 @@ final class CoreViewHook implements PacketPath {
             it.remove();
             World w = c.world() == null ? null : org.bukkit.Bukkit.getWorld(c.world());
             if (w == null || !w.isChunkLoaded(c.x() >> 4, c.z() >> 4)) continue;
-            int state;
-            try { state = view.wireId(w.getBlockAt(c.x(), c.y(), c.z()).getBlockData()); }
-            catch (RuntimeException | LinkageError failed) { engine.warn("opener check", "Anti-xray: a door check failed (" + failed + "); the room behind it opens with the next chunk send."); continue; }
-            if (ChunkMasks.opens(engine, state)) engine.resend(c.world(), c.x() >> 4, c.z() >> 4);
+            // the block is read on its chunk's thread (Folia: its region; at once on the main thread elsewhere)
+            plugin.atChunk(w, c.x() >> 4, c.z() >> 4, () -> openerCheck(w, c));
         }
+    }
+
+    /** One opener check, on the thread of the cell's chunk. */
+    private void openerCheck(World w, Cell c) {
+        if (!w.isChunkLoaded(c.x() >> 4, c.z() >> 4)) return;
+        int state;
+        try { state = view.wireId(w.getBlockAt(c.x(), c.y(), c.z()).getBlockData()); }
+        catch (RuntimeException | LinkageError failed) { engine.warn("opener check", "Anti-xray: a door check failed (" + failed + "); the room behind it opens with the next chunk send."); return; }
+        if (ChunkMasks.opens(engine, state)) engine.resend(c.world(), c.x() >> 4, c.z() >> 4);
     }
 
     /**

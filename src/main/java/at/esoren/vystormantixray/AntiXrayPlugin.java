@@ -4,7 +4,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 /** The plugin.yml main class; {@link FullMode} checks the Core version and world survey itself and stays off without them. */
 public final class AntiXrayPlugin extends JavaPlugin {
-    static final String MIN_CORE = "0.71.0";
+    static final String MIN_CORE = "0.88.0";
     private Runnable stopFullMode;
 
     @Override public void onEnable() {

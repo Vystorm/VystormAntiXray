@@ -50,7 +50,9 @@ class MenuActionsTest {
         var view = mock(org.bukkit.inventory.InventoryView.class);
         when(view.getTopInventory()).thenReturn(inventory);
         when(viewer.getOpenInventory()).thenReturn(view);
-        when(core.tasks().of(null, "antixray-menu").now(any())).thenAnswer(i -> { i.<Runnable>getArgument(0).run(); return null; });
+        var tasks = mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
+        when(tasks.entity(any(), any())).thenAnswer(i -> { i.<Runnable>getArgument(1).run(); return null; });
+        doReturn(tasks).when(plugin).tasks();
         doReturn(List.of()).when(plugin).statusLines(viewer);
         menu = new AdminMenu(plugin, mock(PanelsInterface.class));
     }

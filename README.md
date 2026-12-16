@@ -1,6 +1,6 @@
 # Vystorm AntiXray
 
-Free anti-xray for **Paper, Purpur and Spigot 26.2 and newer 26.x**, Java 21 or newer. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) **0.71.0 or newer** (free), whose world survey knows where the surface, the caves and the closed rooms of your worlds are. With an older Core the plugin loads, stays off and names the Core version it needs in one console line.
+Free anti-xray for **Paper, Purpur and Spigot 26.2 and newer 26.x**, Java 21 or newer. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) **0.88.0 or newer** (free), whose world survey knows where the surface, the caves and the closed rooms of your worlds are. With an older Core the plugin loads, stays off and names the Core version it needs in one console line. It also runs on **Folia** with Vystorm Core **0.88.1 or newer**.
 
 **This is an early version.** Run the trial on a staging server before enabling production protection.
 
@@ -39,7 +39,7 @@ The plugin needs Core's survey of a chunk when the chunk is sent. Chunks that we
 /vadmin survey status
 ```
 
-Use `/antixray prepare 3000` to survey existing terrain around each selected world’s spawn in one action. It preserves running and paused jobs. Use `/antixray status` for combined progress.
+Use `/antixray prepare 3000` to survey existing terrain around each selected world’s spawn in one action. It preserves running and paused jobs. Use `/antixray status` for combined progress. The status also shows the cost on the main thread (milliseconds per second over the last minute, and per masked player).
 
 The radius is in blocks around the world spawn (`/vadmin survey start <world> <radius> [x z] [generate=true]`). New chunks are surveyed by Core as players reach them, a few per second. A chunk whose survey is not ready is sent immediately by default with everything below the top blocks hidden and corrected as soon as its survey arrives.
 

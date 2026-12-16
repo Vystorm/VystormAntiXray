@@ -92,6 +92,8 @@ public final class FullMode implements Listener {
     /** Vystorm Core's packet view when it runs the handlers (Core 0.73.0+); null: the own handlers of {@code platform}. */
     private PacketPath corePath;
     final Stats stats = new Stats();
+    /** Main-thread time of the repeating work, for the cost line of /antixray status. */
+    final Cost cost = new Cost();
     final Map<UUID, Viewer> viewers = new ConcurrentHashMap<>();
     /** /antixray see: never saved, so a restart starts with nobody. */
     final SeeToggles see = new SeeToggles();
@@ -100,6 +102,9 @@ public final class FullMode implements Listener {
     private final Map<Map.Entry<UUID, Long>, Boolean> cellsAsked = new ConcurrentHashMap<>();
     private AdminMenu menu;
     private long started;
+    /** The plugin's Core task group (null while Core is missing); closed in onDisable. */
+    private Vystorm.vystorm_core.schedule.TaskGroup tasks;
+    Vystorm.vystorm_core.schedule.TaskGroup tasks() { return tasks; }
 
     // ---- lifecycle ------------------------------------------------------------------------------------------------
 
@@ -115,6 +120,7 @@ public final class FullMode implements Listener {
             return;
         }
         core = CoreApi.api().orElseThrow();
+        tasks = core.tasks().of(owner, "antixray");
         core.admin().updates().spigot(owner, 140874);
         lang = core.lang().register(owner);
         registerSettings();
@@ -128,9 +134,38 @@ public final class FullMode implements Listener {
         catch (RuntimeException | LinkageError failure) { owner.getLogger().fine("Admin menu not registered: " + failure); }
         String platform = Platform.check();
         if (platform != null) { startupDiagnosis = "unsupported-server"; off(platform); return; }
+        // Folia: Vystorm Core's world survey runs on region threads from Core 0.88.1 on (0.88.0 keeps it off there)
+        if (core.tasks().regionThreaded() && !CoreApi.atLeast(FOLIA_CORE)) {
+            startupDiagnosis = "folia-server";
+            off("this server runs Folia, where the anti-xray needs Vystorm Core " + FOLIA_CORE + " or newer (its world survey runs on Folia from that version; installed: " + CoreApi.VERSION + "); the plugin stays off until Core is updated.");
+            return;
+        }
         try { nms = Nms.load(); }
         catch (ReflectiveOperationException | RuntimeException | LinkageError e) { off("this server's internals differ from Paper, Purpur and Spigot 26.2 to 26.4 (" + e + "); the plugin stays off."); return; }
-        core.tasks().of(owner, "antixray-start").now(this::start);
+        // the start reads the spawn chunk: on its region's thread on Folia, the next tick of the main thread elsewhere
+        World first = Bukkit.getWorlds().get(0);
+        Location spawn = first.getSpawnLocation();
+        tasks.region(first, spawn.getBlockX() >> 4, spawn.getBlockZ() >> 4, this::start);
+    }
+
+    /** Folia needs Vystorm Core's world survey on region threads (Core 0.88.1); Paper, Purpur and Spigot keep {@link #MIN_CORE}. */
+    static final String FOLIA_CORE = "0.88.1";
+
+    /**
+     * Runs {@code work} at once when this thread owns the chunk (always on the main thread of Paper, Purpur and
+     * Spigot), otherwise on the next tick of the chunk's region thread (Folia). True when it ran at once.
+     */
+    boolean atChunk(World w, int cx, int cz, Runnable work) {
+        if (tasks == null) { work.run(); return true; } // no Core task group (unit tests): the caller's thread
+        if (Vystorm.vystorm_core.schedule.TaskGroup.owns(new Location(w, (cx << 4) + 8, 0, (cz << 4) + 8))) { work.run(); return true; }
+        tasks.region(w, cx, cz, work);
+        return false;
+    }
+
+    /** Runs {@code work} at once on the player's own thread (always on Paper's main thread), otherwise on his next tick (Folia). */
+    void forPlayer(Player p, Runnable work) {
+        if (tasks == null) work.run(); // no Core task group (unit tests): the caller's thread
+        else tasks.runFor(p, work);
     }
 
     private void off(String why) {
@@ -161,7 +196,11 @@ public final class FullMode implements Listener {
 
     AdminMenu menu() { return menu; }
 
-    /** Server thread, first tick: self-test, then the survey, the connections and the timers. */
+    /**
+     * Server thread, first tick (Folia: the spawn chunk's region thread): self-test, then the survey, the connections
+     * and the timers. On Folia the timers run on the global region thread and hand every read of blocks, chunks and
+     * entities to the thread that owns them ({@link #atChunk}, {@link #forPlayer}).
+     */
     private void start() {
         try {
             World first = Bukkit.getWorlds().get(0);
@@ -178,7 +217,7 @@ public final class FullMode implements Listener {
             owner.getLogger().info("Self-test " + selfTest);
             engine = new Engine(tables, stats, why -> {
                 off("switched itself off: " + why);
-                Bukkit.getScheduler().runTask(owner, () -> {
+                tasks.now(() -> {
                     for (Viewer v : viewers.values()) unmask(v, true);
                     for (Player p : Bukkit.getOnlinePlayers()) if (p.hasPermission(ADMIN)) lang.send(p, "live-failure");
                 });
@@ -222,13 +261,13 @@ public final class FullMode implements Listener {
         stages.handle(owner, org.bukkit.event.block.BlockPistonExtendEvent.class, EventStage.OBSERVE, e -> { edited(e.getBlock()); for (Block b : e.getBlocks()) edited(b); });
         stages.handle(owner, org.bukkit.event.block.BlockPistonRetractEvent.class, EventStage.OBSERVE, e -> { edited(e.getBlock()); for (Block b : e.getBlocks()) edited(b); });
         stages.handle(owner, org.bukkit.event.entity.EntityChangeBlockEvent.class, EventStage.OBSERVE, e -> edited(e.getBlock()));
-        var tasks = core.tasks().of(owner, "antixray");
-        tasks.timer(1, 1, this::tick);
-        tasks.timer(2, 2, this::eyes);
-        tasks.timer(5, 5, this::entities);
-        tasks.timer(10, 10, this::slow);
-        tasks.timer(20, 20, this::decideAll);
-        tasks.timer(40, 40, this::seeTick);
+        cost.start();
+        tasks.timer(1, 1, cost.timed(this::tick));
+        tasks.timer(2, 2, cost.timed(this::eyes));
+        tasks.timer(5, 5, cost.timed(this::entities));
+        tasks.timer(10, 10, cost.timed(this::slow));
+        tasks.timer(20, 20, cost.timed(this::decideAll));
+        tasks.timer(40, 40, cost.timed(this::seeTick));
         tasks.timer(1200, 1200, this::reportFailures);
         tasks.timer(6000, 6000, () -> saveSeen(false));
         tasks.timer(1200, 72000, () -> {
@@ -238,7 +277,7 @@ public final class FullMode implements Listener {
             seenWriter.execute(() -> seenStore.retire(cutoff));
         });
         // players already online (a plugin reload or re-enable) hold chunks sent without this filter: masked ones get them again
-        for (Player p : Bukkit.getOnlinePlayers()) join(p, true);
+        for (Player p : Bukkit.getOnlinePlayers()) forPlayer(p, () -> { if (p.isOnline()) join(p, true); });
         started = System.currentTimeMillis();
         if (!settings.protection()) owner.getLogger().info("Anti-xray is installed and switched OFF. Switch it on for everyone with /antixray on.");
     }
@@ -264,20 +303,30 @@ public final class FullMode implements Listener {
 
     /** Sends a viewer his chunks again (through Core's view or the own handlers, masked or real as decided now). */
     private record Refresh(Viewer viewer, UUID world, Iterator<Long> chunks) {}
+    /** Viewers whose chunks go out again, oldest first; guarded by itself (commands and Folia's threads add to it). */
     private final java.util.LinkedHashMap<UUID, Refresh> refreshes = new java.util.LinkedHashMap<>();
 
     void refreshChunks() {
-        for (int budget = 0; budget < 16 && !refreshes.isEmpty(); budget++) {
-            var next = refreshes.pollFirstEntry();
-            Refresh work = next.getValue();
+        for (int budget = 0; budget < 16; budget++) {
+            Refresh work;
+            long key;
+            synchronized (refreshes) {
+                if (refreshes.isEmpty()) break;
+                work = refreshes.pollFirstEntry().getValue();
+                Viewer v = work.viewer();
+                Player player = v.player;
+                if (viewers.get(v.id) != v || !player.isOnline() || !work.world().equals(player.getWorld().getUID())
+                        || !work.chunks().hasNext()) continue;
+                key = work.chunks().next();
+                if (work.chunks().hasNext()) refreshes.put(v.id, work);
+            }
             Viewer v = work.viewer();
             Player player = v.player;
-            if (viewers.get(v.id) != v || !player.isOnline() || !work.world().equals(player.getWorld().getUID())
-                    || !work.chunks().hasNext()) continue;
-            long key = work.chunks().next();
-            if (corePath != null) corePath.resend(player, key);
-            else if (v.heldChunks.contains(key)) sender.resend(v, player.getWorld(), ViewerState.keyX(key), ViewerState.keyZ(key));
-            if (work.chunks().hasNext()) refreshes.put(v.id, work);
+            // the chunk goes out from the player's own thread (Folia); at once on the main thread elsewhere
+            forPlayer(player, () -> {
+                if (corePath != null) corePath.resend(player, key);
+                else if (v.heldChunks.contains(key)) sender.resend(v, player.getWorld(), ViewerState.keyX(key), ViewerState.keyZ(key));
+            });
         }
     }
 
@@ -286,7 +335,7 @@ public final class FullMode implements Listener {
         int x = p.getLocation().getBlockX() >> 4, z = p.getLocation().getBlockZ() >> 4;
         List<Long> nearby = new ArrayList<>(held);
         nearby.sort(java.util.Comparator.comparingDouble(k -> Math.hypot(ViewerState.keyX(k) - x, ViewerState.keyZ(k) - z)));
-        refreshes.put(v.id, new Refresh(v, p.getWorld().getUID(), nearby.iterator()));
+        synchronized (refreshes) { refreshes.put(v.id, new Refresh(v, p.getWorld().getUID(), nearby.iterator())); }
         return nearby.size();
     }
 
@@ -328,6 +377,7 @@ public final class FullMode implements Listener {
         }
         try { if (listening != null) listening.close(); } catch (Exception ignored) { }
         if (workers != null) workers.shutdownNow();
+        if (tasks != null) tasks.close();
     }
 
     /** require() switches the survey on in the next tick: listen once it runs. */
@@ -338,7 +388,7 @@ public final class FullMode implements Listener {
                 for (Chunk c : w.getLoadedChunks()) core.survey().rooms().cached(w, c.getX(), c.getZ()).ifPresent(this::record);
         } catch (IllegalStateException notYet) {
             if (attempt > 200) { off("Vystorm Core's world survey did not start (" + notYet.getMessage() + ")."); return; }
-            Bukkit.getScheduler().runTaskLater(owner, () -> listen(attempt + 1), 1);
+            tasks.later(1, () -> listen(attempt + 1));
         }
     }
 
@@ -468,7 +518,7 @@ public final class FullMode implements Listener {
             if (resend && v.masked) resend(v, p);
             return v;
         }
-        Consumer<String> failed = why -> Bukkit.getScheduler().runTask(owner, () -> notTapped(p, v, why, attempt));
+        Consumer<String> failed = why -> tasks.entity(p, () -> notTapped(p, v, why, attempt));
         try {
             String why = Tap.attach(filter, engine, v, nms.channel(p), failed);
             if (why != null) { v.tapped = false; v.masked = false; failed.accept(why); }
@@ -511,7 +561,7 @@ public final class FullMode implements Listener {
         if (!p.isOnline() || viewers.get(p.getUniqueId()) != v) return;
         if (attempt < 3) {
             recordFailure(why, p.getName(), "retrying connection filter");
-            Bukkit.getScheduler().runTaskLater(owner, () -> { if (p.isOnline() && viewers.get(p.getUniqueId()) == v) join(p, true, attempt + 1); }, 20);
+            tasks.entityLater(p, 20, () -> { if (p.isOnline() && viewers.get(p.getUniqueId()) == v) join(p, true, attempt + 1); });
             return;
         }
         if (wantMasked(p) && settings.protects(p.getWorld().getName())) {
@@ -548,11 +598,11 @@ public final class FullMode implements Listener {
 
     boolean wantMasked(UUID id) { return MaskRule.masked(id, offReason == null && engine != null, settings.protection(), see); }
 
-    private void decideAll() { for (Player p : Bukkit.getOnlinePlayers()) decide(p); }
+    private void decideAll() { for (Player p : Bukkit.getOnlinePlayers()) forPlayer(p, () -> decide(p)); }
 
     /** Applies a change of the masked state to any viewer: a player gets his chunks again, a viewer without a player only the state. */
     void apply(Viewer v) {
-        if (v.player != null) { decide(v.player); return; }
+        if (v.player != null) { Player p = v.player; forPlayer(p, () -> decide(p)); return; }
         boolean want = wantMasked(v.id);
         if (want == v.masked) return;
         if (want) { v.revealAll = false; v.masked = true; v.lastEyeCell = Long.MIN_VALUE; } else unmask(v, false);
@@ -577,19 +627,38 @@ public final class FullMode implements Listener {
     void unmask(Viewer v, boolean resend) {
         v.masked = false;
         v.queue.clear();
-        showAll(v);
+        try { showAll(v); }
+        catch (RuntimeException failed) { // the chunks below must still go out real
+            engine.warn("show entities", "Anti-xray: hidden entities could not all be shown again (" + failed + "); they appear when they move or the chunk is sent again.");
+        }
         v.state.clear();
         if (resend && v.player != null && v.player.isOnline() && sender != null) resend(v, v.player);
     }
 
+    /** Shows every entity hidden from the viewer again, on the player's own thread (Folia; at once elsewhere). */
     private void showAll(Viewer v) {
         if (v.player == null) return;
+        forPlayer(v.player, () -> showAllNow(v));
+    }
+
+    /**
+     * Player's thread. On Folia an entity in another region cannot be shown from here: it stays in the hidden list
+     * and {@link #entities()} shows it once it is near the player (on Paper, Purpur and Spigot every entity is owned).
+     */
+    private void showAllNow(Viewer v) {
+        if (v.player == null) return;
+        boolean kept = false;
         for (UUID id : new ArrayList<>(v.hiddenEntities)) {
             Entity e = Bukkit.getEntity(id);
+            if (e != null && !Vystorm.vystorm_core.schedule.TaskGroup.owns(e)) { kept = true; continue; }
             if (e != null) v.player.showEntity(owner, e);
+            v.hiddenEntities.remove(id);
+            v.hiddenPlayers.remove(id);
         }
-        v.hiddenEntities.clear();
-        v.hiddenPlayers.clear();
+        if (!kept) {
+            v.hiddenEntities.clear();
+            v.hiddenPlayers.clear();
+        }
         Set<Integer> missing;
         synchronized (v.suppressedAdds) {
             missing = Set.copyOf(v.suppressedAdds);
@@ -597,7 +666,8 @@ public final class FullMode implements Listener {
         }
         if (!missing.isEmpty()) {
             for (Entity entity : v.player.getWorld().getEntities()) {
-                if (missing.contains(entity.getEntityId()) && !v.player.equals(entity)) {
+                // Folia: even the entity id of another region's entity is off limits; those (far away) stay unsent
+                if (Vystorm.vystorm_core.schedule.TaskGroup.owns(entity) && !v.player.equals(entity) && missing.contains(entity.getEntityId())) {
                     v.player.hideEntity(owner, entity);
                     v.player.showEntity(owner, entity);
                 }
@@ -633,7 +703,8 @@ public final class FullMode implements Listener {
             if (v.lightLater.size() == 0) continue;
             World lw = v.player != null ? (v.player.isOnline() ? v.player.getWorld() : null) : Bukkit.getWorld(v.state.world()); // a viewer without a player: its world
             if (!v.masked || v.revealAll || lw == null) { v.lightLater.clear(); continue; }
-            sender.flushLight(v, lw);
+            if (v.player == null) sender.flushLight(v, lw);
+            else forPlayer(v.player, () -> sender.flushLight(v, lw));
         }
         // chunks that were not sent because they could not be rewritten: asked again (at most twice per chunk)
         int r = 0;
@@ -643,10 +714,12 @@ public final class FullMode implements Listener {
             Viewer v = viewers.get(e.viewer());
             World w = Bukkit.getWorld(e.world());
             if (v == null || v.player == null || !v.player.isOnline() || w == null || !w.equals(v.player.getWorld())) continue;
-            Object lc = nms.chunkNow(nms.level(w), ViewerState.keyX(e.chunk()), ViewerState.keyZ(e.chunk()));
-            if (lc == null) continue;
-            v.sink.accept(nms.chunkPacket(nms.level(w), lc));
-            stats.inc("chunksAskedAgain");
+            forPlayer(v.player, () -> {
+                Object lc = nms.chunkNow(nms.level(w), ViewerState.keyX(e.chunk()), ViewerState.keyZ(e.chunk()));
+                if (lc == null) return;
+                v.sink.accept(nms.chunkPacket(nms.level(w), lc));
+                stats.inc("chunksAskedAgain");
+            });
         }
         engine.releaseResends(System.currentTimeMillis());
         // Core path: single block updates players may see, checked for doors that opened (adds to engine.resend)
@@ -659,14 +732,17 @@ public final class FullMode implements Listener {
             World w = Bukkit.getWorld(e.getKey());
             if (w == null) continue;
             int cx = ViewerState.keyX(e.getValue()), cz = ViewerState.keyZ(e.getValue());
-            Object lc = null;
-            for (Viewer v : viewers.values()) {
-                if (!v.masked || v.revealAll || v.player == null || !e.getKey().equals(v.state.world()) || v.state.chunk(cx, cz) == null) continue;
-                if (lc == null) lc = nms.chunkNow(nms.level(w), cx, cz);
-                if (lc == null) break;
-                v.sink.accept(nms.chunkPacket(nms.level(w), lc));
-                stats.inc("roomResends");
-            }
+            // the chunk is read on its own thread (Folia: its region; at once on the main thread elsewhere)
+            atChunk(w, cx, cz, () -> {
+                Object lc = null;
+                for (Viewer v : viewers.values()) {
+                    if (!v.masked || v.revealAll || v.player == null || !e.getKey().equals(v.state.world()) || v.state.chunk(cx, cz) == null) continue;
+                    if (lc == null) lc = nms.chunkNow(nms.level(w), cx, cz);
+                    if (lc == null) break;
+                    v.sink.accept(nms.chunkPacket(nms.level(w), lc));
+                    stats.inc("roomResends");
+                }
+            });
         }
         // surveys for held chunks
         int n = 0;
@@ -676,44 +752,54 @@ public final class FullMode implements Listener {
             World w = Bukkit.getWorld(e.getKey());
             if (w == null) continue;
             core.survey().rooms().request(w, ViewerState.keyX(e.getValue()), ViewerState.keyZ(e.getValue()))
-                    .thenAccept(s -> { if (s != null) Bukkit.getScheduler().runTask(owner, () -> record(s)); });
+                    .thenAccept(s -> { if (s != null) tasks.now(() -> record(s)); });
         }
         // corrections: base masks that grew
-        n = 0;
-        for (Iterator<Map.Entry<UUID, Long>> it = engine.dirty.iterator(); it.hasNext() && n < 64; ) {
+        int[] corrected = {0};
+        for (Iterator<Map.Entry<UUID, Long>> it = engine.dirty.iterator(); it.hasNext() && corrected[0] < 64; ) {
             Map.Entry<UUID, Long> e = it.next();
             it.remove();
             WorldMasks wm = engine.world(e.getKey());
             World w = Bukkit.getWorld(e.getKey());
             if (wm == null || w == null) continue;
             int cx = ViewerState.keyX(e.getValue()), cz = ViewerState.keyZ(e.getValue());
-            MaskBuilder.Result base = null;
-            for (Viewer v : viewers.values()) {
-                if (!v.masked || v.revealAll || !e.getKey().equals(v.state.world())) continue;
-                ViewChunk vc = v.state.chunk(cx, cz);
-                if (vc == null) continue;
-                if (base == null) base = wm.base(cx, cz);
-                if (base == null) break;
-                long[][] wider = base.shown();
-                Vystorm.vystorm_core.survey.ChunkSurvey rec = wm.record(cx, cz);
-                if (rec != null) {
-                    vc.survey(WorldMasks.memoryKey(rec), rec.ruleHash(), wm.neighbourHashes(cx, cz));
-                    // a chunk that went out before its survey gets the player's seen memory with the correction
-                    var memory = engine.memory;
-                    var seen = memory == null || v.revealAll ? null : memory.lookup(v.id, e.getKey(), cx, cz, WorldMasks.memoryKey(rec), rec.ruleHash(), wm.neighbourHashes(cx, cz), engine.edits.lastAround(e.getKey(), cx, cz), System.currentTimeMillis());
-                    if (seen != null) wider = MaskBuilder.or(wider, seen.asMask(vc.sections()));
-                }
-                long[][] added = vc.widenBase(wider);
-                int cells = sender.correct(v, w, cx, cz, added);
-                if (cells > 0) { stats.inc("corrections"); n++; }
-            }
+            // on the chunk's own thread (Folia: its region; there a chunk handed over counts as one correction)
+            if (!atChunk(w, cx, cz, () -> corrected[0] += correct(wm, w, e.getKey(), cx, cz))) corrected[0]++;
         }
-        // reveals within the byte budget
+        // reveals within the byte budget, each from the player's own thread (Folia; at once elsewhere)
         for (Viewer v : viewers.values()) {
             if (!v.masked || v.queue.size() == 0 || v.player == null) continue;
-            List<RevealQueue.Item> items = v.queue.take(settings.bytesPerTick());
-            sender.send(v, v.player.getWorld(), items, "walk");
+            forPlayer(v.player, () -> {
+                List<RevealQueue.Item> items = v.queue.take(settings.bytesPerTick());
+                sender.send(v, v.player.getWorld(), items, "walk");
+            });
         }
+    }
+
+    /** The correction of one chunk for every masked viewer holding it; returns how many viewers got cells (chunk's thread). */
+    private int correct(WorldMasks wm, World w, UUID world, int cx, int cz) {
+        int n = 0;
+        MaskBuilder.Result base = null;
+        for (Viewer v : viewers.values()) {
+            if (!v.masked || v.revealAll || !world.equals(v.state.world())) continue;
+            ViewChunk vc = v.state.chunk(cx, cz);
+            if (vc == null) continue;
+            if (base == null) base = wm.base(cx, cz);
+            if (base == null) break;
+            long[][] wider = base.shown();
+            Vystorm.vystorm_core.survey.ChunkSurvey rec = wm.record(cx, cz);
+            if (rec != null) {
+                vc.survey(WorldMasks.memoryKey(rec), rec.ruleHash(), wm.neighbourHashes(cx, cz));
+                // a chunk that went out before its survey gets the player's seen memory with the correction
+                var memory = engine.memory;
+                var seen = memory == null || v.revealAll ? null : memory.lookup(v.id, world, cx, cz, WorldMasks.memoryKey(rec), rec.ruleHash(), wm.neighbourHashes(cx, cz), engine.edits.lastAround(world, cx, cz), System.currentTimeMillis());
+                if (seen != null) wider = MaskBuilder.or(wider, seen.asMask(vc.sections()));
+            }
+            long[][] added = vc.widenBase(wider);
+            int cells = sender.correct(v, w, cx, cz, added);
+            if (cells > 0) { stats.inc("corrections"); n++; }
+        }
+        return n;
     }
 
     /** Runs the self-test again on a loaded chunk next to a player (or the spawn); switches everyone off only if it fails. */
@@ -728,12 +814,21 @@ public final class FullMode implements Listener {
             w = p.getWorld(); cx = l.getBlockX() >> 4; cz = l.getBlockZ() >> 4;
             break;
         }
-        if (w == null) {
+        boolean atSpawn = w == null;
+        if (atSpawn) {
             w = Bukkit.getWorlds().get(0);
             Location s = w.getSpawnLocation();
             cx = s.getBlockX() >> 4; cz = s.getBlockZ() >> 4;
-            w.getChunkAt(cx, cz);
         }
+        World tw = w;
+        int tx = cx, tz = cz;
+        // the test chunk is read on its own thread (Folia: its region; at once on the main thread elsewhere)
+        atChunk(tw, tx, tz, () -> recheckAt(tw, tx, tz, atSpawn));
+    }
+
+    /** The self-test again on one chunk, then (when it fails) on the spawn chunk; on the test chunk's thread. */
+    private void recheckAt(World w, int cx, int cz, boolean load) {
+        if (load) w.getChunkAt(cx, cz);
         // with the bitset form found at start (a chunk without light reads as either form); a live chunk can change
         // while it is tested, so only a second failure on the spawn chunk counts as a format difference
         Throwable first;
@@ -742,15 +837,18 @@ public final class FullMode implements Listener {
             owner.getLogger().info("Anti-xray: a packet could not be read, so the self-test ran again and passes (" + r.summary() + "): the failure belonged to that packet, which was not sent; the protection stays on.");
             return;
         } catch (Throwable failure) { first = failure; }
-        try {
-            World s = Bukkit.getWorlds().get(0);
-            Location sp = s.getSpawnLocation();
-            s.getChunkAt(sp.getBlockX() >> 4, sp.getBlockZ() >> 4);
-            SelfTest.Result r = SelfTest.run(nms, engine.tables, s, sp.getBlockX() >> 4, sp.getBlockZ() >> 4, fill(s), bitsetBytes);
-            owner.getLogger().info("Anti-xray: a packet could not be read; the self-test failed once (" + first + ") but passes on the spawn chunk (" + r.summary() + "); the protection stays on.");
-        } catch (Throwable failure) {
-            engine.breakdown("the self-test failed twice when it ran again after a packet could not be read (" + first + "; " + failure + ")");
-        }
+        World s = Bukkit.getWorlds().get(0);
+        Location sp = s.getSpawnLocation();
+        Throwable once = first;
+        atChunk(s, sp.getBlockX() >> 4, sp.getBlockZ() >> 4, () -> {
+            try {
+                s.getChunkAt(sp.getBlockX() >> 4, sp.getBlockZ() >> 4);
+                SelfTest.Result r = SelfTest.run(nms, engine.tables, s, sp.getBlockX() >> 4, sp.getBlockZ() >> 4, fill(s), bitsetBytes);
+                owner.getLogger().info("Anti-xray: a packet could not be read; the self-test failed once (" + once + ") but passes on the spawn chunk (" + r.summary() + "); the protection stays on.");
+            } catch (Throwable failure) {
+                engine.breakdown("the self-test failed twice when it ran again after a packet could not be read (" + once + "; " + failure + ")");
+            }
+        });
     }
 
     /** Eye moved (or a second passed): a search on a worker, the latest position wins. */
@@ -759,13 +857,17 @@ public final class FullMode implements Listener {
         long now = System.currentTimeMillis();
         for (Viewer v : viewers.values()) {
             Player p = v.player;
-            if (!v.masked || v.revealAll || p == null || !p.isOnline() || p.getGameMode() == GameMode.SPECTATOR) continue;
-            Location eye = p.getEyeLocation();
-            long cell = RevealSearch.pack(eye.getBlockX(), eye.getBlockY(), eye.getBlockZ());
-            if (cell == v.lastEyeCell && now - v.lastSearchMillis < 1000) continue;
-            v.lastEyeCell = cell;
-            v.lastSearchMillis = now;
-            search(v, p.getWorld(), eye.getX(), eye.getY(), eye.getZ());
+            if (!v.masked || v.revealAll || p == null) continue;
+            // the player is read on his own thread (Folia; at once on the main thread elsewhere)
+            forPlayer(p, () -> {
+                if (!p.isOnline() || p.getGameMode() == GameMode.SPECTATOR) return;
+                Location eye = p.getEyeLocation();
+                long cell = RevealSearch.pack(eye.getBlockX(), eye.getBlockY(), eye.getBlockZ());
+                if (cell == v.lastEyeCell && now - v.lastSearchMillis < 1000) return;
+                v.lastEyeCell = cell;
+                v.lastSearchMillis = now;
+                search(v, p.getWorld(), eye.getX(), eye.getY(), eye.getZ());
+            });
         }
     }
 
@@ -801,11 +903,15 @@ public final class FullMode implements Listener {
         dig(b.getWorld(), List.of(b), true);
     }
 
-    private final java.util.ArrayDeque<List<Block>> blastBatches = new java.util.ArrayDeque<>();
+    /** Rest of large explosions, 64 blocks a tick (filled from the explosion's thread, taken by the timer). */
+    private final java.util.Queue<List<Block>> blastBatches = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
     void processBlastBatch() {
         List<Block> blast = blastBatches.poll();
-        if (blast != null) dig(blast.get(0).getWorld(), blast, false);
+        if (blast == null) return;
+        Block at = blast.get(0);
+        // read where the explosion was (Folia: that region's thread; at once on the main thread elsewhere)
+        atChunk(at.getWorld(), at.getX() >> 4, at.getZ() >> 4, () -> dig(at.getWorld(), blast, false));
     }
 
     void exploded(World w, List<Block> blocks) {
@@ -846,7 +952,24 @@ public final class FullMode implements Listener {
             Player p = v.player;
             if (p == null || !p.isOnline()) continue;
             if (!v.masked || v.revealAll) { if (!v.hiddenEntities.isEmpty() || !v.suppressedAdds.isEmpty()) showAll(v); continue; }
-            for (Entity e : p.getNearbyEntities(96, 96, 96)) {
+            // entities are looked at and hidden on the player's own thread (Folia; at once on the main thread elsewhere)
+            forPlayer(p, () -> entitiesOf(v, p));
+        }
+        if (!viewers.isEmpty()) stats.sample("entityMillis", (System.nanoTime() - t0) / 1e6);
+    }
+
+    /** One viewer's entities (his thread). */
+    private void entitiesOf(Viewer v, Player p) {
+        if (!p.isOnline()) return;
+        List<Entity> near;
+        try { near = p.getNearbyEntities(96, 96, 96); }
+        catch (IllegalStateException otherRegion) {
+            // Folia: the box reaches into chunks of another region; the next round looks again
+            engine.warn("entities off region", "Anti-xray: the entities around " + p.getName() + " could not be read from his region this time (" + otherRegion.getMessage() + ").");
+            return;
+        }
+        for (Entity e : near) {
+                if (!Vystorm.vystorm_core.schedule.TaskGroup.owns(e)) continue; // Folia: another region's entity (next round)
                 Location l = e.getLocation();
                 boolean hide = v.state.hidden(l.getBlockX(), l.getBlockY(), l.getBlockZ()) && v.state.hidden(l.getBlockX(), l.getBlockY() + 1, l.getBlockZ());
                 UUID id = e.getUniqueId();
@@ -865,9 +988,7 @@ public final class FullMode implements Listener {
                     p.showEntity(owner, e);
                     stats.inc("entityResends");
                 }
-            }
         }
-        if (!viewers.isEmpty()) stats.sample("entityMillis", (System.nanoTime() - t0) / 1e6);
     }
 
     /** Every half second: open cells for chunks near masked players, and the stuck check. */
@@ -877,8 +998,12 @@ public final class FullMode implements Listener {
         for (Viewer v : viewers.values()) {
             Player p = v.player;
             if (!v.masked || v.revealAll || p == null || !p.isOnline() || engine.protectedWorld(p.getWorld().getUID()) == null) continue;
-            askCells(v, p);
-            if (settings.stuckCheck() && p.getGameMode() != GameMode.SPECTATOR) stuck(v, p, now);
+            // around the player on his own thread (Folia; at once on the main thread elsewhere)
+            forPlayer(p, () -> {
+                if (!p.isOnline()) return;
+                askCells(v, p);
+                if (settings.stuckCheck() && p.getGameMode() != GameMode.SPECTATOR) stuck(v, p, now);
+            });
         }
     }
 
@@ -1134,9 +1259,11 @@ public final class FullMode implements Listener {
         // what the edit exposed is revealed when it is done (its last chunk plus a second, or at once when the
         // writer says so through the view): a restore covered its cells first, and a reveal half way through could
         // show cells that a later chunk of the same edit closes in again
-        EditBatch b = editBatches.computeIfAbsent(c.editId(), id -> new EditBatch(c.world().getUID()));
-        b.lastTick = ticks;
-        for (int i = 0; i < c.size() && b.size < EditBatch.MAX_CELLS; i++) b.add(at.esoren.vystormantixray.reveal.RevealSearch.pack(c.x(i), c.y(i), c.z(i)));
+        synchronized (editBatches) { // Folia: edits arrive on region threads, the timer takes them on the global one
+            EditBatch b = editBatches.computeIfAbsent(c.editId(), id -> new EditBatch(c.world().getUID()));
+            b.lastTick = ticks;
+            for (int i = 0; i < c.size() && b.size < EditBatch.MAX_CELLS; i++) b.add(at.esoren.vystormantixray.reveal.RevealSearch.pack(c.x(i), c.y(i), c.z(i)));
+        }
     }
 
     /** The cells of one bulk edit waiting for the reveal of what it exposed (server thread). */
@@ -1171,36 +1298,46 @@ public final class FullMode implements Listener {
     }
 
     /** The writer of an edit says it is done (the view's edited call). */
-    void editDone(UUID editId) { EditBatch b = editBatches.get(editId); if (b != null) b.done = true; }
+    void editDone(UUID editId) { synchronized (editBatches) { EditBatch b = editBatches.get(editId); if (b != null) b.done = true; } }
 
     /** One finished edit per tick: what it exposed, for every masked viewer of its world. */
     private void edits() {
-        if (editBatches.isEmpty()) return;
-        java.util.Iterator<Map.Entry<UUID, EditBatch>> it = editBatches.entrySet().iterator();
-        while (it.hasNext()) {
-            EditBatch b = it.next().getValue();
-            if (!b.done && ticks - b.lastTick < 20) continue;
-            it.remove();
-            WorldMasks wm = engine.protectedWorld(b.world);
-            World w = Bukkit.getWorld(b.world);
-            if (wm == null || w == null) return;
-            long t0 = System.nanoTime();
-            long[] cells = java.util.Arrays.copyOf(b.cells, b.size);
-            for (Viewer v : viewers.values()) {
-                if (!v.masked || v.revealAll || v.player == null || !b.world.equals(v.state.world())) continue;
+        EditBatch b = null;
+        synchronized (editBatches) {
+            if (editBatches.isEmpty()) return;
+            java.util.Iterator<Map.Entry<UUID, EditBatch>> it = editBatches.entrySet().iterator();
+            while (it.hasNext()) {
+                EditBatch next = it.next().getValue();
+                if (!next.done && ticks - next.lastTick < 20) continue;
+                it.remove();
+                b = next;
+                break;
+            }
+        }
+        if (b == null) return;
+        WorldMasks wm = engine.protectedWorld(b.world);
+        World w = Bukkit.getWorld(b.world);
+        if (wm == null || w == null) return;
+        long t0 = System.nanoTime();
+        long[] cells = java.util.Arrays.copyOf(b.cells, b.size);
+        UUID world = b.world;
+        for (Viewer v : viewers.values()) {
+            if (!v.masked || v.revealAll || v.player == null || !world.equals(v.state.world())) continue;
+            // each viewer from his own thread (Folia; at once on the main thread elsewhere)
+            forPlayer(v.player, () -> {
                 WorldCells wc = new SurveyCells(wm.source(), wm.minY(), wm.minY() + wm.sections() * 16);
                 RevealSearch.Found f = RevealSearch.edited(wc, cells, v.state, settings.reveal().lead(), 8);
                 RevealSearch.Expansion e = f.cells.isEmpty() && f.pairs.isEmpty() ? null : RevealSearch.expand(wc, f, v.state, p -> false, true);
                 // reveals queued before the restore may name covered cells (the old open space): searched again instead
                 if (unguard(v, cells)) { v.queue.clear(); v.lastEyeCell = Long.MIN_VALUE; }
-                if (e == null || e.isEmpty()) continue;
+                if (e == null || e.isEmpty()) return;
                 v.queue.add(e, true);
                 sender.send(v, w, v.queue.take(0), "edit");
                 stats.inc("editReveals");
-            }
-            stats.sample("editMillis", (System.nanoTime() - t0) / 1e6);
-            return; // one edit per tick
+            });
         }
+        stats.sample("editMillis", (System.nanoTime() - t0) / 1e6);
+        // one edit per tick
     }
 
     private java.nio.file.Path editsFile() { return owner.getDataFolder().toPath().resolve("seen").resolve("edits.bin"); }
@@ -1408,7 +1545,7 @@ public final class FullMode implements Listener {
     }
 
     /** Every two seconds: the time limit, and the action bar reminder for everyone who has see on. */
-    private final Map<UUID, Long> reminders = new java.util.HashMap<>();
+    private final Map<UUID, Long> reminders = new ConcurrentHashMap<>();
     void seeTick() {
         long now = System.currentTimeMillis();
         int max = settings.seeMaxMinutes();
@@ -1525,6 +1662,10 @@ public final class FullMode implements Listener {
                 "held", stats.get("chunksHeld"), "timeouts", stats.get("holdTimeouts"),
                 "saved", before == 0 ? "0 %" : String.format(Locale.ROOT, "%.0f %%", 100.0 * (before - after) / before),
                 "micros", micros));
+        double ms = cost.millisPerSecond();
+        out.add(lang.plain(s, "status.cost", "ms", String.format(Locale.ROOT, "%.1f", ms),
+                "share", String.format(Locale.ROOT, "%.2f %%", ms / 10.0),
+                "perPlayer", masked == 0 ? "-" : String.format(Locale.ROOT, "%.2f", ms / masked)));
         out.add(lang.plain(s, "status.reveals", "pairs", stats.get("pairsQueued"), "cells", stats.get("revealCells"),
                 "kb", stats.get("revealBytes") / 1024, "digs", stats.get("digReveals"), "rescues", stats.get("stuckRescues"),
                 "corrections", stats.get("corrections")));

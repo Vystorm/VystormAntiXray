@@ -1,3 +1,9 @@
+## 0.5.0 — 2026-12-16
+
+- Runs on Folia: ores and caves below the ground are masked and revealed there as on Paper. On Folia it needs Vystorm Core 0.88.1 or newer (Core's world survey runs on Folia from that version); with an older Core the masking stays off there, with one console line and the reason in `/antixray status`. Paper, Purpur and Spigot work as before and keep Vystorm Core 0.88.0 as the minimum; all of the plugin's scheduling now goes through Vystorm Core.
+- Requires Vystorm Core 0.88.0 or newer.
+- `/antixray status` shows what the anti-xray costs the server: the main-thread milliseconds per second of its repeating work over the last minute, the share of the server's time and the milliseconds per masked player.
+
 ## 0.4.2 — 2026-12-09
 
 - Minecraft 26.4 (Paper 26.4): the plugin no longer switches itself off there. 26.4 stores one biome per block in the chunk data; the plugin reads that layout from the server, and its start check with a real chunk still decides whether the protection runs. Later 26.x versions are tried the same way and stay off with a console line when that check fails. With a Vystorm Core older than 0.84.0 it uses its own packet handlers there (Core's packet view runs on 26.4 from Core 0.84.0).

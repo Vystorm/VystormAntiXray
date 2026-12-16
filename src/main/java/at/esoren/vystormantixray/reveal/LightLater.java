@@ -45,7 +45,7 @@ public final class LightLater {
     public static boolean recent(long lastEditMillis, long nowMillis) { return lastEditMillis > 0 && nowMillis - lastEditMillis < RECENT_MILLIS; }
 
     /** Light sections of a chunk to send once the light has settled. */
-    public void add(int cx, int cz, BitSet sections, long tick) {
+    public synchronized void add(int cx, int cz, BitSet sections, long tick) {
         if (sections.isEmpty()) return;
         Entry e = pending.computeIfAbsent(key(cx, cz), k -> { Entry n = new Entry(); n.first = tick; return n; });
         if (e.sent) { e.sent = false; e.first = tick; }
@@ -54,7 +54,7 @@ public final class LightLater {
     }
 
     /** The light updates due in this tick; each chunk comes twice (settled, then {@link #AGAIN} ticks later). */
-    public List<Due> due(long tick) {
+    public synchronized List<Due> due(long tick) {
         if (pending.isEmpty()) return List.of();
         List<Due> out = new ArrayList<>();
         for (Iterator<Map.Entry<Long, Entry>> it = pending.entrySet().iterator(); it.hasNext(); ) {
@@ -70,9 +70,9 @@ public final class LightLater {
     }
 
     /** World change, configuration, unmask: nothing pending is valid any more. */
-    public void clear() { pending.clear(); }
+    public synchronized void clear() { pending.clear(); }
 
-    public int size() { return pending.size(); }
+    public synchronized int size() { return pending.size(); }
 
     static long key(int cx, int cz) { return ((long) cx << 32) | (cz & 0xFFFFFFFFL); }
     static int keyX(long k) { return (int) (k >> 32); }

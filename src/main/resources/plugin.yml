@@ -13,3 +13,4 @@ permissions:
   vystormantixray.see:
     description: /antixray see switches the real world on for yourself (ends on quit, restart and after see.max-minutes). Nobody is exempt without it.
     default: op
+folia-supported: true
