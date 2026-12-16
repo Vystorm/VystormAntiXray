@@ -133,6 +133,8 @@ class NoTestModeTest {
         now.set("hold-millis", 1000);
         now.set("protection.excluded-worlds", null);
         now.set("see.reminder-seconds", null);
+        now.set("protection.enabled", false); // ships ON since 0.5.1; an old config keeps its own OFF
+        assertFalse(Settings.read(old).protection(), "read alone, an old enabled: false is off (DefaultOnMigration switches it on once at start)");
         assertEquals(Settings.read(now), Settings.read(old), "0.2.0's config gives the same settings");
         assertEquals(now.getKeys(true), old.getKeys(true), "test mode never had a key: nothing to ignore or migrate");
         old.set("protection.enabled", true);

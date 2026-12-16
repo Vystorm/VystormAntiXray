@@ -5,11 +5,11 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * The switches of the plugin with their keys in config.yml, listed in Core's {@code /vadmin features}. The protection
- * itself ships OFF: a server owner switches it on with {@code /antixray on} once the worlds are surveyed.
+ * itself ships ON since 0.5.1 (owner rule: features on by default); {@code /antixray off} switches it off.
  */
 enum Feature {
     /** Master switch: every player gets the masked world (ops and spectators too), except while his /antixray see is on. */
-    PROTECTION("protection.enabled", false),
+    PROTECTION("protection.enabled", true),
     /** Mobs, items and other players in hidden cells are not sent (players keep their tab list entry). */
     ENTITIES("entities.enabled", true),
     /** A player whose own surroundings would stay fake stone for more than a few seconds gets them revealed. */

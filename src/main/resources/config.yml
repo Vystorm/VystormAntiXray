@@ -2,14 +2,15 @@
 # netherrack in the Nether, end stone in the End); trees and rooms with a window are always real, closed rooms above
 # the ground are filled with their floor material. Caves, mineshafts, dungeons and the inside of closed buildings show up when a player really gets there. The world itself is never changed. Texts: plugins/<plugin>/lang/<language>.yml.
 #
-# Needs Vystorm Core 0.71.0 or newer (its world survey). Pre-compute your worlds with Core, for example overnight:
+# Needs Vystorm Core 0.88.0 or newer (0.88.1 on Folia) (its world survey). Pre-compute your worlds with Core, for example overnight:
 #   /vadmin survey start world 3000
 # Paper, Purpur and Spigot 26.2 and newer 26.x (26.4 since 0.4.2) in this version.
 
 protection:
-  # The master switch. OFF after installing: survey your worlds first, then /antixray on (or this key and
-  # /vadmin config). While off, nobody is masked.
-  enabled: false
+  # The master switch. ON after installing: chunks are surveyed as they load. Pre-computing your worlds with
+  # /vadmin survey start (see above) takes that work off the first visits. /antixray off (or this key and
+  # /vadmin config) switches it off; while off, nobody is masked.
+  enabled: true
   # Worlds that are protected. Empty = every world.
   worlds: []
   # When worlds is empty, omit only these names. Future worlds stay protected.

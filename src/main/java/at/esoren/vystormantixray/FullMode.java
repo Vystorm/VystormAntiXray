@@ -110,6 +110,15 @@ public final class FullMode implements Listener {
 
     public void onEnable() {
         owner.saveDefaultConfig();
+        java.io.File configFile = new java.io.File(owner.getDataFolder(), "config.yml");
+        if (!DefaultOnMigration.readable(configFile)) {
+            // a config with a YAML error loads as defaults only; saving it would overwrite the admin's text
+            owner.getLogger().warning("config.yml has an error, so the one-time switch-on of 0.5.1 waits until the file loads again; the file was not changed.");
+        } else if (DefaultOnMigration.apply(owner.getConfig())) {
+            DefaultOnMigration.keepCopy(configFile);
+            owner.saveConfig();
+            owner.getLogger().info("Anti-xray 0.5.1: the protection is now on by default and was switched on once; /antixray off switches it off. The previous file is kept as config.yml.before-0.5.1.");
+        }
         settings = Settings.read(owner.getConfig());
         boolean coreOk;
         try { coreOk = CoreApi.atLeast(MIN_CORE) && CoreApi.has("world-survey"); } catch (LinkageError old) { coreOk = false; }

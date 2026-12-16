@@ -73,11 +73,11 @@ class MaskRuleTest {
     }
 
     @Test
-    void givenTheShippedConfig_thenProtectionIsOffAndEveryWorldIsListed() throws Exception {
+    void givenTheShippedConfig_thenProtectionIsOnAndEveryWorldIsListed() throws Exception {
         YamlConfiguration c = new YamlConfiguration();
         try (var in = getClass().getResourceAsStream("/config.yml")) { c.loadFromString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)); }
         Settings s = Settings.read(c);
-        assertFalse(s.protection(), "ships OFF");
+        assertTrue(s.protection(), "ships ON since 0.5.1 (owner: features on by default)");
         assertTrue(s.protects("world") && s.protects("world_nether"), "empty list = every world");
         assertEquals(0, s.holdMillis());
         assertEquals(24, s.reveal().lead());

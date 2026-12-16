@@ -93,7 +93,7 @@ Coming from 0.1.0: `vystormantixray.bypass` and `vystormantixray.spectator` no l
 
 ## Settings (`config.yml`)
 
-- `protection.enabled` (default **false**), `protection.worlds` (empty = every world).
+- `protection.enabled` (default **true** since 0.5.1; servers updating to 0.5.1 are switched on once, a later `/antixray off` stays), `protection.worlds` (empty = every world).
 - `entities.enabled`: hide mobs, items and players in hidden places.
 - `stuck-check.enabled`, `stuck-check.seconds`: on the first check, passable occupied cells and the next open step are corrected. If the player remains stuck for the configured delay, the blocks around them are revealed (logged once per case).
 - `hold-millis` (0 by default, range 0–3000): how long a chunk without survey may wait.
