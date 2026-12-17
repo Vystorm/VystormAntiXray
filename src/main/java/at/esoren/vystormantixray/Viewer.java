@@ -37,13 +37,16 @@ public final class Viewer {
     public final Set<UUID> hiddenPlayers = ConcurrentHashMap.newKeySet();
     /** How often a chunk that could not be rewritten was asked again (chunk key to count). */
     public final java.util.Map<Long, Integer> retried = new ConcurrentHashMap<>();
-    final AtomicBoolean searching = new AtomicBoolean();
-    volatile double[] pendingEye;
-    /** Written on the player's own thread (Folia) and read by the timers: volatile. */
-    volatile long lastEyeCell = Long.MIN_VALUE, lastSearchMillis;
-    volatile long stuckSince;
-    /** Whether the filter is in this viewer's connection. */
-    volatile boolean tapped;
+    /** Whether a reveal search runs for this viewer. Internal, not API. */
+    public final AtomicBoolean searching = new AtomicBoolean();
+    /** The latest eye position (and look) for the next search. Internal, not API. */
+    public volatile double[] pendingEye;
+    /** Written on the player's own thread (Folia) and read by the timers: volatile. Internal, not API. */
+    public volatile long lastEyeCell = Long.MIN_VALUE, lastSearchMillis;
+    /** Since when the player stands in cells his client has as stone (0: not). Internal, not API. */
+    public volatile long stuckSince;
+    /** Whether the filter is in this viewer's connection. Internal, not API. */
+    public volatile boolean tapped;
 
     public Viewer(Player p, UUID world, int minY, int sections, Consumer<Object> sink) {
         this(p.getUniqueId(), p.getName(), p, world, minY, sections, sink);

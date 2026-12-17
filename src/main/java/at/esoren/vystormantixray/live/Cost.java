@@ -1,11 +1,12 @@
-package at.esoren.vystormantixray;
+package at.esoren.vystormantixray.live;
 
 /**
  * Main-thread time of the plugin's repeating work (reveal searches, line of sight, entity hiding, decisions), summed
  * per wall-clock second over the last minute, for the "cost" line of {@code /antixray status}: what the anti-xray
  * really costs the server, as a number an owner can compare with the 1000 ms a second has. Thread-safe and cheap.
+ * Internal, not API.
  */
-final class Cost {
+public final class Cost {
     static final int SECONDS = 60;
 
     private final long[] nanos = new long[SECONDS];
@@ -14,10 +15,10 @@ final class Cost {
 
     Cost(java.util.function.LongSupplier millisClock) { this.clock = millisClock; }
 
-    Cost() { this(System::currentTimeMillis); }
+    public Cost() { this(System::currentTimeMillis); }
 
     /** Runs {@code work} and counts its time; exceptions pass through (counted too). */
-    Runnable timed(Runnable work) {
+    public Runnable timed(Runnable work) {
         return () -> {
             long t0 = System.nanoTime();
             try { work.run(); } finally { add(System.nanoTime() - t0); }
@@ -33,9 +34,9 @@ final class Cost {
 
     /**
      * Mean milliseconds per second over the finished seconds of the last minute (the running second is left out, it
-     * is not over yet); seconds without any work count as 0. 0 before the first full second.
+     * is not over yet); seconds without any work count as 0. 0 before the first full second. Internal, not API.
      */
-    synchronized double millisPerSecond() {
+    public synchronized double millisPerSecond() {
         long now = clock.getAsLong() / 1000;
         long total = 0;
         int seconds = 0;
@@ -51,5 +52,5 @@ final class Cost {
     private long first = Long.MAX_VALUE;
 
     /** Marks the start of measuring (the plugin's timers start now). */
-    synchronized void start() { first = clock.getAsLong() / 1000; }
+    public synchronized void start() { first = clock.getAsLong() / 1000; }
 }

@@ -1,5 +1,6 @@
 package at.esoren.vystormantixray;
 
+import at.esoren.vystormantixray.see.SeeToggles;
 import java.util.UUID;
 import org.bukkit.entity.Player;
 

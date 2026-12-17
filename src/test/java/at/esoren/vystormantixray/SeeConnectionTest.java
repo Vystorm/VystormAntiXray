@@ -1,5 +1,6 @@
 package at.esoren.vystormantixray;
 
+import at.esoren.vystormantixray.see.SeeToggles;
 import static org.junit.jupiter.api.Assertions.*;
 
 import at.esoren.vystormantixray.platform.FakeWire;

@@ -10,6 +10,8 @@ import Vystorm.vystorm_core.panel.PanelSession;
 import Vystorm.vystorm_core.panel.PanelTesting;
 import Vystorm.vystorm_core.panel.PanelContext;
 import Vystorm.vystorm_core.panel.PanelsInterface;
+import at.esoren.vystormantixray.command.AdminCommands;
+import at.esoren.vystormantixray.see.SeeService;
 import java.util.List;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -27,6 +29,8 @@ import org.mockito.ArgumentCaptor;
 class MenuActionsTest {
     private final FullMode plugin = spy(new FullMode(null));
     private final API core = mock(API.class, RETURNS_DEEP_STUBS);
+    private final AdminCommands commands = spy(new AdminCommands(plugin));
+    private final SeeService seeing = spy(new SeeService(plugin));
     private final Player viewer = mock(Player.class);
     private final Inventory inventory = mock(Inventory.class);
     private final Lang lang = mock(Lang.class);
@@ -53,7 +57,9 @@ class MenuActionsTest {
         var tasks = mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
         when(tasks.entity(any(), any())).thenAnswer(i -> { i.<Runnable>getArgument(1).run(); return null; });
         doReturn(tasks).when(plugin).tasks();
-        doReturn(List.of()).when(plugin).statusLines(viewer);
+        doReturn(commands).when(plugin).commands();
+        doReturn(seeing).when(plugin).seeing();
+        doReturn(List.of()).when(commands).statusLines(viewer);
         menu = new AdminMenu(plugin, mock(PanelsInterface.class));
     }
 
@@ -69,11 +75,11 @@ class MenuActionsTest {
 
     @Test void personalSwitchRunsSeeAndBackReturnsToHub() {
         when(viewer.hasPermission(FullMode.SEE)).thenReturn(true);
-        doNothing().when(plugin).see(any(), any(), any());
+        doNothing().when(commands).see(any(), any(), any());
         try (var items = mockConstruction(ItemStack.class)) {
             AdminMenu.Chest.personal(plugin, viewer);
             click(13);
-            verify(plugin).see(viewer, "on", null);
+            verify(commands).see(viewer, "on", null);
             click(45);
             verify(viewer).performCommand("vmenu");
         }
@@ -92,23 +98,23 @@ class MenuActionsTest {
             click(10);
             verify(viewer).closeInventory();
             verify(lang).send(viewer, "admin-denied");
-            verify(plugin, times(1)).switchOn(viewer);
+            verify(commands, times(1)).switchOn(viewer);
         }
     }
 
     @Test void lastWorldWaitsForCoreConfirmationAndRechecksAccess() {
         doReturn(true).when(plugin).lastWorld("world", false);
-        doNothing().when(plugin).world(any(), any(), any(), anyBoolean());
+        doNothing().when(commands).world(any(), any(), any(), anyBoolean());
         menu.changeWorld(viewer, "world", false, () -> {});
         var accept = ArgumentCaptor.forClass(Runnable.class);
         verify(core.dialogs()).confirm(isNull(), eq(viewer), anyString(), anyString(), accept.capture(), any(), any());
-        verify(plugin, never()).world(any(), any(), any(), anyBoolean());
+        verify(commands, never()).world(any(), any(), any(), anyBoolean());
         when(viewer.hasPermission(FullMode.ADMIN)).thenReturn(false);
         accept.getValue().run();
-        verify(plugin, never()).world(any(), any(), any(), anyBoolean());
+        verify(commands, never()).world(any(), any(), any(), anyBoolean());
         when(viewer.hasPermission(FullMode.ADMIN)).thenReturn(true);
         accept.getValue().run();
-        verify(plugin).world(viewer, "world", "off", true);
+        verify(commands).world(viewer, "world", "off", true);
     }
 
     @Test void forgetChestConfirmsOnlyTheSelectedUuidEvenWhenNamedAll() {
@@ -120,7 +126,7 @@ class MenuActionsTest {
         var session = mock(PanelSession.class);
         when(ctx.session()).thenReturn(session);
         when(session.get(PlayersMenu.PLAYER)).thenReturn(id.toString());
-        doNothing().when(plugin).forgetPlayer(any(), any(), any());
+        doNothing().when(commands).forgetPlayer(any(), any(), any());
         try (var bukkit = mockStatic(Bukkit.class); var items = mockConstruction(ItemStack.class)) {
             bukkit.when(Bukkit::getOnlinePlayers).thenReturn(List.of(all));
             bukkit.when(() -> Bukkit.getPlayer(id)).thenReturn(all);
@@ -128,10 +134,10 @@ class MenuActionsTest {
             click(PlayersMenu.SLOT_FORGET);
             var accept = ArgumentCaptor.forClass(Runnable.class);
             verify(core.dialogs()).confirm(isNull(), eq(viewer), anyString(), anyString(), accept.capture(), any(), any());
-            verify(plugin, never()).forgetPlayer(any(), any(), any());
+            verify(commands, never()).forgetPlayer(any(), any(), any());
             accept.getValue().run();
-            verify(plugin).forgetPlayer(viewer, id, "All");
-            verify(plugin, never()).forget(any(), any());
+            verify(commands).forgetPlayer(viewer, id, "All");
+            verify(commands, never()).forget(any(), any());
         }
     }
 
@@ -164,13 +170,13 @@ class MenuActionsTest {
         }
         doReturn(menu).when(plugin).menu();
         doReturn(false).when(plugin).lastWorld(any(), anyBoolean());
-        doNothing().when(plugin).world(any(), any(), any(), anyBoolean());
+        doNothing().when(commands).world(any(), any(), any(), anyBoolean());
         try (var bukkit = mockStatic(Bukkit.class); var items = mockConstruction(ItemStack.class)) {
             bukkit.when(Bukkit::getWorlds).thenReturn(worlds);
             AdminMenu.Chest.open(plugin, viewer);
             click(43);
             click(19);
-            verify(plugin).world(viewer, "world7", "on", true);
+            verify(commands).world(viewer, "world7", "on", true);
             click(45);
             verify(viewer).performCommand("vadmin");
             click(53);
@@ -185,21 +191,21 @@ class MenuActionsTest {
         doNothing().when(plugin).setWorld("world", false);
         try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getWorld("world")).thenReturn(world);
-            plugin.world(viewer, "world", "off", false);
+            commands.world(viewer, "world", "off", false);
             verify(lang).send(viewer, "last-world", "world", "world");
             verify(plugin, never()).setWorld(any(), anyBoolean());
-            plugin.world(viewer, "world", "off", true);
+            commands.world(viewer, "world", "off", true);
             verify(plugin).setWorld("world", false);
             verify(lang).send(viewer, "status.switched-off");
         }
     }
 
     @Test void invalidExplicitStatesShowUsageAndLeaveSettingsAlone() {
-        plugin.world(viewer, "world", "of", false);
-        plugin.see(viewer, "Alex", "of");
+        commands.world(viewer, "world", "of", false);
+        commands.see(viewer, "Alex", "of");
         verify(lang).send(viewer, "world-usage");
         verify(lang).send(viewer, "see-usage");
         verify(plugin, never()).setWorld(any(), anyBoolean());
-        verify(plugin, never()).seeOn(any(), any());
+        verify(seeing, never()).seeOn(any(), any());
     }
 }

@@ -137,19 +137,19 @@ final class PlayersMenu {
             UUID id = sel.id();
             right.child(Ui.heading(name).level(2));
             right.child(Ui.text(stateLine(viewer, sel)).style(Ui.TextStyle.MUTED));
-            int[] seen = plugin.seenCounts(id);
+            int[] seen = plugin.memory().seenCounts(id);
             right.child(Ui.text(seen == null ? lang.ref("menu.players-memory-off") : ctx.text("menu.players-memory", "chunks", seen[0], "cells", seen[1])).style(Ui.TextStyle.MUTED));
             var actions = Ui.section(lang.ref("menu.players-actions")).list();
             if (!id.equals(viewer.getUniqueId()) || viewer.hasPermission(FullMode.SEE)) actions.child(Ui.toggle("see", lang.ref("menu.players-see")).description(lang.ref("menu.players-see-desc")).value(sel.seeing())
-                            .onChange((a, v) -> act(a, id, name, s -> plugin.see(s, name, v ? "on" : "off"))));
+                            .onChange((a, v) -> act(a, id, name, s -> plugin.commands().see(s, name, v ? "on" : "off"))));
             right.child(actions.child(Ui.button("reveal").label(lang.ref("menu.players-reveal")).tooltip(lang.ref("menu.players-reveal-desc")).danger()
                             .confirm(lang.ref("menu.players-reveal-title"), ctx.text("menu.players-reveal-question", "player", name))
-                            .onClick(a -> act(a, id, name, s -> plugin.revealAll(s, name))))
+                            .onClick(a -> act(a, id, name, s -> plugin.commands().revealAll(s, name))))
                     .child(Ui.button("reset").label(lang.ref("menu.players-reset")).tooltip(lang.ref("menu.players-reset-desc"))
-                            .onClick(a -> act(a, id, name, s -> plugin.reset(s, name))))
+                            .onClick(a -> act(a, id, name, s -> plugin.commands().reset(s, name))))
                     .child(Ui.button("forget").label(lang.ref("menu.players-forget")).tooltip(lang.ref("menu.players-forget-desc"))
                             .confirm(lang.ref("menu.players-forget"), ctx.text("menu.forget-question", "player", name))
-                            .onClick(a -> act(a, id, name, s -> plugin.forgetPlayer(s, id, name)))));
+                            .onClick(a -> act(a, id, name, s -> plugin.commands().forgetPlayer(s, id, name)))));
         }
         return Panel.page(lang.ref("menu.players-title")).icon(Ui.item(Material.PLAYER_HEAD)).size(Panel.Size.LARGE)
                 .children(Ui.row().gap(8).children(left, right));
@@ -203,14 +203,14 @@ final class PlayersMenu {
         UUID id = sel.id();
         c.put(plugin, SLOT_STATE, Material.BOOK, Component.text(name), List.of(stateLine(p, sel)), null);
         if (!id.equals(p.getUniqueId()) || p.hasPermission(FullMode.SEE)) c.put(plugin, SLOT_SEE, sel.seeing() ? Material.SPYGLASS : Material.STONE, lang.component(p, sel.seeing() ? "menu.players-chest-see-on" : "menu.players-chest-see-off", "player", name),
-                List.of(lang.plain(p, "menu.players-see-desc")), q -> chestAct(q, ctx, id, name, s -> plugin.see(s, name, sel.seeing() ? "off" : "on")));
+                List.of(lang.plain(p, "menu.players-see-desc")), q -> chestAct(q, ctx, id, name, s -> plugin.commands().see(s, name, sel.seeing() ? "off" : "on")));
         c.put(plugin, SLOT_REVEAL, Material.TNT, lang.component(p, "menu.players-reveal"),
                 List.of(lang.plain(p, "menu.players-reveal-question", "player", name)), q ->
-                        confirm(q, ctx, id, name, "menu.players-reveal", "menu.players-reveal-question", s -> plugin.revealAll(s, name)));
+                        confirm(q, ctx, id, name, "menu.players-reveal", "menu.players-reveal-question", s -> plugin.commands().revealAll(s, name)));
         c.put(plugin, SLOT_RESET, Material.CLOCK, lang.component(p, "menu.players-reset"), List.of(lang.plain(p, "menu.players-reset-desc")),
-                q -> chestAct(q, ctx, id, name, s -> plugin.reset(s, name)));
+                q -> chestAct(q, ctx, id, name, s -> plugin.commands().reset(s, name)));
         c.put(plugin, SLOT_FORGET, Material.BUCKET, lang.component(p, "menu.players-forget"), List.of(lang.plain(p, "menu.players-forget-desc")),
-                q -> confirm(q, ctx, id, name, "menu.players-forget", "menu.forget-question", s -> plugin.forgetPlayer(s, id, name)));
+                q -> confirm(q, ctx, id, name, "menu.players-forget", "menu.forget-question", s -> plugin.commands().forgetPlayer(s, id, name)));
         c.show(p);
     }
 

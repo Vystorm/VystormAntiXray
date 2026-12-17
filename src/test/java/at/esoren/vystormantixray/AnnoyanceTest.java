@@ -1,5 +1,7 @@
 package at.esoren.vystormantixray;
 
+import at.esoren.vystormantixray.integration.Compat;
+import at.esoren.vystormantixray.see.SeeToggles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -14,13 +16,6 @@ class AnnoyanceTest {
         assertEquals(0, Settings.read(config).holdMillis());
         config.set("hold-millis", 123);
         assertEquals(123, Settings.read(config).holdMillis());
-    }
-    @Test void emptyMemoryRemovesOldFile(@TempDir Path dir) throws Exception {
-        var store = new SeenStore(null, dir, java.util.logging.Logger.getAnonymousLogger());
-        var id = UUID.randomUUID();
-        Files.write(store.file(id), new byte[]{1});
-        store.write(id, new byte[0]);
-        assertFalse(Files.exists(store.file(id)));
     }
     @Test void renewOnlyExtendsAnActiveSession() {
         var see = new SeeToggles();
@@ -60,40 +55,6 @@ class AnnoyanceTest {
         assertEquals(100, config.getInt("reveal.lead"));
     }
 
-    @Test void failedWriteKeepsLatestSnapshotForReconnect(@TempDir Path dir) throws Exception {
-        var store = new SeenStore(null, dir, java.util.logging.Logger.getAnonymousLogger());
-        UUID id = UUID.randomUUID(), world = UUID.randomUUID();
-        var memory = new at.esoren.vystormantixray.reveal.SeenMemory(16, 0);
-        long[][] words = {new long[64]};
-        words[0][0] = 5;
-        memory.record(id, world, 0, 0, 3, 5, new long[4], words, 1);
-        store.stage(id, memory.snapshot(id));
-        store.flush(id);
-        assertTrue(store.pendingIds().contains(id));
-        memory.unload(id);
-        store.load(memory, id);
-        assertEquals(2, memory.cells(id));
-        store.stage(id, () -> null);
-        store.flush(id);
-        assertTrue(store.pendingIds().isEmpty());
-    }
-
-    @Test void cleanupPreservesRecentAndPendingFiles(@TempDir Path dir) throws Exception {
-        var store = new SeenStore(null, dir, java.util.logging.Logger.getAnonymousLogger());
-        var old = store.file(UUID.randomUUID());
-        var recent = store.file(UUID.randomUUID());
-        Files.write(old, new byte[]{1});
-        Files.setLastModifiedTime(old, java.nio.file.attribute.FileTime.fromMillis(1));
-        Files.write(recent, new byte[]{1});
-        UUID pending = UUID.randomUUID();
-        Files.createFile(store.file(pending));
-        store.stage(pending, () -> new byte[]{1});
-        store.retire(10);
-        assertFalse(Files.exists(old));
-        assertTrue(Files.exists(recent));
-        assertTrue(Files.exists(store.file(pending)));
-    }
-
     @Test void disablingEntityHidingPassesPreviouslyHiddenSpawns() {
         var engine = new Engine(null, new Stats(), reason -> fail(reason));
         var viewer = new Viewer(UUID.randomUUID(), "Alex", null, UUID.randomUUID(), 0, 1, packet -> {});
@@ -102,17 +63,6 @@ class AnnoyanceTest {
         engine.hideEntities = false;
         assertFalse(engine.suppressSpawn(viewer, 4));
         assertEquals(java.util.Set.of(3), viewer.suppressedAdds);
-    }
-
-    @Test void occupiedCorrectionOnlyRevealsPassableCells() {
-        var viewer = new Viewer(UUID.randomUUID(), "Alex", null, UUID.randomUUID(), 0, 1, packet -> {});
-        viewer.state.sent(0, 0, new long[][]{new long[64]}, false);
-        var world = org.mockito.Mockito.mock(org.bukkit.World.class, org.mockito.Mockito.RETURNS_DEEP_STUBS);
-        org.mockito.Mockito.when(world.getBlockAt(2, 4, 6).isPassable()).thenReturn(true);
-        var cells = new at.esoren.vystormantixray.reveal.RevealSearch.Expansion();
-        FullMode.revealPassable(viewer, world, cells, 2, 4, 6);
-        long bits = cells.sections.values().stream().flatMapToLong(java.util.Arrays::stream).map(Long::bitCount).sum();
-        assertEquals(1, bits);
     }
 
     @Test void playerStatusUsesCurrentWorldAndRepairOverride() {

@@ -1,4 +1,7 @@
-package at.esoren.vystormantixray;
+package at.esoren.vystormantixray.hooks;
+
+import at.esoren.vystormantixray.Stats;
+import at.esoren.vystormantixray.Viewer;
 
 import Vystorm.vystorm_core.API;
 import Vystorm.vystorm_core.packet.ClientBlocksInterface;
@@ -16,9 +19,9 @@ import org.bukkit.entity.Player;
  * once per tick it asks Core, for the cells the connection filters saw updates at in hidden cells, what Core shows the
  * viewer there ({@code clientBlocks().shown}, server thread only) and sends the answers back to each connection's
  * Netty thread ({@link ClientCells}). Names Core types that older Cores do not have: created only after
- * {@code CoreApi.has("client-blocks")}.
+ * {@code CoreApi.has("client-blocks")}. Internal, not API.
  */
-final class ClientBlocksHook {
+public final class ClientBlocksHook {
     /** Cells asked per viewer and per tick, and in all per tick (Core's own send budget is 8,192 cells per viewer). */
     static final int PER_VIEWER = 8_192, TOTAL = 32_768;
 
@@ -28,7 +31,7 @@ final class ClientBlocksHook {
     private final Consumer<String> warn;
     private boolean failed;
 
-    ClientBlocksHook(API core, ToIntFunction<BlockData> ids, Stats stats, Consumer<String> warn) {
+    public ClientBlocksHook(API core, ToIntFunction<BlockData> ids, Stats stats, Consumer<String> warn) {
         this.blocks = core.packages().clientBlocks();
         this.ids = ids;
         this.stats = stats;
@@ -36,7 +39,7 @@ final class ClientBlocksHook {
     }
 
     /** Server thread, every tick. */
-    void tick(Collection<Viewer> viewers) {
+    public void tick(Collection<Viewer> viewers) {
         if (failed) return;
         int total = TOTAL;
         for (Viewer v : viewers) {

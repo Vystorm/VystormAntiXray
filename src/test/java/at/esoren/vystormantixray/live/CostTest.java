@@ -1,4 +1,4 @@
-package at.esoren.vystormantixray;
+package at.esoren.vystormantixray.live;
 
 import static org.junit.jupiter.api.Assertions.*;
 

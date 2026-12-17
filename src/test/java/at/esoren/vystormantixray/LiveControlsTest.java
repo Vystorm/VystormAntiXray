@@ -1,10 +1,15 @@
 package at.esoren.vystormantixray;
 
+import at.esoren.vystormantixray.integration.Compat;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import Vystorm.vystorm_core.API;
 import Vystorm.vystorm_core.lang.Lang;
+import at.esoren.vystormantixray.command.AdminCommands;
+import at.esoren.vystormantixray.connection.Connections;
+import at.esoren.vystormantixray.live.DigReveals;
 import at.esoren.vystormantixray.mask.ViewerState;
+import at.esoren.vystormantixray.see.SeeService;
 import at.esoren.vystormantixray.platform.Sender;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,24 +77,25 @@ class LiveControlsTest {
         config.set("protection.excluded-worlds", List.of("lobby"));
         plugin.settings = Settings.read(config);
         when(world.getName()).thenReturn("lobby");
-        plugin.notTappedByCore(player, "encoder unavailable");
+        new Connections(plugin).notTappedByCore(player, "encoder unavailable");
         verify(player, never()).kickPlayer(any());
         when(world.getName()).thenReturn("survival");
         when(lang.plain(player, "filter-disconnect")).thenReturn("reconnect");
-        plugin.notTappedByCore(player, "encoder unavailable");
+        new Connections(plugin).notTappedByCore(player, "encoder unavailable");
         verify(player).kickPlayer("reconnect");
     }
 
     @Test void enablingSeeRemembersBeforeChangingViewAndRenewLeavesChunksAlone() {
         doNothing().when(plugin).apply(viewer);
-        assertTrue(plugin.seeOn(viewer, "Alex"));
+        var seeing = new SeeService(plugin);
+        assertTrue(seeing.seeOn(viewer, "Alex"));
         var order = inOrder(engine, plugin);
         order.verify(engine).rememberAll(viewer);
         order.verify(plugin).apply(viewer);
         when(player.hasPermission(FullMode.SEE)).thenReturn(true);
         try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getPlayerExact("Alex")).thenReturn(player);
-            plugin.see(player, "renew", null);
+            seeing.see(player, "renew", null);
             verify(lang).send(player, "see.on", "minutes", 30);
             verify(lang, never()).send(player, "see.off");
         }
@@ -101,8 +107,9 @@ class LiveControlsTest {
         plugin.see.switchOn(id, "Alex", "staff", now);
         try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getPlayer(id)).thenReturn(player);
-            plugin.seeTick();
-            plugin.seeTick();
+            var seeing = new SeeService(plugin);
+            seeing.seeTick();
+            seeing.seeTick();
             verify(lang, times(1)).actionBar(player, "see.reminder", "minutes", 30);
         }
     }
@@ -116,15 +123,16 @@ class LiveControlsTest {
         }
         WorldMasks masks = mock(WorldMasks.class);
         when(engine.protectedWorld(worldId)).thenReturn(masks);
-        doNothing().when(plugin).edited(any(Block.class));
-        doNothing().when(plugin).dig(any(), anyList(), anyBoolean());
-        plugin.exploded(world, blocks);
-        verify(plugin).dig(world, blocks.subList(0, 64), false);
-        verify(plugin, times(1)).dig(any(), anyList(), anyBoolean());
-        plugin.processBlastBatch();
-        plugin.processBlastBatch();
-        verify(plugin).dig(world, blocks.subList(64, 128), false);
-        verify(plugin).dig(world, blocks.subList(128, 131), false);
+        var digs = spy(new DigReveals(plugin));
+        doNothing().when(digs).edited(any(Block.class));
+        doNothing().when(digs).dig(any(), anyList(), anyBoolean());
+        digs.exploded(world, blocks);
+        verify(digs).dig(world, blocks.subList(0, 64), false);
+        verify(digs, times(1)).dig(any(), anyList(), anyBoolean());
+        digs.processBlastBatch();
+        digs.processBlastBatch();
+        verify(digs).dig(world, blocks.subList(64, 128), false);
+        verify(digs).dig(world, blocks.subList(128, 131), false);
     }
 
     @Test void setupAcknowledgmentSuppressesTheSameReasonOnTheNextLogin() {
@@ -134,10 +142,11 @@ class LiveControlsTest {
         when(player.hasPermission(FullMode.ADMIN)).thenReturn(true);
         var key = new org.bukkit.NamespacedKey(owner, "setup-notice");
         var type = org.bukkit.persistence.PersistentDataType.STRING;
-        plugin.hint(player);
+        var connections = new Connections(plugin);
+        connections.hint(player);
         verify(data).set(key, type, "disabled");
         when(data.get(key, type)).thenReturn("disabled");
-        plugin.hint(player);
+        connections.hint(player);
         verify(lang, times(1)).send(player, "hint-off", "world", "survival");
     }
 
@@ -169,13 +178,14 @@ class LiveControlsTest {
         when(prep.job(world)).thenReturn(java.util.Optional.empty());
         try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(Bukkit::getWorlds).thenReturn(List.of(lobby, world));
-            plugin.prepare(player, 720);
+            var commands = new AdminCommands(plugin);
+            commands.prepare(player, 720);
             verify(prep).start(eq(world), eq(41), eq(-309), eq(720), any());
             verify(prep, never()).job(lobby);
             var active = mock(Vystorm.vystorm_core.survey.SurveyJob.class, RETURNS_DEEP_STUBS);
             when(active.progress().state()).thenReturn(Vystorm.vystorm_core.survey.SurveyJob.State.RUNNING);
             when(prep.job(world)).thenReturn(java.util.Optional.of(active));
-            plugin.prepare(player, 720);
+            commands.prepare(player, 720);
             verify(prep, times(1)).start(any(), anyInt(), anyInt(), anyInt(), any());
         }
     }

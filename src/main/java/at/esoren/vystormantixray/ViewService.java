@@ -102,7 +102,7 @@ final class ViewService implements AntiXrayView {
         if (covered > 0) plugin.stats.add("restores.covered", covered);
     }
 
-    @Override public void edited(UUID editId) { plugin.editDone(editId); }
+    @Override public void edited(UUID editId) { plugin.digs().editDone(editId); }
 
     /** Core state id of a global state id; stone when Bukkit cannot name it (the fill is stone-like anyway). */
     int core(int serverId) {

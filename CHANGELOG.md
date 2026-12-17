@@ -1,3 +1,8 @@
+## 0.5.2 — 2026-12-17
+
+- Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.
+- Requires Vystorm Core 0.88.0 or newer (0.88.1 or newer on Folia).
+
 ## 0.5.1 — 2026-12-16
 
 - The anti-xray is on right after installing: `protection.enabled` is now `true` by default, so ores and caves are masked without `/antixray on`. Chunks are surveyed as they load; pre-computing your worlds with `/vadmin survey start` still takes that work off the first visits. Servers updating from an older version get the protection switched on once as well (it was off there only because of the old default; one console line says so). If you want it off, use `/antixray off` afterwards: that stays off. Your previous file is kept as `config.yml.before-0.5.1`, and a config.yml with a YAML error is never rewritten: the switch-on then waits until the file loads again.

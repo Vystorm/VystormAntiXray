@@ -7,8 +7,11 @@ import java.util.Set;
 import java.util.TreeSet;
 import org.bukkit.configuration.ConfigurationSection;
 
-/** The values of config.yml, read once per (re)load; bad numbers are clamped to sane ranges. */
-record Settings(boolean protection, Set<String> worlds, Set<String> exclusions, boolean entities, boolean stuckCheck, int holdMillis,
+/**
+ * The values of config.yml, read once per (re)load; bad numbers are clamped to sane ranges. Immutable, any thread.
+ * Internal, not API.
+ */
+public record Settings(boolean protection, Set<String> worlds, Set<String> exclusions, boolean entities, boolean stuckCheck, int holdMillis,
                 RevealSearch.Settings reveal, int bytesPerTick, int stuckSeconds, int seeMaxMinutes, int reminderSeconds,
                 boolean memory, int memoryMaxChunks, int memoryMaxDays) {
 
@@ -51,6 +54,6 @@ record Settings(boolean protection, Set<String> worlds, Set<String> exclusions, 
 
     static int clamp(int v, int lo, int hi) { return Math.max(lo, Math.min(hi, v)); }
 
-    /** An empty list means every world. */
-    boolean protects(String world) { return worlds.isEmpty() ? !exclusions.contains(world.toLowerCase(Locale.ROOT)) : worlds.contains(world.toLowerCase(Locale.ROOT)); }
+    /** An empty list means every world. Internal, not API. */
+    public boolean protects(String world) { return worlds.isEmpty() ? !exclusions.contains(world.toLowerCase(Locale.ROOT)) : worlds.contains(world.toLowerCase(Locale.ROOT)); }
 }

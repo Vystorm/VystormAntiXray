@@ -85,13 +85,13 @@ final class AdminMenu {
 
     private Ui.Toggle seeToggle(Player p) {
         return Ui.toggle("see", plugin.lang().ref("menu.see")).description(seeLine(plugin, p)).value(plugin.see.has(p.getUniqueId()))
-                .onChange((a, v) -> { plugin.see(a.player(), v ? "on" : "off", null); a.refresh(); return Result.ok(); });
+                .onChange((a, v) -> { plugin.commands().see(a.player(), v ? "on" : "off", null); a.refresh(); return Result.ok(); });
     }
 
     void changeWorld(Player p, String world, boolean on, Runnable back) {
         if (!p.hasPermission(FullMode.ADMIN)) { plugin.lang().send(p, "admin-denied"); return; }
         Runnable apply = () -> {
-            if (p.hasPermission(FullMode.ADMIN)) plugin.world(p, world, on ? "on" : "off", true);
+            if (p.hasPermission(FullMode.ADMIN)) plugin.commands().world(p, world, on ? "on" : "off", true);
             back.run();
         };
         if (plugin.lastWorld(world, on)) {
@@ -104,7 +104,7 @@ final class AdminMenu {
         Player p = ctx.player();
         var lang = plugin.lang();
         var status = Ui.section(lang.ref("menu.status"));
-        for (String line : plugin.statusLines(p)) status.child(Ui.text(line));
+        for (String line : plugin.commands().statusLines(p)) status.child(Ui.text(line));
         var main = Ui.section(lang.ref("menu.switches")).list().child(Ui.toggle("protection", lang.ref("switch-names.protection"))
                 .description(plugin.offReason() == null ? lang.ref("switches.protection") : plugin.diagnosis(p)).value(plugin.offReason() == null && plugin.settings.protection()).onChange((a, v) -> {
                     if (v && plugin.offReason() != null) return Result.error(plugin.diagnosis(p));
@@ -172,7 +172,7 @@ final class AdminMenu {
             Chest c = create(plugin, p, lang.component(p, "menu.title"));
             c.permission = FullMode.SEE;
             c.put(plugin, 13, Material.SPYGLASS, lang.component(p, "menu.see"), List.of(seeLine(plugin, p)), q -> {
-                plugin.see(q, plugin.see.has(q.getUniqueId()) ? "off" : "on", null);
+                plugin.commands().see(q, plugin.see.has(q.getUniqueId()) ? "off" : "on", null);
                 personal(plugin, q);
             });
             navigation(plugin, c, p, false);
@@ -189,12 +189,12 @@ final class AdminMenu {
         static void open(FullMode plugin, Player p, int requestedPage) {
             var lang = plugin.lang();
             Chest c = create(plugin, p, lang.component(p, "menu.title"));
-            List<String> lines = plugin.statusLines(p);
+            List<String> lines = plugin.commands().statusLines(p);
             c.put(plugin, 4, Material.BOOK, Component.text(lines.isEmpty() ? "" : lines.get(0)), lines.subList(Math.min(1, lines.size()), lines.size()), null);
             boolean on = plugin.offReason() == null && plugin.settings.protection();
             c.put(plugin, 10, on ? Material.LIME_DYE : Material.GRAY_DYE, lang.component(p, on ? "menu.chest-on" : "menu.chest-off"),
                     List.of(plugin.offReason() == null ? lang.plain(p, "switches.protection") : plugin.diagnosis(p)), q -> {
-                        if (on) plugin.switchOff(q); else plugin.switchOn(q);
+                        if (on) plugin.commands().switchOff(q); else plugin.commands().switchOn(q);
                         open(plugin, q, requestedPage);
                     });
             if (plugin.menu() != null && plugin.menu().players())
@@ -203,7 +203,7 @@ final class AdminMenu {
             if (p.hasPermission(FullMode.SEE)) {
                 boolean seeing = plugin.see.has(p.getUniqueId());
                 c.put(plugin, 12, seeing ? Material.SPYGLASS : Material.STONE, lang.component(p, seeing ? "menu.chest-see-on" : "menu.chest-see-off"),
-                        List.of(seeLine(plugin, p)), q -> { plugin.see(q, plugin.see.has(q.getUniqueId()) ? "off" : "on", null); open(plugin, q, requestedPage); });
+                        List.of(seeLine(plugin, p)), q -> { plugin.commands().see(q, plugin.see.has(q.getUniqueId()) ? "off" : "on", null); open(plugin, q, requestedPage); });
             }
             int slot = 19;
             var page = MenuPage.of(Bukkit.getWorlds(), 7, requestedPage);

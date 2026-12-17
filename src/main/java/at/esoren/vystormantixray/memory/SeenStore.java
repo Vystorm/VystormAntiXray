@@ -1,4 +1,4 @@
-package at.esoren.vystormantixray;
+package at.esoren.vystormantixray.memory;
 
 import Vystorm.vystorm_core.API;
 import at.esoren.vystormantixray.reveal.SeenMemory;

@@ -52,7 +52,8 @@ public final class WorldMasks {
         return true;
     }
 
-    void remove(int cx, int cz) {
+    /** A chunk unloaded: its masks are dropped. Internal, not API. */
+    public void remove(int cx, int cz) {
         long k = ViewerState.key(cx, cz);
         records.remove(k);
         masks.remove(k);

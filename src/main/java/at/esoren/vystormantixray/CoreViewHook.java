@@ -370,7 +370,7 @@ final class CoreViewHook implements PacketPath {
             if (v != null && engine.broken() == null) ChunkMasks.forgotten(engine, v, cx, cz);
         }
 
-        @Override public void notAttached(ViewerRef ref, Player player, String why) { plugin.notTappedByCore(player, why); }
+        @Override public void notAttached(ViewerRef ref, Player player, String why) { plugin.connections().notTappedByCore(player, why); }
 
         @Override public void stopped(String why) { engine.breakdown("Vystorm Core's packet view switched itself off: " + why); }
     }

@@ -7,9 +7,9 @@ import org.bukkit.entity.Player;
  * ({@code api.packages().packetView()}, Core 0.73.0 and newer, {@link CoreViewHook}). Without it (older Core, the view
  * does not run on this server, or the plugin keeps its own handlers, see {@code FullMode.viaCore}) the plugin
  * uses its own handlers in {@code platform}; this interface then has no instance. It names no Core type, so the plugin
- * class stays loadable on every Core.
+ * class stays loadable on every Core. Server thread unless a method says otherwise. Internal, not API.
  */
-interface PacketPath {
+public interface PacketPath {
     /** A player is followed from now on (server thread). Core attaches its handlers itself. */
     void joined(Viewer v, Player p);
 

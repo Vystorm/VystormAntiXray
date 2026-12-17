@@ -26,12 +26,12 @@ public final class Engine {
     public final Set<UUID> protectedWorlds = ConcurrentHashMap.newKeySet();
     /** The server's dimension key of every loaded world (as the login and respawn packets name it): its world and height. */
     public final Map<Object, Dim> dimensions = new ConcurrentHashMap<>();
-    /** Chunks whose base mask may have grown (late survey, neighbour arrived): (world, chunk key) to correct. */
-    final Set<Map.Entry<UUID, Long>> dirty = ConcurrentHashMap.newKeySet();
-    /** Chunks a held packet waits for: asked from Core on the server thread. */
-    final Set<Map.Entry<UUID, Long>> wanted = ConcurrentHashMap.newKeySet();
-    /** Chunks to send again to every masked viewer holding them (a room next door opened, a door opened). */
-    final Set<Map.Entry<UUID, Long>> resend = ConcurrentHashMap.newKeySet();
+    /** Chunks whose base mask may have grown (late survey, neighbour arrived): (world, chunk key) to correct. Internal, not API. */
+    public final Set<Map.Entry<UUID, Long>> dirty = ConcurrentHashMap.newKeySet();
+    /** Chunks a held packet waits for: asked from Core on the server thread. Internal, not API. */
+    public final Set<Map.Entry<UUID, Long>> wanted = ConcurrentHashMap.newKeySet();
+    /** Chunks to send again to every masked viewer holding them (a room next door opened, a door opened). Internal, not API. */
+    public final Set<Map.Entry<UUID, Long>> resend = ConcurrentHashMap.newKeySet();
     private final Map<Map.Entry<UUID, Long>, Long> lastResend = new ConcurrentHashMap<>();
 
     /** What players have had revealed (null when the memory is switched off). */
@@ -79,7 +79,9 @@ public final class Engine {
         deferredResends.remove(key);
         resend.add(key);
     }
-    synchronized void releaseResends(long now) {
+
+    /** Resends that waited for the door cooldown go out once it is over (server thread). Internal, not API. */
+    public synchronized void releaseResends(long now) {
         deferredResends.removeIf(key -> {
             if (now - lastResend.getOrDefault(key, 0L) < 5000) return false;
             lastResend.put(key, now);
@@ -88,10 +90,10 @@ public final class Engine {
         });
     }
 
-    /** Chunks that were not sent because they could not be rewritten: sent again from the server thread. */
-    final Set<Retry> retries = ConcurrentHashMap.newKeySet();
-    /** Set when a packet could not be read: the server thread runs the self-test again (at most once a minute). */
-    final AtomicBoolean recheck = new AtomicBoolean();
+    /** Chunks that were not sent because they could not be rewritten: sent again from the server thread. Internal, not API. */
+    public final Set<Retry> retries = ConcurrentHashMap.newKeySet();
+    /** Set when a packet could not be read: the server thread runs the self-test again (at most once a minute). Internal, not API. */
+    public final AtomicBoolean recheck = new AtomicBoolean();
     public volatile boolean hideEntities = true;
     public volatile long holdNanos;
     /** Where the rate-limited warnings go (the plugin's logger). */
@@ -103,7 +105,8 @@ public final class Engine {
     /** A world as a dimension key names it. */
     public record Dim(UUID world, int minY, int sections) {}
 
-    record Retry(UUID viewer, UUID world, long chunk) {}
+    /** A chunk to ask again for one viewer. Internal, not API. */
+    public record Retry(UUID viewer, UUID world, long chunk) {}
 
     public Engine(BlockTables tables, Stats stats, Consumer<String> onBreak) {
         this.tables = tables;

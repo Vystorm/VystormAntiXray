@@ -1,5 +1,7 @@
 package at.esoren.vystormantixray;
 
+import at.esoren.vystormantixray.command.AdminCommands;
+import at.esoren.vystormantixray.command.AntiXrayCommand;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -28,14 +30,14 @@ class NoTestModeTest {
         try (var in = NoTestModeTest.class.getResourceAsStream("/" + path)) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); }
     }
 
-    private CommandRegistration registration(FullMode plugin) throws Exception {
+    private CommandRegistration registration(AdminCommands plugin) throws Exception {
         Plugin owner = mock(Plugin.class);
         when(owner.isEnabled()).thenReturn(true);
         when(owner.getName()).thenReturn("VystormAntiXray");
         Map<String, String> files = new HashMap<>();
         for (String code : LangTest.LANGS) files.put(code, resource("lang/" + code + ".yml"));
         Lang lang = Lang.create("VystormAntiXray", files);
-        return CommandTesting.detached(owner, lang, FullMode.commandSpec(plugin));
+        return CommandTesting.detached(owner, lang, AntiXrayCommand.spec(plugin));
     }
 
     private ConsoleCommandSender console() {
@@ -50,7 +52,7 @@ class NoTestModeTest {
 
     @Test
     void theRemovedTestCommandAnswersUnknownSubcommand_andTheKeptOnesStillRoute() throws Exception {
-        FullMode plugin = mock(FullMode.class);
+        AdminCommands plugin = mock(AdminCommands.class);
         CommandRegistration r = registration(plugin);
         ConsoleCommandSender console = console();
         for (String[] args : List.of(new String[] {"test", "Steve"}, new String[] {"test", "Steve", "on"}, new String[] {"test"})) {
@@ -104,7 +106,7 @@ class NoTestModeTest {
         when(staff.hasPermission(FullMode.SEE)).thenReturn(true);
         var known = new Vystorm.vystorm_core.knownplayers.KnownPlayer(java.util.UUID.randomUUID(), "Former", 0, 0, java.util.Optional.empty());
         when(api.data().knownPlayers().search("", 100)).thenReturn(List.of(known));
-        var commands = registration(plugin);
+        var commands = registration(new AdminCommands(plugin));
         try (var bukkit = mockStatic(org.bukkit.Bukkit.class)) {
             bukkit.when(org.bukkit.Bukkit::getOnlinePlayers).thenReturn(List.of(staff, alex));
             bukkit.when(org.bukkit.Bukkit::getWorlds).thenReturn(List.of(world));

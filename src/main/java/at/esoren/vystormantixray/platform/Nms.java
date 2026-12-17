@@ -1,7 +1,5 @@
 package at.esoren.vystormantixray.platform;
 
-import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import io.netty.channel.Channel;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -20,7 +18,8 @@ import org.bukkit.entity.Player;
  * member accessible. The one difference between the platforms is how a player's connection is reached
  * ({@link #channel}). A missing name throws while the instance is built
  * ({@link #load}); the startup self-test ({@link SelfTest}) then proves the formats with real chunks. Callers treat
- * any exception from here as "plugin off".
+ * any exception from here as "plugin off". Block states live in {@link NmsBlockStates}, the self-test codecs in
+ * {@link NmsCodec}. Packet readers run on any thread (Netty); world and player access on the server thread.
  */
 public final class Nms {
     static final String P = "net.minecraft.network.protocol.game.";
@@ -48,10 +47,8 @@ public final class Nms {
     private final Method send;
     private final Constructor<?> sectionUpdateCtor, lightUpdateCtor, chunkPacketCtor, chunkPosCtor, shortSet;
     private final Method shortSetAdd;
-    // block states
-    private final Object stateRegistry;
-    private final Method registrySize, registryById, registryId, isAir, fluidState, fluidEmpty, defaultState;
-    private final Class<?> blocks;
+    /** The global block state registry (looked up last, as always). */
+    private final NmsBlockStates states;
 
     private Nms() throws ReflectiveOperationException {
         chunkPacket = cls(P + "ClientboundLevelChunkWithLightPacket");
@@ -155,18 +152,7 @@ public final class Nms {
         lightUpdateCtor = lightPacket.getConstructor(chunkPos, lightEngineType, BitSet.class, BitSet.class);
         chunkPacketCtor = chunkPacket.getConstructor(levelChunk, lightEngineType, BitSet.class, BitSet.class);
 
-        Class<?> block = cls("net.minecraft.world.level.block.Block"), state = cls("net.minecraft.world.level.block.state.BlockState");
-        stateRegistry = block.getField("BLOCK_STATE_REGISTRY").get(null);
-        Class<?> idMapper = stateRegistry.getClass();
-        registrySize = idMapper.getMethod("size");
-        registryById = idMapper.getMethod("byId", int.class);
-        registryId = block.getMethod("getId", state);
-        Class<?> stateBase = cls("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase");
-        isAir = stateBase.getMethod("isAir");
-        fluidState = stateBase.getMethod("getFluidState");
-        fluidEmpty = cls("net.minecraft.world.level.material.FluidState").getMethod("isEmpty");
-        defaultState = block.getMethod("defaultBlockState");
-        blocks = cls("net.minecraft.world.level.block.Blocks");
+        states = new NmsBlockStates(blockUpdate);
     }
 
     private final Method chunkSource;
@@ -221,7 +207,7 @@ public final class Nms {
     public int[] blockUpdatePos(Object p) { return pos(call(blockUpdatePos, p)); }
 
     /** The global id of the block state a block update packet sets. */
-    public int blockUpdateState(Object p) { return (int) call(registryId, null, call(blockUpdateStateOf, p)); }
+    public int blockUpdateState(Object p) { return states.stateId(call(blockUpdateStateOf, p)); }
 
     public int[] blockEntityPos(Object p) { return pos(call(blockEntityPos, p)); }
 
@@ -350,16 +336,11 @@ public final class Nms {
 
     /** Air and fluid flags of every global block state id. */
     public at.esoren.vystormantixray.wire.BlockTables tables() {
-        int n = (int) call(registrySize, stateRegistry);
+        int n = states.size();
         boolean[] air = new boolean[n], fluid = new boolean[n];
-        for (int i = 0; i < n; i++) {
-            Object s = call(registryById, stateRegistry, i);
-            if (s == null) { air[i] = true; continue; }
-            air[i] = (boolean) call(isAir, s);
-            fluid[i] = !(boolean) call(fluidEmpty, call(fluidState, s));
-        }
+        states.airAndFluid(air, fluid);
         at.esoren.vystormantixray.wire.BlockTables plain = new at.esoren.vystormantixray.wire.BlockTables(air, fluid);
-        try { return terrain(plain, n, air, fluid); }
+        try { return states.terrain(plain, n, air, fluid); }
         catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             terrainProblem = String.valueOf(e);
             return plain; // without terrain facts: every hidden cell is the fill, trees are not looked through
@@ -369,44 +350,8 @@ public final class Nms {
     /** Why the terrain kinds could not be read (null when they were). */
     public volatile String terrainProblem;
 
-    /** The terrain kind of every state by its Bukkit block type, and what a hidden cell above the ground is sent as. */
-    private at.esoren.vystormantixray.wire.BlockTables terrain(at.esoren.vystormantixray.wire.BlockTables plain, int n, boolean[] air, boolean[] fluid)
-            throws ReflectiveOperationException {
-        // CraftMagicNumbers.getMaterial(Block) exists on Paper, Purpur and Spigot alike (CraftBlockData's factory does not)
-        Method material = cls("org.bukkit.craftbukkit.util.CraftMagicNumbers").getMethod("getMaterial", cls("net.minecraft.world.level.block.Block"));
-        Class<?> base = cls("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase");
-        Method blockOf = base.getMethod("getBlock"), hasEntity = base.getMethod("hasBlockEntity"), light = base.getMethod("getLightEmission");
-        Class<?> property = cls("net.minecraft.world.level.block.state.properties.Property");
-        Object open = cls("net.minecraft.world.level.block.state.properties.BlockStateProperties").getField("OPEN").get(null);
-        Class<?> holder = cls("net.minecraft.world.level.block.state.StateHolder");
-        Method hasProperty = holder.getMethod("hasProperty", property), getValue = holder.getMethod("getValue", property);
-        byte[] kinds = new byte[n];
-        boolean[] floor = new boolean[n], passes = new boolean[n], opener = new boolean[n];
-        for (int i = 0; i < n; i++) {
-            Object s = call(registryById, stateRegistry, i);
-            if (s == null || air[i]) { kinds[i] = at.esoren.vystormantixray.mask.Terrain.OPEN; passes[i] = true; continue; }
-            org.bukkit.Material m = (org.bukkit.Material) material.invoke(null, blockOf.invoke(s));
-            if (m == null) throw new IllegalStateException("no block type for state " + i);
-            String name = m.name();
-            byte kind = at.esoren.vystormantixray.mask.Terrain.kind(name, false, m.isOccluding());
-            kinds[i] = kind;
-            boolean door = org.bukkit.Tag.DOORS.isTagged(m) || org.bukkit.Tag.TRAPDOORS.isTagged(m);
-            boolean isOpen = (boolean) hasProperty.invoke(s, open) && (boolean) getValue.invoke(s, open);
-            // a player looks through every block that is not opaque, except a closed door or trapdoor
-            passes[i] = (kind == at.esoren.vystormantixray.mask.Terrain.OPEN || kind == at.esoren.vystormantixray.mask.Terrain.LEAF) && (!door || isOpen);
-            opener[i] = isOpen && (door || org.bukkit.Tag.FENCE_GATES.isTagged(m));
-            floor[i] = (kind == at.esoren.vystormantixray.mask.Terrain.BUILT || kind == at.esoren.vystormantixray.mask.Terrain.GROUND)
-                    && !fluid[i] && !at.esoren.vystormantixray.mask.Terrain.isValuable(name)
-                    && !(boolean) hasEntity.invoke(s) && (int) light.invoke(s) == 0;
-        }
-        return plain.withTerrain(kinds, floor, passes, opener);
-    }
-
     /** The global id of a block's default state by its field name in Blocks (e.g. "STONE"). */
-    public int defaultId(String blockField) {
-        try { return (int) call(registryId, null, call(defaultState, blocks.getField(blockField).get(null))); }
-        catch (ReflectiveOperationException e) { throw new IllegalStateException(blockField, e); }
-    }
+    public int defaultId(String blockField) { return states.defaultId(blockField); }
 
     /** Paper's own anti-xray of a world: the controller's class name ("ChunkPacketBlockController" when off). */
     public String paperAntiXray(World w) {
@@ -418,93 +363,28 @@ public final class Nms {
         catch (ReflectiveOperationException | RuntimeException e) { return "unknown"; }
     }
 
-    // ---- codec access for the self-test --------------------------------------------------------------------------
+    // ---- codec access for the self-test ({@link NmsCodec}) ---------------------------------------------------------
 
-    public Object registryAccess() throws ReflectiveOperationException {
-        Object server = cls("org.bukkit.craftbukkit.CraftServer").getMethod("getServer").invoke(org.bukkit.Bukkit.getServer());
-        return server.getClass().getMethod("registryAccess").invoke(server);
-    }
+    public Object registryAccess() throws ReflectiveOperationException { return NmsCodec.registryAccess(); }
 
     /** The packet's body as the server's codec writes it (no packet id). */
-    public byte[] encode(Object packet) throws ReflectiveOperationException {
-        Object codec = packet.getClass().getField("STREAM_CODEC").get(null);
-        ByteBuf raw = Unpooled.buffer();
-        try {
-            Object buf = friendly(raw);
-            Method enc = cls("net.minecraft.network.codec.StreamEncoder").getMethod("encode", Object.class, Object.class);
-            enc.invoke(codec, buf, packet);
-            byte[] out = new byte[raw.readableBytes()];
-            raw.readBytes(out);
-            return out;
-        } finally { raw.release(); }
-    }
+    public byte[] encode(Object packet) throws ReflectiveOperationException { return NmsCodec.encode(packet); }
 
     /** Decodes a body with the server's codec; throws when bytes are left over. */
-    public Object decode(Class<?> type, byte[] body) throws ReflectiveOperationException {
-        Object codec = type.getField("STREAM_CODEC").get(null);
-        ByteBuf raw = Unpooled.wrappedBuffer(body);
-        Object buf = friendly(raw);
-        Method dec = cls("net.minecraft.network.codec.StreamDecoder").getMethod("decode", Object.class);
-        Object out = dec.invoke(codec, buf);
-        if (raw.readableBytes() != 0) throw new IllegalStateException(type.getSimpleName() + ": " + raw.readableBytes() + " bytes left after decode");
-        return out;
-    }
+    public Object decode(Class<?> type, byte[] body) throws ReflectiveOperationException { return NmsCodec.decode(type, body); }
 
-    private Object friendly(ByteBuf raw) throws ReflectiveOperationException {
-        Class<?> rfb = cls("net.minecraft.network.RegistryFriendlyByteBuf");
-        return rfb.getConstructor(ByteBuf.class, cls("net.minecraft.core.RegistryAccess")).newInstance(raw, registryAccess());
-    }
+    public Object stateAt(Object section, int x, int y, int z) throws ReflectiveOperationException { return NmsCodec.stateAt(section, x, y, z); }
 
-    public Object stateAt(Object section, int x, int y, int z) throws ReflectiveOperationException {
-        return section.getClass().getMethod("getBlockState", int.class, int.class, int.class).invoke(section, x, y, z);
-    }
+    public int stateId(Object state) { return states.stateId(state); }
 
-    public int stateId(Object state) { return (int) call(registryId, null, state); }
-
-    // ---- client blocks (found on first use; a server without them keeps the plugin running) ------------------------
-
-    private volatile Constructor<?> blockUpdateCtor, blockPosCtor;
-    private final Map<Class<?>, Method> dataState = new java.util.concurrent.ConcurrentHashMap<>();
+    // ---- client blocks ({@link NmsBlockStates}: found on first use; a server without them keeps the plugin running) ---
 
     /** A block update packet that sets one cell to a global state id (any thread); null when it cannot be built here. */
-    public Object blockUpdate(int x, int y, int z, int stateId) {
-        try {
-            if (blockUpdateCtor == null) {
-                Class<?> pos = cls("net.minecraft.core.BlockPos"), state = cls("net.minecraft.world.level.block.state.BlockState");
-                blockPosCtor = pos.getConstructor(int.class, int.class, int.class);
-                blockUpdateCtor = blockUpdate.getConstructor(pos, state);
-            }
-            Object s = call(registryById, stateRegistry, stateId);
-            if (s == null) return null;
-            return blockUpdateCtor.newInstance(blockPosCtor.newInstance(x, y, z), s);
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { return null; }
-    }
+    public Object blockUpdate(int x, int y, int z, int stateId) { return states.blockUpdate(x, y, z, stateId); }
 
-    private volatile Method dataFactory;
-
-    /**
-     * Bukkit block data of a global state id (CraftBlockData.createData on Paper and Purpur, fromData on Spigot); null
-     * when the id is unknown or the factory cannot be found.
-     */
-    public org.bukkit.block.data.BlockData data(int stateId) {
-        Object s = call(registryById, stateRegistry, stateId);
-        if (s == null) return null;
-        try {
-            Method m = dataFactory;
-            if (m == null) {
-                Class<?> c = cls("org.bukkit.craftbukkit.block.data.CraftBlockData"), state = cls("net.minecraft.world.level.block.state.BlockState");
-                try { m = c.getMethod("createData", state); } catch (NoSuchMethodException spigot) { m = c.getMethod("fromData", state); }
-                dataFactory = m;
-            }
-            return (org.bukkit.block.data.BlockData) m.invoke(null, s);
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { return null; }
-    }
+    /** Bukkit block data of a global state id; null when the id is unknown or the factory cannot be found. */
+    public org.bukkit.block.data.BlockData data(int stateId) { return states.data(stateId); }
 
     /** The global state id of Bukkit block data (CraftBlockData.getState on Paper, Purpur and Spigot). */
-    public int dataId(org.bukkit.block.data.BlockData data) {
-        Method m = dataState.computeIfAbsent(data.getClass(), c -> {
-            try { return c.getMethod("getState"); } catch (NoSuchMethodException e) { throw new IllegalStateException("no getState on " + c.getName(), e); }
-        });
-        return (int) call(registryId, null, call(m, data));
-    }
+    public int dataId(org.bukkit.block.data.BlockData data) { return states.dataId(data); }
 }
