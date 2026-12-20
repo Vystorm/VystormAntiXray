@@ -59,7 +59,7 @@ menu:
   forget-question: "Forget saved discoveries for {player}?"
   title: "Anti-Xray"
   status: "Status"
-  switches: "Switch"
+  switches: "Switches"
   worlds: "Protected worlds"
   chest-on: "<green>Anti-xray: ON (click to switch off)"
   chest-off: "<red>Anti-xray: OFF (click to switch on)"

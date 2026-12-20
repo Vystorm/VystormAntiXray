@@ -85,6 +85,24 @@ class MenuActionsTest {
         }
     }
 
+    @Test void adminScreenShowsSwitchesBeforeStatusAndHubInFooter() throws Exception {
+        var field = FullMode.class.getDeclaredField("offReason");
+        field.setAccessible(true);
+        field.set(plugin, "self-test failed");
+        when(lang.ref(anyString())).thenAnswer(i -> i.getArgument(0));
+        var ctx = mock(PanelContext.class, RETURNS_DEEP_STUBS);
+        when(ctx.player()).thenReturn(viewer);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(Bukkit::getWorlds).thenReturn(List.of());
+            var screen = PanelTesting.render(menu.render(ctx));
+            String text = screen.toString();
+            assertTrue(text.indexOf("menu.switches") >= 0 && text.indexOf("menu.switches") < text.indexOf("menu.status"), text);
+            assertTrue(text.indexOf("menu.worlds") < text.indexOf("menu.status"), text);
+            assertNotNull(PanelTesting.find(screen, "protection"));
+            assertNotNull(PanelTesting.find(screen, "hub"));
+        }
+    }
+
     @Test void revokedAdminCannotUseOpenChestAndFailedSelfTestCannotActivateProtection() throws Exception {
         var field = FullMode.class.getDeclaredField("offReason");
         field.setAccessible(true);

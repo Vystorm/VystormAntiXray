@@ -127,8 +127,7 @@ final class PlayersMenu {
         nav.child(Ui.text(page.label()));
         if (page.index() + 1 < page.count()) nav.child(Ui.button("next").label("→").onClick(a -> { a.session().put(PAGE, page.index() + 1); a.refresh(); return Result.ok(); }));
         left.child(nav);
-        left.child(Ui.section(lang.ref("menu.players")).child(list));
-        left.child(Ui.button("back").label(lang.ref("menu.back")).ghost().navigate("admin", ""));
+        left.child(list);
         Ui.Box right = Ui.col().gap(6);
         right.grow(3);
         if (sel == null) right.child(Ui.text(lang.ref(rows.isEmpty() ? "menu.players-none" : "menu.players-pick")).style(Ui.TextStyle.MUTED));
@@ -152,7 +151,8 @@ final class PlayersMenu {
                             .onClick(a -> act(a, id, name, s -> plugin.commands().forgetPlayer(s, id, name)))));
         }
         return Panel.page(lang.ref("menu.players-title")).icon(Ui.item(Material.PLAYER_HEAD)).size(Panel.Size.LARGE)
-                .children(Ui.row().gap(8).children(left, right));
+                .children(Ui.row().gap(8).children(left, right))
+                .footer(Ui.button("back").label(lang.ref("menu.back")).ghost().navigate("admin", ""));
     }
 
     /** Runs a command's code for a player who is still online; the command itself answers in chat as typed. */

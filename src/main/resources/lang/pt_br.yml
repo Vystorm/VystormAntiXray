@@ -59,7 +59,7 @@ menu:
   forget-question: "Esquecer as descobertas de {player}?"
   title: "Anti-Xray"
   status: "Estado"
-  switches: "Interruptor"
+  switches: "Interruptores"
   worlds: "Mundos protegidos"
   chest-on: "<green>Anti-xray: LIGADO (clique para desligar)"
   chest-off: "<red>Anti-xray: DESLIGADO (clique para ligar)"

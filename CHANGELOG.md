@@ -1,3 +1,10 @@
+## 0.6.0 — 2026-12-20
+
+- `/antixray menu`: the switches and the protected worlds now come first, the long status lines below them. A "Return to hub" button at the bottom leads back to `/vadmin`, as in the chest menu. The section heading reads "Switches".
+- The Players button has a player head icon.
+- Players view: the list no longer repeats the "Players" heading under the page title, and "Back" sits at the bottom of the screen.
+- The personal "I see the real world" screen has its hub button at the bottom as well.
+
 ## 0.5.2 — 2026-12-17
 
 - Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.

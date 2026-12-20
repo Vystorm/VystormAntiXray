@@ -54,8 +54,8 @@ final class AdminMenu {
         panels.register("personal", PanelSpec.builder(plugin.lang().ref("menu.see"))
                 .access(p -> plugin.owner.isEnabled() && p.hasPermission(FullMode.SEE))
                 .menu(MenuCategory.WORLD, Material.SPYGLASS, plugin.lang().ref("menu.see")).dialogFallback(true)
-                .render(ctx -> Panel.page(plugin.lang().ref("menu.title")).children(seeToggle(ctx.player()),
-                        Ui.button("back").label(plugin.lang().ref("menu.hub")).onClick(a -> { hub(a.player(), false); return Result.ok(); })))
+                .render(ctx -> Panel.page(plugin.lang().ref("menu.title")).children(seeToggle(ctx.player()))
+                        .footer(Ui.button("back").label(plugin.lang().ref("menu.hub")).ghost().onClick(a -> { hub(a.player(), false); return Result.ok(); })))
                 .fallback(p -> Chest.personal(plugin, p)).build());
         plugin.core().admin().register(plugin.owner, new AdminModule("antixray", "Anti-Xray", plugin.owner.getName(),
                 "antixray", FullMode.ADMIN, "antixray menu", List.of()));
@@ -121,8 +121,10 @@ final class AdminMenu {
                 return Result.ok();
             }));
         if (players)
-            main.child(Ui.button("players").label(lang.ref("menu.players")).tooltip(lang.ref("menu.players-desc")).navigate(PlayersMenu.PANEL, ""));
-        return Panel.page(lang.ref("menu.title")).icon(Ui.item(Material.DEEPSLATE)).size(Panel.Size.LARGE).children(status, main, worlds);
+            main.child(Ui.button("players").label(lang.ref("menu.players")).icon(Ui.item(Material.PLAYER_HEAD)).tooltip(lang.ref("menu.players-desc")).navigate(PlayersMenu.PANEL, ""));
+        // 0.6.0: switches and worlds first, the long status lines below them; back to the hub in the footer
+        return Panel.page(lang.ref("menu.title")).icon(Ui.item(Material.DEEPSLATE)).size(Panel.Size.LARGE).children(main, worlds, status)
+                .footer(Ui.button("hub").label(lang.ref("menu.hub")).ghost().onClick(a -> { hub(a.player(), true); return Result.ok(); }));
     }
 
     /** "On, 12 minutes left" or "Off: you are masked like every player", in the viewer's language. */

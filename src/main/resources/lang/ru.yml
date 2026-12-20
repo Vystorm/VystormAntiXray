@@ -59,7 +59,7 @@ menu:
   forget-question: "Забыть открытия игрока {player}?"
   title: "Anti-Xray"
   status: "Состояние"
-  switches: "Переключатель"
+  switches: "Переключатели"
   worlds: "Защищённые миры"
   chest-on: "<green>Анти-иксрей: ВКЛ (нажмите, чтобы выключить)"
   chest-off: "<red>Анти-иксрей: ВЫКЛ (нажмите, чтобы включить)"
