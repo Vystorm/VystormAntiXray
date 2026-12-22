@@ -53,7 +53,9 @@ reveal:
   lead: 24
   # Everything in line of sight within this distance, from the eyes and from the spots reachable within `reach` blocks.
   sight-range: 48
+  # How many directions are checked for that (0 to 4096). More finds small gaps better but costs more CPU.
   rays: 384
+  # Blocks (0 to 6).
   reach: 3
   # Bytes of reveals per player and tick (big reveals are spread over a few ticks). Digging is never delayed.
   bytes-per-tick: 49152

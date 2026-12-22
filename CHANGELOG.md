@@ -1,3 +1,7 @@
+## 0.6.1 — 2026-12-22
+
+- config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 0.6.0 — 2026-12-20
 
 - `/antixray menu`: the switches and the protected worlds now come first, the long status lines below them. A "Return to hub" button at the bottom leads back to `/vadmin`, as in the chest menu. The section heading reads "Switches".
