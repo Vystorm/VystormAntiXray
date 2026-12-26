@@ -41,6 +41,9 @@ public final class ViewerListener implements Listener {
     /** An edit of Core's block writer (VystormBuild and others). */
     @EventHandler(priority = EventPriority.MONITOR) public void onEdited(Vystorm.vystorm_core.blocks.BlocksEditedEvent e) { plugin.digs().blocksEdited(e); }
 
-    /** Loads a joining player's memory before his first chunks go out (async pre-login thread). */
-    @EventHandler public void onPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent e) { plugin.memory().preLogin(e); }
+    /**
+     * Loads a joining player's memory before his first chunks go out (async pre-login thread). MONITOR: only after ban
+     * and whitelist plugins decided, and only for a login that stays allowed, so a refused login loads nothing.
+     */
+    @EventHandler(priority = EventPriority.MONITOR) public void onPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent e) { plugin.memory().preLogin(e); }
 }

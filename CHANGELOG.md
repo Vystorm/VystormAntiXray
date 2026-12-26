@@ -1,3 +1,7 @@
+## 0.6.2 — 2026-12-26
+
+- A player's anti-xray memory is loaded only after ban and whitelist plugins have decided about the login, and only when the login stays allowed. Before, a login that another plugin refused afterwards still loaded the memory, which then stayed loaded for nothing.
+
 ## 0.6.1 — 2026-12-22
 
 - config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.

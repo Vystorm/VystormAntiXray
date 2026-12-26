@@ -13,7 +13,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class LangTest {
-    static final String[] LANGS = {"en", "de", "fr", "it", "pt_br", "ru", "zh_cn"};
+    static final String[] LANGS = {"en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn"};
 
     static YamlConfiguration load(String code) throws Exception {
         YamlConfiguration c = new YamlConfiguration();
