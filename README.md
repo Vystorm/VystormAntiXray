@@ -45,9 +45,9 @@ The radius is in blocks around the world spawn (`/vadmin survey start <world> <r
 
 ## Trying it
 
-1. On a staging server with a copy of a representative world, install `VystormAntiXray-0.4.1.jar` next to Vystorm Core 0.71.0 or newer and restart. The protection is **off** after installing; the console and admins get a short hint.
+1. On a staging server with a copy of a representative world, install the plugin next to Vystorm Core 0.88.0 or newer (0.88.1 or newer on Folia) and restart. The protection is **on** right after installing, for every world.
 2. `/antixray status` must say `Self-test: PASS`. At startup the plugin proves with a real chunk that it reads and writes this server's chunk format exactly; if not, it stays off and says why.
-3. `/antixray on` switches it on for every player, ops and admins included (see "Admins and spectators" below). Walk into caves, dig, fly around in spectator mode (spectators reveal nothing, so underground you see stone); `/antixray see` shows you the real world for comparison. `/antixray off` switches it off; every client gets the real world back.
+3. Every player is masked, ops and admins included (see "Admins and spectators" below). Walk into caves, dig, fly around in spectator mode (spectators reveal nothing, so underground you see stone); `/antixray see` shows you the real world for comparison. `/antixray off` switches it off and every client gets the real world back; `/antixray on` switches it on again.
 4. Every world is protected by default (`protection.worlds` is empty). To leave a world out, use `/antixray world <world> off`; `/antixray world <world> on` takes it back in. With an empty inclusion list the command writes `protection.excluded-worlds`, so future worlds stay protected, and players in that world get their nearby chunks refreshed first. Confirm with `/antixray world <world> off confirm` when switching off the last protected world. This switches the whole protection off instead, because an empty list means every world; `/antixray on` switches it on again with the world list as it was.
 
 Something looks wrong for one player? `/antixray reveal-all <player>` explains the effect and prints the command to confirm. After confirmation, `/antixray reset <player>` restores masking for that player.
@@ -102,7 +102,7 @@ Coming from 0.1.0: `vystormantixray.bypass` and `vystormantixray.spectator` no l
 
 Accepted integer ranges are 1–48 for lead, 0–128 for sight range, 0–4096 rays, 0–6 for reach, and 4096–4194304 reveal bytes per tick. Stuck checks accept 1–30 seconds, See accepts 0–1440 minutes, and memory accepts 16–1048576 chunks and 0–3650 days. Reload reports values that were adjusted.
 
-The switches are listed in Core's `/vadmin features`; texts are in seven languages.
+The switches are listed in Core's `/vadmin features`; texts are in sixteen languages.
 
 ## What it does not hide (yet)
 

@@ -1,0 +1,193 @@
+bulk-confirm: "Διαγραφή των αποθηκευμένων ανακαλύψεων κάθε παίκτη; /antixray forget all confirm"
+reveal-confirm: "Χρήση /antixray reveal-all {player} confirm"
+last-world: "Η απενεργοποίηση του {world} σβήνει την προστασία σε όλο τον διακομιστή. /antixray world {world} off confirm"
+see-usage: "Χρήση /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Χρήση /antixray world WORLD on|off"
+admin-denied: "Απαιτείται άδεια διαχειριστή."
+self-denied: "Η αλλαγή της δικής σου προβολής απαιτεί vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Εγκαταστάθηκε και είναι <red>απενεργοποιημένο</red>. Ενεργοποίησέ το για όλους με <yellow>/antixray on</yellow> (το <yellow>/antixray see</yellow> σου δείχνει τον πραγματικό κόσμο για λίγο). Υπολόγισε πρώτα τον κόσμο σου: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Ανενεργό: {reason}"
+protection-on: "<green>Το anti-xray είναι ενεργό: οι παίκτες παίρνουν πέτρα κάτω από την επιφάνεια μέχρι να φτάσουν σε σπηλιές και δωμάτια."
+protection-off: "<yellow>Το anti-xray είναι ανενεργό: οι παίκτες παίρνουν ξανά τον κανονικό κόσμο."
+is-off: "<red>Το anti-xray είναι ανενεργό σε αυτόν τον διακομιστή: {reason}"
+unknown-player: "<red>Άγνωστος ή εκτός σύνδεσης παίκτης: {player}"
+unknown-world: "<red>Άγνωστος κόσμος: {world}"
+revealed-all: "<yellow>Όλα αποκαλύφθηκαν για τον {player} (στάλθηκαν ξανά {chunks} chunks). Το /antixray reset {player} τα κρύβει ξανά."
+reset-done: "<green>Ο {player} ξεκινά από την αρχή (στάλθηκαν ξανά {chunks} chunks)."
+forget-done: "<green>Ό,τι είχε δει ο {player} ξεχάστηκε: είναι ξανά κρυμμένο μέχρι να φτάσει εκεί."
+forget-all: "<green>Ξεχάστηκαν τα μέρη που είχαν δει {players} παίκτες."
+world-on: "<green>Ο κόσμος {world} προστατεύεται."
+world-off: "<yellow>Ο κόσμος {world} δεν προστατεύεται."
+see:
+  needs-player: "<red>Από την κονσόλα, δώσε τον παίκτη: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Η αλλαγή για άλλον παίκτη απαιτεί την άδεια vystormantixray.admin."
+  already-on: "<yellow>Ο {player} βλέπει ήδη τον πραγματικό κόσμο."
+  already-off: "<yellow>Ο {player} είναι ήδη καλυμμένος όπως κάθε παίκτης."
+  "on": "<green>Βλέπεις τώρα τον πραγματικό κόσμο (/antixray see). Σβήνει μόνο του μετά από {minutes} λεπτά, όταν φύγεις και σε επανεκκίνηση. Το /antixray see off σε καλύπτει ξανά."
+  on-no-limit: "<green>Βλέπεις τώρα τον πραγματικό κόσμο (/antixray see). Σβήνει μόνο του όταν φύγεις και σε επανεκκίνηση. Το /antixray see off σε καλύπτει ξανά."
+  on-other: "<green>Ο {player} βλέπει τώρα τον πραγματικό κόσμο, το πολύ {minutes} λεπτά."
+  on-other-no-limit: "<green>Ο {player} βλέπει τώρα τον πραγματικό κόσμο, μέχρι να απενεργοποιηθεί, να φύγει ή να γίνει επανεκκίνηση."
+  "off": "<yellow>Είσαι ξανά καλυμμένος όπως κάθε παίκτης."
+  off-other: "<yellow>Ο {player} είναι ξανά καλυμμένος."
+  expired: "<yellow>Ο πραγματικός κόσμος τελείωσε μετά από {minutes} λεπτά· είσαι ξανά καλυμμένος. Το /antixray see τον ενεργοποιεί ξανά."
+  state-on: "<green>Βλέπεις τον πραγματικό κόσμο, απομένουν {minutes} λ. Το /antixray see off τον τερματίζει."
+  state-on-no-limit: "<green>Βλέπεις τον πραγματικό κόσμο. Το /antixray see off τον τερματίζει."
+  state-off: "<gray>Είσαι καλυμμένος όπως κάθε παίκτης. Το /antixray see σου δείχνει τον πραγματικό κόσμο για λίγο."
+  reminder: "<gold>Anti-Xray: βλέπεις τον πραγματικό κόσμο · απομένουν {minutes} λ. · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: βλέπεις τον πραγματικό κόσμο · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>ενεργό για κάθε παίκτη"
+  "off": "<red>ανενεργό ({reason})"
+  switched-off: "<yellow>ανενεργό (κύριος διακόπτης· το /antixray on το ενεργοποιεί)"
+  selftest: "<gray>Αυτοέλεγχος: {result} · {platform}"
+  players: "<gray>Καλυμμένοι παίκτες: <white>{masked}</white> από {online}"
+  chunks: "<gray>Καλυμμένα chunks: <white>{chunks}</white> · χωρίς survey (fail-closed): {failClosed} · κρατήθηκαν {held}, έληξε αναμονή {timeouts} · εξοικονομημένα bytes {saved} · µs ανά chunk (διάμεσος/95 %) {micros}"
+  cost: "<gray>Κύριο νήμα: <white>{ms} ms</white> ανά δευτερόλεπτο το τελευταίο λεπτό ({share} του χρόνου του διακομιστή) · {perPlayer} ms ανά καλυμμένο παίκτη"
+  reveals: "<gray>Αποκαλύψεις: <white>{pairs}</white> τμήματα δωματίων, {cells} μπλοκ, {kb} KB · με σκάψιμο {digs} · διασώσεις εγκλωβισμού {rescues} · καθυστερημένες διορθώσεις {corrections}"
+  world: "<gray>{world}: {state} · surveys φορτωμένων chunks {surveyed}/{loaded} · ανοιχτά κελιά {cells} · Paper anti-xray {paper}"
+  protected: "προστατευμένος"
+  unprotected: "μη προστατευμένος"
+  compat: "<yellow>Επίσης σε αυτόν τον διακομιστή: {notes}"
+  see: "<gray>Ενεργός πραγματικός κόσμος (/antixray see): <white>{players}"
+  memory: "<gray>Μνήμη ορατών: <white>{players}</white> παίκτες φορτωμένοι, <white>{chunks}</white> chunks διατηρούνται, <white>{hits}</white> chunks στάλθηκαν από μνήμη"
+  memory-off: "<gray>Μνήμη ορατών: ανενεργή"
+menu:
+  hub: "Επιστροφή στο κέντρο"
+  close: "Κλείσιμο"
+  filter: "Φιλτράρισμα κατά όνομα"
+  forget-question: "Να ξεχαστούν οι αποθηκευμένες ανακαλύψεις του {player};"
+  title: "Anti-Xray"
+  status: "Κατάσταση"
+  switches: "Διακόπτες"
+  worlds: "Προστατευμένοι κόσμοι"
+  chest-on: "<green>Anti-xray: ΕΝΕΡΓΟ (κάνε κλικ για απενεργοποίηση)"
+  chest-off: "<red>Anti-xray: ΑΝΕΝΕΡΓΟ (κάνε κλικ για ενεργοποίηση)"
+  see: "Βλέπω τον πραγματικό κόσμο"
+  see-off: "Ανενεργό: είσαι καλυμμένος όπως κάθε παίκτης"
+  see-on: "Ενεργό, απομένουν {minutes} λ."
+  see-on-no-limit: "Ενεργό, μέχρι να το απενεργοποιήσεις ή να φύγεις"
+  chest-see-on: "<gold>Πραγματικός κόσμος: ΕΝΕΡΓΟΣ για σένα (κλικ για τερματισμό)"
+  chest-see-off: "<gray>Πραγματικός κόσμος: ανενεργός (κλικ: δες τον για λίγο)"
+  players: "Παίκτες"
+  players-desc: "Κάθε παίκτης online: καλυμμένος ή όχι, πραγματικός κόσμος, επισκευές"
+  players-title: "Anti-Xray: παίκτες"
+  players-none: "Κανένας ταιριαστός παίκτης online."
+  players-pick: "Διάλεξε έναν παίκτη."
+  players-actions: "Για αυτόν τον παίκτη"
+  players-masked: "καλυμμένος"
+  players-revealed: "όλα αποκαλυμμένα (επισκευή)"
+  players-real: "πραγματικός κόσμος"
+  players-seeing: "βλέπει τον πραγματικό κόσμο"
+  players-see: "Πραγμ. κόσμος"
+  players-see-desc: "Αυτός ο παίκτης βλέπει τον πραγματικό κόσμο για λίγο (καταγράφεται· τελειώνει στην αποχώρηση, επανεκκίνηση ή το χρονικό όριο)"
+  players-chest-see-on: "<gold>Πραγματικός κόσμος: ΕΝΕΡΓΟΣ για τον {player} (κλικ για τερματισμό)"
+  players-chest-see-off: "<gray>Πραγματικός κόσμος: ανενεργός (κλικ: δείξε τον στον {player})"
+  players-reveal: "Αποκάλυψη όλων"
+  players-reveal-desc: "Επισκευή: στέλνει σε αυτόν τον παίκτη ολόκληρο τον πραγματικό κόσμο μία φορά"
+  players-reveal-title: "Αποκάλυψη όλων;"
+  players-reveal-question: "Ο {player} παίρνει κάθε μπλοκ γύρω του όπως είναι, μέχρι την Επαναφορά προβολής ή νέα σύνδεση. Χρησιμοποίησέ το μόνο ως επισκευή· καταγράφεται. Ο πελάτης μπορεί να κρατήσει τα αποκαλυμμένα μπλοκ. /antixray reset {player}"
+  players-reveal-again: "<red>Κάνε κλικ ξανά: αποκάλυψη όλων για τον {player}"
+  players-reset: "Επαναφορά"
+  players-reset-desc: "Καλύπτει ξανά αυτόν τον παίκτη από την αρχή (τα chunks του στέλνονται ξανά)"
+  players-forget: "Ξέχασε"
+  players-forget-desc: "Κρύβει ξανά όσα είχε ήδη δει αυτός ο παίκτης (σπηλιές, δωμάτια)"
+  players-memory: "Θυμάται {chunks} chunks ({cells} κελιά)"
+  players-memory-off: "Η μνήμη ορατών είναι ανενεργή"
+  players-selected: "Επιλεγμένο"
+  players-click: "Κλικ: επιλογή"
+  back: "Πίσω"
+switches:
+  protection: "Όλα κάτω από την επιφάνεια στέλνονται ως πέτρα μέχρι να τα φτάσουν οι παίκτες (κύριος διακόπτης)"
+  entities: "Mobs, αντικείμενα και παίκτες σε μέρη που ένας παίκτης δεν έχει φτάσει δεν του στέλνονται"
+  stuck-check: "Σε παίκτη που έχει κολλήσει σε ψεύτικη πέτρα αποκαλύπτονται τα μπλοκ γύρω του"
+  seen-memory: "Ό,τι έχει αποκαλυφθεί σε έναν παίκτη μένει αποκαλυμμένο γι' αυτόν (και μετά από νέα σύνδεση ή επανεκκίνηση)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Απόκρυψη οντοτήτων υπογείως"
+  stuck-check: "Διάσωση εγκλωβισμού"
+  seen-memory: "Μνήμη ορατών"
+commands:
+  antixray:
+    description: "Anti-xray: κατάσταση, διακόπτης, κόσμοι, επισκευές"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Προετοιμασία των επιλεγμένων κόσμων γύρω από τα spawn τους"
+      status:
+        name: status
+        aliases: []
+        description: "Τι κάνει το anti-xray αυτή τη στιγμή"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Ενεργοποίηση του anti-xray για κάθε παίκτη"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Απενεργοποίηση του anti-xray"
+      see:
+        name: see
+        aliases: []
+        description: "Δες ο ίδιος τον πραγματικό κόσμο για λίγο (on/off) ή άλλαξέ το για έναν παίκτη"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Επισκευή: δείξε σε αυτόν τον παίκτη ολόκληρο τον πραγματικό κόσμο"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Κάλυψε ξανά αυτόν τον παίκτη από την αρχή"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Ξέχασε όσα είδε αυτός ο παίκτης (ή όλοι) · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Προστασία ενός κόσμου ή όχι"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Άνοιγμα του μενού Anti-Xray σου"
+      stats:
+        name: stats
+        aliases: []
+        description: "Όλοι οι μετρητές (για αναφορές σφαλμάτων)"
+
+filter-disconnect: "Συνδέσου ξανά μία φορά. Αν επαναληφθεί, πες στο προσωπικό ότι απέτυχε το φίλτρο σύνδεσης του AntiXray."
+live-failure: "Η προστασία είναι ανενεργή σε όλους τους κόσμους μετά από αποτυχία ελέγχου πακέτων. Έλεγξε τη διάγνωση της κονσόλας και κάνε επανεκκίνηση αφού διορθώσεις την αιτία."
+paper-on: "ενεργό"
+paper-off: "ανενεργό"
+paper-unknown: "άγνωστο"
+activation-conflict: "Απενεργοποίησε το άλλο πρόσθετο anti-xray ή τη ρύθμιση anti-xray του Paper στον κόσμο που αναφέρεται: {names}"
+startup-failure: "Έλεγξε τις υποστηριζόμενες εκδόσεις διακομιστή και Core, δες το /antixray stats και μετά κάνε επανεκκίνηση"
+survey-start: "Survey {world} ({x}, {z}) ±{radius}"
+survey-progress: "Πρόοδος survey {world} {done}/{total}"
+unsupported-server: "Χρησιμοποίησε Paper, Purpur ή Spigot 26.2 ή νεότερο (26.x)"
+folia-server: "Folia: ενημέρωσε το Vystorm Core στο 0.88.1 ή νεότερο (το survey κόσμου τρέχει σε Folia από αυτή την έκδοση)"
+format-failure: "Ο έλεγχος μορφής chunk απέτυχε. Έλεγξε το /antixray stats και ενημέρωσε το πρόσθετο πριν ενεργοποιήσεις την προστασία."
+reminder-label: "Διάστημα υπενθύμισης"
+reminder-desc: "Δευτερόλεπτα ανάμεσα σε πρόσθετες υπενθυμίσεις. Το μηδέν δείχνει μόνο προειδοποιήσεις ενεργοποίησης και λήξης."
+exclude-label: "Εξαιρούμενοι κόσμοι"
+exclude-desc: "Κόσμοι που παραλείπονται όταν η λίστα συμπερίληψης είναι κενή."
+selftest-pending: "Σε αναμονή"
+repair-overrides: "Ενεργός πραγματικός κόσμος για: {players}"
+compat-protocol: "Οι ακροατές του ProtocolLib βλέπουν τα πακέτα πριν την κάλυψη."
+compat-via: "Το ViaVersion μεταφράζει μετά την κάλυψη. Οι παλαιότεροι πελάτες δεν έχουν δοκιμαστεί."
+compat-edits: "Το Core ελέγχει επεξεργασίες του {plugin} χωρίς γεγονότα στον έλεγχο survey του."
+compat-chunky: "Chunky: χρησιμοποίησε /antixray prepare για κάλυψη survey."

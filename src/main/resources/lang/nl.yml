@@ -1,0 +1,193 @@
+bulk-confirm: "Opgeslagen ontdekkingen van elke speler wissen? /antixray forget all confirm"
+reveal-confirm: "Gebruik /antixray reveal-all {player} confirm"
+last-world: "Het uitschakelen van {world} schakelt de bescherming serverbreed uit. /antixray world {world} off confirm"
+see-usage: "Gebruik /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Gebruik /antixray world WORLD on|off"
+admin-denied: "Beheerdersrechten vereist."
+self-denied: "Je eigen weergave wijzigen vereist vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Geïnstalleerd en <red>uit</red> geschakeld. Zet het voor iedereen aan met <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> toont je een tijdje de echte wereld). Bereken je wereld eerst vooraf: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Uit: {reason}"
+protection-on: "<green>Anti-xray staat aan: spelers krijgen steen onder het oppervlak totdat ze grotten en kamers bereiken."
+protection-off: "<yellow>Anti-xray staat uit: spelers krijgen weer de normale wereld."
+is-off: "<red>Anti-xray staat uit op deze server: {reason}"
+unknown-player: "<red>Onbekende of offline speler: {player}"
+unknown-world: "<red>Onbekende wereld: {world}"
+revealed-all: "<yellow>Alles onthuld voor {player} ({chunks} chunks opnieuw verzonden). /antixray reset {player} maskeert weer."
+reset-done: "<green>{player} begint opnieuw ({chunks} chunks opnieuw verzonden)."
+forget-done: "<green>Wat {player} had gezien is vergeten: het is weer verborgen totdat die er komt."
+forget-all: "<green>Geziene plekken vergeten voor {players} spelers."
+world-on: "<green>{world} is beschermd."
+world-off: "<yellow>{world} is niet beschermd."
+see:
+  needs-player: "<red>Noem vanuit de console de speler: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Het wijzigen voor een andere speler vereist de permissie vystormantixray.admin."
+  already-on: "<yellow>{player} krijgt al de echte wereld."
+  already-off: "<yellow>{player} is al gemaskeerd zoals elke speler."
+  "on": "<green>Je krijgt nu de echte wereld (/antixray see). Het schakelt zichzelf uit na {minutes} minuten, als je weggaat en bij een herstart. /antixray see off maskeert je weer."
+  on-no-limit: "<green>Je krijgt nu de echte wereld (/antixray see). Het schakelt zichzelf uit als je weggaat en bij een herstart. /antixray see off maskeert je weer."
+  on-other: "<green>{player} krijgt nu de echte wereld, hoogstens {minutes} minuten."
+  on-other-no-limit: "<green>{player} krijgt nu de echte wereld, totdat het wordt uitgeschakeld, die weggaat of de server herstart."
+  "off": "<yellow>Je bent weer gemaskeerd zoals elke speler."
+  off-other: "<yellow>{player} is weer gemaskeerd."
+  expired: "<yellow>De echte wereld eindigde na {minutes} minuten; je bent weer gemaskeerd. /antixray see zet het weer aan."
+  state-on: "<green>Je krijgt de echte wereld, nog {minutes} min. /antixray see off beëindigt het."
+  state-on-no-limit: "<green>Je krijgt de echte wereld. /antixray see off beëindigt het."
+  state-off: "<gray>Je bent gemaskeerd zoals elke speler. /antixray see toont je een tijdje de echte wereld."
+  reminder: "<gold>Anti-Xray: je ziet de echte wereld · nog {minutes} min · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: je ziet de echte wereld · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>aan voor elke speler"
+  "off": "<red>uit ({reason})"
+  switched-off: "<yellow>uit (hoofdschakelaar; /antixray on zet het aan)"
+  selftest: "<gray>Zelftest: {result} · {platform}"
+  players: "<gray>Gemaskeerde spelers: <white>{masked}</white> van {online}"
+  chunks: "<gray>Gemaskeerde chunks: <white>{chunks}</white> · zonder survey (fail-closed): {failClosed} · vastgehouden {held}, uitgewacht {timeouts} · bytes bespaard {saved} · µs per chunk (mediaan/95 %) {micros}"
+  cost: "<gray>Hoofdthread: <white>{ms} ms</white> per seconde over de laatste minuut ({share} van de servertijd) · {perPlayer} ms per gemaskeerde speler"
+  reveals: "<gray>Onthullingen: <white>{pairs}</white> kamerdelen, {cells} blokken, {kb} KB · door graven {digs} · vastzit-reddingen {rescues} · late correcties {corrections}"
+  world: "<gray>{world}: {state} · surveys van geladen chunks {surveyed}/{loaded} · open cellen {cells} · Paper anti-xray {paper}"
+  protected: "beschermd"
+  unprotected: "niet beschermd"
+  compat: "<yellow>Ook op deze server: {notes}"
+  see: "<gray>Echte wereld ingeschakeld (/antixray see): <white>{players}"
+  memory: "<gray>Geziengeheugen: <white>{players}</white> spelers geladen, <white>{chunks}</white> chunks bewaard, <white>{hits}</white> chunks uit geheugen verzonden"
+  memory-off: "<gray>Geziengeheugen: uit"
+menu:
+  hub: "Terug naar hub"
+  close: "Sluiten"
+  filter: "Filteren op naam"
+  forget-question: "Opgeslagen ontdekkingen van {player} vergeten?"
+  title: "Anti-Xray"
+  status: "Status"
+  switches: "Schakelaars"
+  worlds: "Beschermde werelden"
+  chest-on: "<green>Anti-xray: AAN (klik om uit te zetten)"
+  chest-off: "<red>Anti-xray: UIT (klik om aan te zetten)"
+  see: "Ik zie de echte wereld"
+  see-off: "Uit: je bent gemaskeerd zoals elke speler"
+  see-on: "Aan, nog {minutes} min"
+  see-on-no-limit: "Aan, totdat je het uitzet of weggaat"
+  chest-see-on: "<gold>Echte wereld: AAN voor jou (klik om te beëindigen)"
+  chest-see-off: "<gray>Echte wereld: uit (klik: een tijdje bekijken)"
+  players: "Spelers"
+  players-desc: "Elke online speler: gemaskeerd of niet, echte wereld, reparaties"
+  players-title: "Anti-Xray: spelers"
+  players-none: "Geen overeenkomende online spelers."
+  players-pick: "Kies een speler."
+  players-actions: "Voor deze speler"
+  players-masked: "gemaskeerd"
+  players-revealed: "alles onthuld (reparatie)"
+  players-real: "echte wereld"
+  players-seeing: "ziet de echte wereld"
+  players-see: "Echte wereld"
+  players-see-desc: "Deze speler krijgt een tijdje de echte wereld (gelogd; eindigt bij afsluiten, herstart of de tijdslimiet)"
+  players-chest-see-on: "<gold>Echte wereld: AAN voor {player} (klik om te beëindigen)"
+  players-chest-see-off: "<gray>Echte wereld: uit (klik: toon het aan {player})"
+  players-reveal: "Alles tonen"
+  players-reveal-desc: "Reparatie: stuurt deze speler eenmalig de hele echte wereld"
+  players-reveal-title: "Alles onthullen?"
+  players-reveal-question: "{player} krijgt elk blok om zich heen zoals het is, tot Weergave resetten of opnieuw inloggen. Gebruik het alleen als reparatie; het wordt gelogd. De client kan de onthulde blokken bewaren. /antixray reset {player}"
+  players-reveal-again: "<red>Klik nogmaals: alles onthullen voor {player}"
+  players-reset: "Reset weergave"
+  players-reset-desc: "Maskeert deze speler opnieuw vanaf nul (zijn chunks worden opnieuw verzonden)"
+  players-forget: "Vergeet gezien"
+  players-forget-desc: "Verbergt weer wat deze speler al had gezien (grotten, kamers)"
+  players-memory: "Onthoudt {chunks} chunks ({cells} cellen)"
+  players-memory-off: "Geziengeheugen staat uit"
+  players-selected: "Geselecteerd"
+  players-click: "Klik: kiezen"
+  back: "Terug"
+switches:
+  protection: "Alles onder het oppervlak wordt als steen verzonden totdat spelers het bereiken (hoofdschakelaar)"
+  entities: "Mobs, voorwerpen en spelers op plekken die een speler niet heeft bereikt, worden niet naar hem gestuurd"
+  stuck-check: "Een speler die vastzit in nepsteen krijgt de blokken om zich heen onthuld"
+  seen-memory: "Wat een speler heeft onthuld, blijft voor hem onthuld (ook na opnieuw inloggen of herstart)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Entiteiten ondergronds verbergen"
+  stuck-check: "Vastzit-redding"
+  seen-memory: "Geziengeheugen"
+commands:
+  antixray:
+    description: "Anti-xray: status, schakelaar, werelden, reparaties"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Bereid de geselecteerde werelden rond hun spawns voor"
+      status:
+        name: status
+        aliases: []
+        description: "Wat de anti-xray nu doet"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Schakel de anti-xray in voor elke speler"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Schakel de anti-xray uit"
+      see:
+        name: see
+        aliases: []
+        description: "Zie zelf een tijdje de echte wereld (on/off), of schakel het voor een speler"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Reparatie: toon deze speler de hele echte wereld"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Maskeer deze speler opnieuw vanaf nul"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Vergeet wat deze speler (of iedereen) had gezien · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Een wereld beschermen of niet"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Open je Anti-Xray-menu"
+      stats:
+        name: stats
+        aliases: []
+        description: "Alle tellers (voor bugrapporten)"
+
+filter-disconnect: "Verbind één keer opnieuw. Als dit weer gebeurt, meld aan het team dat het AntiXray-verbindingsfilter is mislukt."
+live-failure: "De bescherming staat in alle werelden uit nadat een pakketcontrole mislukte. Controleer de consolediagnostiek en herstart na het verhelpen van de oorzaak."
+paper-on: "aan"
+paper-off: "uit"
+paper-unknown: "onbekend"
+activation-conflict: "Schakel de andere anti-xray-plugin of de Paper-anti-xray-instelling uit in de genoemde wereld: {names}"
+startup-failure: "Controleer de ondersteunde server- en Core-versies, bekijk /antixray stats en herstart daarna"
+survey-start: "Survey {world} ({x}, {z}) ±{radius}"
+survey-progress: "Surveyvoortgang {world} {done}/{total}"
+unsupported-server: "Gebruik Paper, Purpur of Spigot 26.2 of nieuwer (26.x)"
+folia-server: "Folia: werk Vystorm Core bij naar 0.88.1 of nieuwer (de wereldsurvey draait vanaf die versie op Folia)"
+format-failure: "Chunkformaatcontrole mislukt. Controleer /antixray stats en werk de plugin bij voordat je de bescherming inschakelt."
+reminder-label: "Herinneringsinterval"
+reminder-desc: "Seconden tussen extra herinneringen. Nul toont alleen waarschuwingen bij activering en afloop."
+exclude-label: "Uitgesloten werelden"
+exclude-desc: "Werelden die worden weggelaten als de insluitlijst leeg is."
+selftest-pending: "In behandeling"
+repair-overrides: "Echte wereld actief voor: {players}"
+compat-protocol: "ProtocolLib-listeners zien pakketten vóór het maskeren."
+compat-via: "ViaVersion vertaalt na het maskeren. Oudere clients zijn niet getest."
+compat-edits: "Core controleert eventloze {plugin}-wijzigingen in zijn surveyaudit."
+compat-chunky: "Chunky: gebruik /antixray prepare voor surveydekking."

@@ -1,0 +1,193 @@
+bulk-confirm: "Hapus penemuan tersimpan untuk semua pemain? /antixray forget all confirm"
+reveal-confirm: "Penggunaan /antixray reveal-all {player} confirm"
+last-world: "Menonaktifkan {world} mematikan perlindungan di seluruh server. /antixray world {world} off confirm"
+see-usage: "Penggunaan /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Penggunaan /antixray world WORLD on|off"
+admin-denied: "Izin admin diperlukan."
+self-denied: "Mengubah tampilanmu sendiri memerlukan vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Terpasang dan <red>mati</red>. Aktifkan untuk semua orang dengan <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> menampilkan dunia asli untukmu sementara). Hitung dunia lebih dulu: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Mati: {reason}"
+protection-on: "<green>Anti-xray aktif: pemain mendapat batu di bawah permukaan sampai mencapai gua dan ruangan."
+protection-off: "<yellow>Anti-xray mati: pemain mendapat dunia normal lagi."
+is-off: "<red>Anti-xray mati di server ini: {reason}"
+unknown-player: "<red>Pemain tidak dikenal atau offline: {player}"
+unknown-world: "<red>Dunia tidak dikenal: {world}"
+revealed-all: "<yellow>Semuanya diungkap untuk {player} ({chunks} chunk dikirim ulang). /antixray reset {player} menyamarkan lagi."
+reset-done: "<green>{player} mulai dari awal ({chunks} chunk dikirim ulang)."
+forget-done: "<green>Apa yang pernah dilihat {player} dilupakan: disembunyikan lagi sampai dia tiba di sana."
+forget-all: "<green>Tempat yang pernah dilihat dilupakan untuk {players} pemain."
+world-on: "<green>{world} dilindungi."
+world-off: "<yellow>{world} tidak dilindungi."
+see:
+  needs-player: "<red>Dari konsol, sebutkan pemain: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Mengubahnya untuk pemain lain memerlukan izin vystormantixray.admin."
+  already-on: "<yellow>{player} sudah mendapat dunia asli."
+  already-off: "<yellow>{player} sudah disamarkan seperti semua pemain."
+  "on": "<green>Kamu mendapat dunia asli sekarang (/antixray see). Otomatis mati setelah {minutes} menit, saat kamu keluar, dan saat restart. /antixray see off menyamarkanmu lagi."
+  on-no-limit: "<green>Kamu mendapat dunia asli sekarang (/antixray see). Otomatis mati saat kamu keluar dan saat restart. /antixray see off menyamarkanmu lagi."
+  on-other: "<green>{player} mendapat dunia asli sekarang, paling lama {minutes} menit."
+  on-other-no-limit: "<green>{player} mendapat dunia asli sekarang, sampai dimatikan, dia keluar, atau server restart."
+  "off": "<yellow>Kamu disamarkan lagi seperti semua pemain."
+  off-other: "<yellow>{player} disamarkan lagi."
+  expired: "<yellow>Dunia asli berakhir setelah {minutes} menit; kamu disamarkan lagi. /antixray see mengaktifkannya lagi."
+  state-on: "<green>Kamu mendapat dunia asli, sisa {minutes} mnt. /antixray see off mengakhirinya."
+  state-on-no-limit: "<green>Kamu mendapat dunia asli. /antixray see off mengakhirinya."
+  state-off: "<gray>Kamu disamarkan seperti semua pemain. /antixray see menampilkan dunia asli untukmu sementara."
+  reminder: "<gold>Anti-Xray: kamu melihat dunia asli · sisa {minutes} mnt · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: kamu melihat dunia asli · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>aktif untuk semua pemain"
+  "off": "<red>mati ({reason})"
+  switched-off: "<yellow>mati (saklar utama; /antixray on mengaktifkannya)"
+  selftest: "<gray>Uji mandiri: {result} · {platform}"
+  players: "<gray>Pemain disamarkan: <white>{masked}</white> dari {online}"
+  chunks: "<gray>Chunk disamarkan: <white>{chunks}</white> · tanpa survei (fail-closed): {failClosed} · ditahan {held}, ditunggu habis {timeouts} · byte dihemat {saved} · µs per chunk (median/95 %) {micros}"
+  cost: "<gray>Thread utama: <white>{ms} ms</white> per detik selama menit terakhir ({share} dari waktu server) · {perPlayer} ms per pemain yang disamarkan"
+  reveals: "<gray>Pengungkapan: <white>{pairs}</white> bagian ruangan, {cells} blok, {kb} KB · lewat penggalian {digs} · penyelamatan terjebak {rescues} · koreksi terlambat {corrections}"
+  world: "<gray>{world}: {state} · survei chunk termuat {surveyed}/{loaded} · sel terbuka {cells} · Paper anti-xray {paper}"
+  protected: "dilindungi"
+  unprotected: "tidak dilindungi"
+  compat: "<yellow>Juga di server ini: {notes}"
+  see: "<gray>Dunia asli diaktifkan (/antixray see): <white>{players}"
+  memory: "<gray>Memori terlihat: <white>{players}</white> pemain dimuat, <white>{chunks}</white> chunk disimpan, <white>{hits}</white> chunk dikirim dari memori"
+  memory-off: "<gray>Memori terlihat: mati"
+menu:
+  hub: "Kembali ke hub"
+  close: "Tutup"
+  filter: "Filter menurut nama"
+  forget-question: "Lupakan penemuan tersimpan untuk {player}?"
+  title: "Anti-Xray"
+  status: "Status"
+  switches: "Saklar"
+  worlds: "Dunia terlindungi"
+  chest-on: "<green>Anti-xray: AKTIF (klik untuk mematikan)"
+  chest-off: "<red>Anti-xray: MATI (klik untuk mengaktifkan)"
+  see: "Aku melihat dunia asli"
+  see-off: "Mati: kamu disamarkan seperti semua pemain"
+  see-on: "Aktif, sisa {minutes} mnt"
+  see-on-no-limit: "Aktif, sampai kamu mematikan atau keluar"
+  chest-see-on: "<gold>Dunia asli: AKTIF untukmu (klik untuk mengakhiri)"
+  chest-see-off: "<gray>Dunia asli: mati (klik: lihat sementara)"
+  players: "Pemain"
+  players-desc: "Tiap pemain online: disamarkan atau tidak, dunia asli, perbaikan"
+  players-title: "Anti-Xray: pemain"
+  players-none: "Tidak ada pemain online yang cocok."
+  players-pick: "Pilih pemain."
+  players-actions: "Untuk pemain ini"
+  players-masked: "disamarkan"
+  players-revealed: "semuanya diungkap (perbaikan)"
+  players-real: "dunia asli"
+  players-seeing: "melihat dunia asli"
+  players-see: "Dunia asli"
+  players-see-desc: "Pemain ini mendapat dunia asli sementara (dicatat; berakhir saat keluar, restart, atau batas waktu)"
+  players-chest-see-on: "<gold>Dunia asli: AKTIF untuk {player} (klik untuk mengakhiri)"
+  players-chest-see-off: "<gray>Dunia asli: mati (klik: tampilkan ke {player})"
+  players-reveal: "Ungkap semua"
+  players-reveal-desc: "Perbaikan: mengirim seluruh dunia asli ke pemain ini sekali"
+  players-reveal-title: "Ungkap semuanya?"
+  players-reveal-question: "{player} mendapat setiap blok di sekitarnya apa adanya, sampai Atur ulang tampilan atau masuk ulang. Gunakan hanya sebagai perbaikan; dicatat. Klien bisa menyimpan blok yang diungkap. /antixray reset {player}"
+  players-reveal-again: "<red>Klik lagi: ungkap semuanya untuk {player}"
+  players-reset: "Reset tampilan"
+  players-reset-desc: "Menyamarkan pemain ini lagi dari awal (chunk-nya dikirim ulang)"
+  players-forget: "Lupakan"
+  players-forget-desc: "Menyembunyikan lagi apa yang sudah dilihat pemain ini (gua, ruangan)"
+  players-memory: "Mengingat {chunks} chunk ({cells} sel)"
+  players-memory-off: "Memori terlihat mati"
+  players-selected: "Dipilih"
+  players-click: "Klik: pilih"
+  back: "Kembali"
+switches:
+  protection: "Semua di bawah permukaan dikirim sebagai batu sampai pemain mencapainya (saklar utama)"
+  entities: "Mob, item, dan pemain di tempat yang belum dicapai pemain tidak dikirim kepadanya"
+  stuck-check: "Pemain yang terjebak di batu palsu mendapat blok di sekitarnya diungkap"
+  seen-memory: "Apa yang pernah diungkap untuk pemain tetap terungkap baginya (juga setelah relog atau restart)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Sembunyikan entitas di bawah tanah"
+  stuck-check: "Penyelamatan terjebak"
+  seen-memory: "Memori terlihat"
+commands:
+  antixray:
+    description: "Anti-xray: status, saklar, dunia, perbaikan"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Siapkan dunia terpilih di sekitar spawn-nya"
+      status:
+        name: status
+        aliases: []
+        description: "Apa yang anti-xray lakukan sekarang"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Aktifkan anti-xray untuk semua pemain"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Matikan anti-xray"
+      see:
+        name: see
+        aliases: []
+        description: "Lihat dunia asli sendiri sementara (on/off), atau atur untuk pemain"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Perbaikan: tampilkan seluruh dunia asli ke pemain ini"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Samarkan pemain ini lagi dari awal"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Lupakan yang pernah dilihat pemain ini (atau semua) · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Lindungi dunia atau tidak"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Buka menu Anti-Xray-mu"
+      stats:
+        name: stats
+        aliases: []
+        description: "Semua penghitung (untuk laporan bug)"
+
+filter-disconnect: "Sambung ulang sekali. Jika terjadi lagi, beri tahu staf bahwa filter koneksi AntiXray gagal."
+live-failure: "Perlindungan mati di semua dunia setelah pemeriksaan paket gagal. Periksa diagnostik konsol dan restart setelah penyebabnya diperbaiki."
+paper-on: "aktif"
+paper-off: "mati"
+paper-unknown: "tidak diketahui"
+activation-conflict: "Nonaktifkan plugin anti-xray lain atau pengaturan anti-xray Paper di dunia yang disebut: {names}"
+startup-failure: "Periksa versi server dan Core yang didukung, lihat /antixray stats, lalu restart"
+survey-start: "Survei {world} ({x}, {z}) ±{radius}"
+survey-progress: "Kemajuan survei {world} {done}/{total}"
+unsupported-server: "Gunakan Paper, Purpur, atau Spigot 26.2 atau lebih baru (26.x)"
+folia-server: "Folia: perbarui Vystorm Core ke 0.88.1 atau lebih baru (survei dunianya berjalan di Folia sejak versi itu)"
+format-failure: "Pemeriksaan format chunk gagal. Periksa /antixray stats dan perbarui plugin sebelum mengaktifkan perlindungan."
+reminder-label: "Interval pengingat"
+reminder-desc: "Detik antar pengingat tambahan. Nol hanya menampilkan peringatan aktivasi dan kedaluwarsa."
+exclude-label: "Dunia yang dikecualikan"
+exclude-desc: "Dunia yang dilewati saat daftar penyertaan kosong."
+selftest-pending: "Tertunda"
+repair-overrides: "Dunia asli aktif untuk: {players}"
+compat-protocol: "Listener ProtocolLib melihat paket sebelum penyamaran."
+compat-via: "ViaVersion menerjemahkan setelah penyamaran. Klien lama belum diuji."
+compat-edits: "Core memeriksa perubahan {plugin} tanpa event dalam audit survei-nya."
+compat-chunky: "Chunky: gunakan /antixray prepare untuk cakupan survei."

@@ -1,0 +1,193 @@
+bulk-confirm: "모든 플레이어의 저장된 발견을 지울까요? /antixray forget all confirm"
+reveal-confirm: "사용법 /antixray reveal-all {player} confirm"
+last-world: "{world}을(를) 끄면 서버 전체의 보호가 꺼집니다. /antixray world {world} off confirm"
+see-usage: "사용법 /antixray see [PLAYER] [on|off|renew]"
+world-usage: "사용법 /antixray world WORLD on|off"
+admin-denied: "관리자 권한이 필요합니다."
+self-denied: "자신의 시야를 바꾸려면 vystormantixray.see가 필요합니다."
+hint-off: "<gray>[Anti-Xray] 설치되었고 <red>꺼져</red> 있습니다. 모두에게 켜려면 <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow>는 잠시 실제 월드를 보여 줍니다). 먼저 월드를 사전 계산하세요: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] 꺼짐: {reason}"
+protection-on: "<green>Anti-Xray 켜짐: 동굴과 방에 도달하기 전까지 지표 아래는 돌로 전송됩니다."
+protection-off: "<yellow>Anti-Xray 꺼짐: 플레이어가 다시 일반 월드를 받습니다."
+is-off: "<red>이 서버에서 Anti-Xray가 꺼져 있습니다: {reason}"
+unknown-player: "<red>알 수 없거나 오프라인인 플레이어: {player}"
+unknown-world: "<red>알 수 없는 월드: {world}"
+revealed-all: "<yellow>{player}에게 모두 공개했습니다 (청크 {chunks}개 재전송). /antixray reset {player}로 다시 가립니다."
+reset-done: "<green>{player}을(를) 처음부터 다시 시작합니다 (청크 {chunks}개 재전송)."
+forget-done: "<green>{player}이(가) 본 곳을 잊었습니다. 도달할 때까지 다시 숨겨집니다."
+forget-all: "<green>플레이어 {players}명의 방문 기록을 잊었습니다."
+world-on: "<green>{world}은(는) 보호됩니다."
+world-off: "<yellow>{world}은(는) 보호되지 않습니다."
+see:
+  needs-player: "<red>콘솔에서는 플레이어를 지정하세요: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>다른 플레이어에게 바꾸려면 vystormantixray.admin 권한이 필요합니다."
+  already-on: "<yellow>{player}은(는) 이미 실제 월드를 봅니다."
+  already-off: "<yellow>{player}은(는) 이미 모든 플레이어처럼 가려져 있습니다."
+  "on": "<green>이제 실제 월드를 봅니다 (/antixray see). {minutes}분 후, 나가거나 재시작하면 자동으로 꺼집니다. /antixray see off로 다시 가립니다."
+  on-no-limit: "<green>이제 실제 월드를 봅니다 (/antixray see). 나가거나 재시작하면 자동으로 꺼집니다. /antixray see off로 다시 가립니다."
+  on-other: "<green>{player}에게 실제 월드를 표시합니다 (최대 {minutes}분)."
+  on-other-no-limit: "<green>{player}에게 실제 월드를 표시합니다 (끄거나 나가거나 재시작할 때까지)."
+  "off": "<yellow>모든 플레이어처럼 다시 가려졌습니다."
+  off-other: "<yellow>{player}은(는) 다시 가려졌습니다."
+  expired: "<yellow>실제 월드가 {minutes}분 후 종료되어 다시 가려졌습니다. /antixray see로 다시 켭니다."
+  state-on: "<green>실제 월드를 봅니다. {minutes}분 남음. /antixray see off로 종료."
+  state-on-no-limit: "<green>실제 월드를 봅니다. /antixray see off로 종료."
+  state-off: "<gray>모든 플레이어처럼 가려져 있습니다. /antixray see로 잠시 실제 월드를 봅니다."
+  reminder: "<gold>Anti-Xray: 실제 월드 표시 중 · {minutes}분 남음 · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: 실제 월드 표시 중 · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>모든 플레이어에게 켜짐"
+  "off": "<red>꺼짐 ({reason})"
+  switched-off: "<yellow>꺼짐 (마스터 스위치, /antixray on으로 켬)"
+  selftest: "<gray>자가 점검: {result} · {platform}"
+  players: "<gray>가려진 플레이어: <white>{masked}</white>/{online}"
+  chunks: "<gray>가려진 청크: <white>{chunks}</white> · 조사 없음(fail-closed): {failClosed} · 보류 {held}, 대기 만료 {timeouts} · 절약한 바이트 {saved} · 청크당 µs (중앙값/95 %) {micros}"
+  cost: "<gray>메인 스레드: 최근 1분간 초당 <white>{ms} ms</white> (서버 시간의 {share}) · 가려진 플레이어당 {perPlayer} ms"
+  reveals: "<gray>공개: 방 일부 <white>{pairs}</white>, 블록 {cells}개, {kb} KB · 굴착 {digs} · 갇힘 구조 {rescues} · 지연 보정 {corrections}"
+  world: "<gray>{world}: {state} · 로드된 청크 조사 {surveyed}/{loaded} · 열린 셀 {cells} · Paper anti-xray {paper}"
+  protected: "보호됨"
+  unprotected: "보호 안 됨"
+  compat: "<yellow>이 서버에는 다음도 있습니다: {notes}"
+  see: "<gray>실제 월드 켜짐 (/antixray see): <white>{players}"
+  memory: "<gray>방문 기억: 플레이어 <white>{players}</white>명 로드, 청크 <white>{chunks}</white>개 보관, 기억에서 <white>{hits}</white>개 전송"
+  memory-off: "<gray>방문 기억: 꺼짐"
+menu:
+  hub: "허브로 돌아가기"
+  close: "닫기"
+  filter: "이름으로 필터"
+  forget-question: "{player}의 저장된 발견을 잊을까요?"
+  title: "Anti-Xray"
+  status: "상태"
+  switches: "스위치"
+  worlds: "보호된 월드"
+  chest-on: "<green>Anti-Xray: 켜짐 (클릭하여 끄기)"
+  chest-off: "<red>Anti-Xray: 꺼짐 (클릭하여 켜기)"
+  see: "실제 월드 보기"
+  see-off: "꺼짐: 모든 플레이어처럼 가려짐"
+  see-on: "켜짐, {minutes}분 남음"
+  see-on-no-limit: "켜짐, 끄거나 나갈 때까지"
+  chest-see-on: "<gold>실제 월드: 켜짐 (클릭하여 종료)"
+  chest-see-off: "<gray>실제 월드: 꺼짐 (클릭: 잠시 보기)"
+  players: "플레이어"
+  players-desc: "접속 중인 각 플레이어: 가림 여부, 실제 월드, 복구"
+  players-title: "Anti-Xray: 플레이어"
+  players-none: "일치하는 접속 중인 플레이어가 없습니다."
+  players-pick: "플레이어를 선택하세요."
+  players-actions: "이 플레이어용"
+  players-masked: "가려짐"
+  players-revealed: "모두 공개됨 (복구)"
+  players-real: "실제 월드"
+  players-seeing: "실제 월드를 봄"
+  players-see: "실제 월드 보여주기"
+  players-see-desc: "이 플레이어에게 잠시 실제 월드를 보여 줍니다 (기록됨, 나가기·재시작·시간 제한 시 종료)"
+  players-chest-see-on: "<gold>{player}의 실제 월드: 켜짐 (클릭하여 종료)"
+  players-chest-see-off: "<gray>실제 월드: 꺼짐 (클릭: {player}에게 표시)"
+  players-reveal: "모두 공개"
+  players-reveal-desc: "복구: 이 플레이어에게 실제 월드 전체를 한 번 전송"
+  players-reveal-title: "모두 공개할까요?"
+  players-reveal-question: "{player}에게 주변의 모든 블록을 있는 그대로 전송합니다. 시야 초기화나 재접속 전까지 유지됩니다. 복구용으로만 사용하세요. 기록됩니다. 클라이언트가 공개된 블록을 유지할 수 있습니다. /antixray reset {player}"
+  players-reveal-again: "<red>다시 클릭: {player}에게 모두 공개"
+  players-reset: "시야 초기화"
+  players-reset-desc: "이 플레이어를 처음부터 다시 가립니다 (청크 재전송)"
+  players-forget: "방문 기록 잊기"
+  players-forget-desc: "이 플레이어가 이미 본 곳(동굴, 방)을 다시 숨깁니다"
+  players-memory: "청크 {chunks}개({cells}셀) 기억 중"
+  players-memory-off: "방문 기억이 꺼져 있습니다"
+  players-selected: "선택됨"
+  players-click: "클릭: 선택"
+  back: "뒤로"
+switches:
+  protection: "플레이어가 도달하기 전까지 지표 아래 전체를 돌로 전송합니다 (마스터 스위치)"
+  entities: "플레이어가 도달하지 않은 곳의 몹, 아이템, 플레이어는 전송하지 않습니다"
+  stuck-check: "가짜 돌에 갇힌 플레이어에게 주변 블록을 공개합니다"
+  seen-memory: "플레이어가 공개한 곳은 재접속이나 재시작 후에도 계속 공개됩니다"
+switch-names:
+  protection: "Anti-Xray"
+  entities: "지하 개체 숨기기"
+  stuck-check: "갇힘 구조"
+  seen-memory: "방문 기억"
+commands:
+  antixray:
+    description: "Anti-Xray: 상태, 스위치, 월드, 복구"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "선택한 월드의 스폰 주변을 준비"
+      status:
+        name: status
+        aliases: []
+        description: "Anti-Xray가 지금 하는 일"
+      "on":
+        name: "on"
+        aliases: []
+        description: "모든 플레이어에게 Anti-Xray 켜기"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Anti-Xray 끄기"
+      see:
+        name: see
+        aliases: []
+        description: "잠시 직접 실제 월드를 보거나 (on/off), 플레이어에게 전환"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "복구: 이 플레이어에게 실제 월드 전체를 표시"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "이 플레이어를 처음부터 다시 가리기"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "이 플레이어(또는 전체)가 본 곳 잊기 · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "월드 보호 여부"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "내 Anti-Xray 메뉴 열기"
+      stats:
+        name: stats
+        aliases: []
+        description: "모든 카운터 (버그 보고용)"
+
+filter-disconnect: "한 번 다시 접속하세요. 다시 발생하면 AntiXray 연결 필터가 실패했다고 운영진에게 알려 주세요."
+live-failure: "패킷 검사에 실패하여 모든 월드의 보호가 꺼졌습니다. 콘솔 진단을 확인하고 원인을 해결한 뒤 재시작하세요."
+paper-on: "켜짐"
+paper-off: "꺼짐"
+paper-unknown: "알 수 없음"
+activation-conflict: "지정한 월드에서 다른 anti-xray 플러그인이나 Paper anti-xray 설정을 끄세요: {names}"
+startup-failure: "지원되는 서버와 Core 버전을 확인하고 /antixray stats를 점검한 뒤 재시작하세요"
+survey-start: "조사 {world} ({x}, {z}) ±{radius}"
+survey-progress: "조사 진행 {world} {done}/{total}"
+unsupported-server: "Paper, Purpur 또는 Spigot 26.2 이상(26.x)을 사용하세요"
+folia-server: "Folia: Vystorm Core를 0.88.1 이상으로 업데이트하세요 (월드 조사는 그 버전부터 Folia에서 실행됩니다)"
+format-failure: "청크 형식 검사에 실패했습니다. /antixray stats를 확인하고 보호를 켜기 전에 플러그인을 업데이트하세요."
+reminder-label: "알림 간격"
+reminder-desc: "추가 알림 사이의 초. 0이면 활성화와 만료 경고만 표시합니다."
+exclude-label: "제외 월드"
+exclude-desc: "포함 목록이 비어 있을 때 제외할 월드."
+selftest-pending: "대기 중"
+repair-overrides: "실제 월드 켜짐: {players}"
+compat-protocol: "ProtocolLib 리스너는 마스킹 전 패킷을 봅니다."
+compat-via: "ViaVersion은 마스킹 후에 변환합니다. 오래된 클라이언트는 테스트되지 않았습니다."
+compat-edits: "Core는 조사 감사에서 이벤트 없는 {plugin} 편집을 확인합니다."
+compat-chunky: "Chunky: 조사 범위에는 /antixray prepare를 사용하세요."

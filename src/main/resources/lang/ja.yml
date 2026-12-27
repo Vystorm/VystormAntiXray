@@ -1,0 +1,193 @@
+bulk-confirm: "全プレイヤーの保存済みの発見を消去しますか？ /antixray forget all confirm"
+reveal-confirm: "使い方 /antixray reveal-all {player} confirm"
+last-world: "{world}を無効にするとサーバー全体の保護がオフになります。/antixray world {world} off confirm"
+see-usage: "使い方 /antixray see [PLAYER] [on|off|renew]"
+world-usage: "使い方 /antixray world WORLD on|off"
+admin-denied: "管理者権限が必要です。"
+self-denied: "自分の表示を変更するには vystormantixray.see が必要です。"
+hint-off: "<gray>[Anti-Xray] インストール済み、<red>オフ</red>です。全員に有効にするには <yellow>/antixray on</yellow>（<yellow>/antixray see</yellow> で一時的に本物のワールドを表示）。先にワールドを事前計算: <yellow>/vadmin survey start {world} 3000</yellow>。"
+hint-broken: "<red>[Anti-Xray] オフ: {reason}"
+protection-on: "<green>Anti-Xrayがオン: 洞窟や部屋に到達するまで、地表下は石として送られます。"
+protection-off: "<yellow>Anti-Xrayがオフ: 通常のワールドが送られます。"
+is-off: "<red>このサーバーではAnti-Xrayがオフです: {reason}"
+unknown-player: "<red>不明またはオフラインのプレイヤー: {player}"
+unknown-world: "<red>不明なワールド: {world}"
+revealed-all: "<yellow>{player}にすべて公開しました（{chunks}チャンクを再送）。/antixray reset {player} で再びマスク。"
+reset-done: "<green>{player}を最初からやり直します（{chunks}チャンクを再送）。"
+forget-done: "<green>{player}が見た場所を忘れました。到達するまで再び隠されます。"
+forget-all: "<green>{players}人の既訪問の場所を忘れました。"
+world-on: "<green>{world}は保護されています。"
+world-off: "<yellow>{world}は保護されていません。"
+see:
+  needs-player: "<red>コンソールではプレイヤーを指定: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>他のプレイヤーに切り替えるには vystormantixray.admin 権限が必要です。"
+  already-on: "<yellow>{player}は既に本物のワールドを見ています。"
+  already-off: "<yellow>{player}は既に全員と同じくマスクされています。"
+  "on": "<green>本物のワールドが表示されます（/antixray see）。{minutes}分後、退出時、再起動で自動的にオフ。/antixray see off で再びマスク。"
+  on-no-limit: "<green>本物のワールドが表示されます（/antixray see）。退出時と再起動で自動的にオフ。/antixray see off で再びマスク。"
+  on-other: "<green>{player}に本物のワールドを表示（最大{minutes}分）。"
+  on-other-no-limit: "<green>{player}に本物のワールドを表示（オフにする・退出・再起動まで）。"
+  "off": "<yellow>全員と同じく再びマスクされました。"
+  off-other: "<yellow>{player}は再びマスクされました。"
+  expired: "<yellow>本物のワールドは{minutes}分で終了し、再びマスクされました。/antixray see で再度オン。"
+  state-on: "<green>本物のワールドを表示中、残り{minutes}分。/antixray see off で終了。"
+  state-on-no-limit: "<green>本物のワールドを表示中。/antixray see off で終了。"
+  state-off: "<gray>全員と同じくマスクされています。/antixray see で一時的に本物のワールドを表示。"
+  reminder: "<gold>Anti-Xray: 本物のワールド表示中 · 残り{minutes}分 · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: 本物のワールド表示中 · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>全プレイヤーでオン"
+  "off": "<red>オフ（{reason}）"
+  switched-off: "<yellow>オフ（マスタースイッチ、/antixray on でオン）"
+  selftest: "<gray>自己診断: {result} · {platform}"
+  players: "<gray>マスク中のプレイヤー: <white>{masked}</white>/{online}"
+  chunks: "<gray>マスク済みチャンク: <white>{chunks}</white> · 調査なし(フェイルクローズ): {failClosed} · 保留 {held}、待機切れ {timeouts} · 節約バイト {saved} · チャンクあたり µs (中央値/95 %) {micros}"
+  cost: "<gray>メインスレッド: 直近1分で毎秒 <white>{ms} ms</white>（サーバー時間の{share}）· マスク中1人あたり {perPlayer} ms"
+  reveals: "<gray>公開: 部屋の一部 <white>{pairs}</white>、ブロック {cells}、{kb} KB · 掘削 {digs} · 閉じ込め救済 {rescues} · 遅延補正 {corrections}"
+  world: "<gray>{world}: {state} · 読込済みチャンクの調査 {surveyed}/{loaded} · 開放セル {cells} · Paper anti-xray {paper}"
+  protected: "保護中"
+  unprotected: "保護なし"
+  compat: "<yellow>このサーバーには他にも: {notes}"
+  see: "<gray>本物のワールド表示中 (/antixray see): <white>{players}"
+  memory: "<gray>既訪問メモリ: <white>{players}</white>人読込、<white>{chunks}</white>チャンク保持、<white>{hits}</white>チャンクをメモリから送信"
+  memory-off: "<gray>既訪問メモリ: オフ"
+menu:
+  hub: "ハブに戻る"
+  close: "閉じる"
+  filter: "名前で絞り込み"
+  forget-question: "{player}の保存済みの発見を忘れますか？"
+  title: "Anti-Xray"
+  status: "状態"
+  switches: "スイッチ"
+  worlds: "保護中のワールド"
+  chest-on: "<green>Anti-Xray: オン（クリックでオフ）"
+  chest-off: "<red>Anti-Xray: オフ（クリックでオン）"
+  see: "本物のワールドを見る"
+  see-off: "オフ: 全員と同じくマスク"
+  see-on: "オン、残り{minutes}分"
+  see-on-no-limit: "オン、オフにするか退出するまで"
+  chest-see-on: "<gold>本物のワールド: オン（クリックで終了）"
+  chest-see-off: "<gray>本物のワールド: オフ（クリックで一時表示）"
+  players: "プレイヤー"
+  players-desc: "オンライン全員: マスク有無、本物のワールド、修復"
+  players-title: "Anti-Xray: プレイヤー"
+  players-none: "該当するオンラインのプレイヤーはいません。"
+  players-pick: "プレイヤーを選んでください。"
+  players-actions: "このプレイヤー用"
+  players-masked: "マスク中"
+  players-revealed: "すべて公開（修復）"
+  players-real: "本物のワールド"
+  players-seeing: "本物のワールドを表示中"
+  players-see: "本物のワールドを見せる"
+  players-see-desc: "このプレイヤーに一時的に本物のワールドを表示（記録あり、退出・再起動・時間切れで終了）"
+  players-chest-see-on: "<gold>{player}の本物のワールド: オン（クリックで終了）"
+  players-chest-see-off: "<gray>本物のワールド: オフ（クリックで{player}に表示）"
+  players-reveal: "すべて公開"
+  players-reveal-desc: "修復: このプレイヤーに本物のワールド全体を一度送信"
+  players-reveal-title: "すべて公開しますか？"
+  players-reveal-question: "{player}の周囲のブロックをすべてそのまま送ります。表示リセットか再接続まで有効。修復専用で記録されます。クライアントは公開済みブロックを保持する場合があります。/antixray reset {player}"
+  players-reveal-again: "<red>もう一度クリック: {player}にすべて公開"
+  players-reset: "表示をリセット"
+  players-reset-desc: "このプレイヤーを最初からマスクし直し（チャンクを再送）"
+  players-forget: "既訪問を忘れる"
+  players-forget-desc: "このプレイヤーが見た場所（洞窟、部屋）を再び隠す"
+  players-memory: "{chunks}チャンク（{cells}セル）を記憶"
+  players-memory-off: "既訪問メモリはオフ"
+  players-selected: "選択中"
+  players-click: "クリックで選択"
+  back: "戻る"
+switches:
+  protection: "プレイヤーが到達するまで、地表下をすべて石として送信（マスタースイッチ）"
+  entities: "プレイヤーが到達していない場所のモブ・アイテム・プレイヤーは送信しない"
+  stuck-check: "偽の石に埋まったプレイヤーに周囲のブロックを公開"
+  seen-memory: "プレイヤーが公開したものは、再接続や再起動後も公開されたまま"
+switch-names:
+  protection: "Anti-Xray"
+  entities: "地下のエンティティを隠す"
+  stuck-check: "閉じ込め救済"
+  seen-memory: "既訪問メモリ"
+commands:
+  antixray:
+    description: "Anti-Xray: 状態、切替、ワールド、修復"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "選択したワールドのスポーン周辺を準備"
+      status:
+        name: status
+        aliases: []
+        description: "Anti-Xrayの現在の動作"
+      "on":
+        name: "on"
+        aliases: []
+        description: "全プレイヤーのAnti-Xrayをオン"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Anti-Xrayをオフ"
+      see:
+        name: see
+        aliases: []
+        description: "自分で一時的に本物のワールドを見る (on/off)、またはプレイヤーに切替"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "修復: このプレイヤーに本物のワールド全体を表示"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "このプレイヤーを最初からマスクし直す"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "このプレイヤー（または全員）が見た場所を忘れる · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "ワールドを保護するかどうか"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "自分のAnti-Xrayメニューを開く"
+      stats:
+        name: stats
+        aliases: []
+        description: "全カウンター（バグ報告用）"
+
+filter-disconnect: "一度再接続してください。再発する場合は、AntiXrayの接続フィルタが失敗したとスタッフに伝えてください。"
+live-failure: "パケット検査に失敗したため、全ワールドで保護がオフです。コンソールの診断を確認し、原因を修正後に再起動してください。"
+paper-on: "オン"
+paper-off: "オフ"
+paper-unknown: "不明"
+activation-conflict: "指定ワールドで他のAnti-Xrayプラグインか、PaperのAnti-Xray設定を無効にしてください: {names}"
+startup-failure: "対応するサーバーとCoreのバージョンを確認し、/antixray stats を調べてから再起動してください"
+survey-start: "調査 {world} ({x}, {z}) ±{radius}"
+survey-progress: "調査の進行 {world} {done}/{total}"
+unsupported-server: "Paper、Purpur、Spigot 26.2以降(26.x)を使用してください"
+folia-server: "Folia: Vystorm Coreを0.88.1以降に更新してください（ワールド調査はそのバージョンからFoliaで動作）"
+format-failure: "チャンク形式の検査に失敗しました。/antixray stats を確認し、保護を有効にする前にプラグインを更新してください。"
+reminder-label: "通知間隔"
+reminder-desc: "追加通知の間隔（秒）。0なら有効化と期限切れの警告のみ表示。"
+exclude-label: "除外ワールド"
+exclude-desc: "対象リストが空のとき除外するワールド。"
+selftest-pending: "保留中"
+repair-overrides: "本物のワールド表示中: {players}"
+compat-protocol: "ProtocolLibのリスナーはマスク前のパケットを見ます。"
+compat-via: "ViaVersionはマスク後に変換します。古いクライアントは未検証です。"
+compat-edits: "Coreは調査監査でイベントなしの{plugin}編集を確認します。"
+compat-chunky: "Chunky: 調査の範囲には /antixray prepare を使用してください。"

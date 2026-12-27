@@ -1,0 +1,193 @@
+bulk-confirm: "Usunąć zapisane odkrycia wszystkich graczy? /antixray forget all confirm"
+reveal-confirm: "Użycie /antixray reveal-all {player} confirm"
+last-world: "Wyłączenie {world} wyłącza ochronę na całym serwerze. /antixray world {world} off confirm"
+see-usage: "Użycie /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Użycie /antixray world WORLD on|off"
+admin-denied: "Wymagane uprawnienie admina."
+self-denied: "Zmiana własnego widoku wymaga vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Zainstalowany i <red>wyłączony</red>. Włącz go dla wszystkich przez <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> pokazuje ci na jakiś czas prawdziwy świat). Najpierw wstępnie oblicz swój świat: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Wył.: {reason}"
+protection-on: "<green>Anti-xray jest włączony: gracze dostają kamień pod powierzchnią, dopóki nie dotrą do jaskiń i pomieszczeń."
+protection-off: "<yellow>Anti-xray jest wyłączony: gracze znów dostają normalny świat."
+is-off: "<red>Anti-xray jest wyłączony na tym serwerze: {reason}"
+unknown-player: "<red>Nieznany lub offline gracz: {player}"
+unknown-world: "<red>Nieznany świat: {world}"
+revealed-all: "<yellow>Wszystko odsłonięte dla {player} (ponownie wysłano {chunks} chunków). /antixray reset {player} maskuje znowu."
+reset-done: "<green>{player} zaczyna od zera (ponownie wysłano {chunks} chunków)."
+forget-done: "<green>To, co {player} widział, zostało zapomniane: znów jest ukryte, dopóki tam nie dotrze."
+forget-all: "<green>Zapomniano odwiedzone miejsca dla {players} graczy."
+world-on: "<green>{world} jest chroniony."
+world-off: "<yellow>{world} nie jest chroniony."
+see:
+  needs-player: "<red>Z konsoli podaj gracza: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Przełączenie dla innego gracza wymaga uprawnienia vystormantixray.admin."
+  already-on: "<yellow>{player} już widzi prawdziwy świat."
+  already-off: "<yellow>{player} jest już zamaskowany jak każdy gracz."
+  "on": "<green>Widzisz teraz prawdziwy świat (/antixray see). Wyłącza się sam po {minutes} min, po twoim wyjściu i po restarcie. /antixray see off maskuje cię znowu."
+  on-no-limit: "<green>Widzisz teraz prawdziwy świat (/antixray see). Wyłącza się sam po twoim wyjściu i po restarcie. /antixray see off maskuje cię znowu."
+  on-other: "<green>{player} widzi teraz prawdziwy świat, najwyżej przez {minutes} min."
+  on-other-no-limit: "<green>{player} widzi teraz prawdziwy świat, dopóki nie zostanie wyłączony, nie wyjdzie lub serwer się nie zrestartuje."
+  "off": "<yellow>Jesteś znów zamaskowany jak każdy gracz."
+  off-other: "<yellow>{player} jest znów zamaskowany."
+  expired: "<yellow>Prawdziwy świat skończył się po {minutes} min; jesteś znów zamaskowany. /antixray see włącza go ponownie."
+  state-on: "<green>Widzisz prawdziwy świat, zostało {minutes} min. /antixray see off to kończy."
+  state-on-no-limit: "<green>Widzisz prawdziwy świat. /antixray see off to kończy."
+  state-off: "<gray>Jesteś zamaskowany jak każdy gracz. /antixray see pokazuje ci na jakiś czas prawdziwy świat."
+  reminder: "<gold>Anti-Xray: widzisz prawdziwy świat · zostało {minutes} min · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: widzisz prawdziwy świat · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>włączone dla każdego gracza"
+  "off": "<red>wyłączone ({reason})"
+  switched-off: "<yellow>wył. (główny przełącznik; /antixray on go włącza)"
+  selftest: "<gray>Autotest: {result} · {platform}"
+  players: "<gray>Zamaskowani gracze: <white>{masked}</white> z {online}"
+  chunks: "<gray>Zamaskowane chunki: <white>{chunks}</white> · bez surveya (fail-closed): {failClosed} · wstrzymane {held}, przeczekane {timeouts} · zaoszczędzone bajty {saved} · µs na chunk (mediana/95 %) {micros}"
+  cost: "<gray>Główny wątek: <white>{ms} ms</white> na sekundę w ostatniej minucie ({share} czasu serwera) · {perPlayer} ms na zamaskowanego gracza"
+  reveals: "<gray>Odsłonięcia: <white>{pairs}</white> części pomieszczeń, {cells} bloków, {kb} KB · przez kopanie {digs} · ratunki przy utknięciu {rescues} · późne korekty {corrections}"
+  world: "<gray>{world}: {state} · survey załadowanych chunków {surveyed}/{loaded} · otwarte komórki {cells} · Paper anti-xray {paper}"
+  protected: "chroniony"
+  unprotected: "niechroniony"
+  compat: "<yellow>Na tym serwerze także: {notes}"
+  see: "<gray>Prawdziwy świat włączony (/antixray see): <white>{players}"
+  memory: "<gray>Pamięć odwiedzin: <white>{players}</white> graczy załadowanych, <white>{chunks}</white> chunków zachowanych, <white>{hits}</white> chunków wysłanych z pamięci"
+  memory-off: "<gray>Pamięć odwiedzin: wył."
+menu:
+  hub: "Wróć do huba"
+  close: "Zamknij"
+  filter: "Filtruj po nazwie"
+  forget-question: "Zapomnieć zapisane odkrycia gracza {player}?"
+  title: "Anti-Xray"
+  status: "Status"
+  switches: "Przełączniki"
+  worlds: "Chronione światy"
+  chest-on: "<green>Anti-xray: WŁ. (kliknij, aby wyłączyć)"
+  chest-off: "<red>Anti-xray: WYŁ. (kliknij, aby włączyć)"
+  see: "Widzę prawdziwy świat"
+  see-off: "Wył.: jesteś zamaskowany jak każdy gracz"
+  see-on: "Wł., zostało {minutes} min"
+  see-on-no-limit: "Wł., dopóki nie wyłączysz lub nie wyjdziesz"
+  chest-see-on: "<gold>Prawdziwy świat: WŁ. dla ciebie (kliknij, aby zakończyć)"
+  chest-see-off: "<gray>Prawdziwy świat: wył. (kliknij: zobacz go na jakiś czas)"
+  players: "Gracze"
+  players-desc: "Każdy gracz online: zamaskowany lub nie, prawdziwy świat, naprawy"
+  players-title: "Anti-Xray: gracze"
+  players-none: "Brak pasujących graczy online."
+  players-pick: "Wybierz gracza."
+  players-actions: "Dla tego gracza"
+  players-masked: "zamaskowany"
+  players-revealed: "wszystko odsłonięte (naprawa)"
+  players-real: "prawdziwy świat"
+  players-seeing: "widzi prawdziwy świat"
+  players-see: "Realny świat"
+  players-see-desc: "Ten gracz widzi prawdziwy świat przez jakiś czas (zapisywane w logu; kończy się po wyjściu, restarcie lub limicie czasu)"
+  players-chest-see-on: "<gold>Prawdziwy świat: WŁ. dla {player} (kliknij, aby zakończyć)"
+  players-chest-see-off: "<gray>Prawdziwy świat: wył. (kliknij: pokaż go graczowi {player})"
+  players-reveal: "Odsłoń całość"
+  players-reveal-desc: "Naprawa: jednorazowo wysyła temu graczowi cały prawdziwy świat"
+  players-reveal-title: "Odsłonić wszystko?"
+  players-reveal-question: "{player} dostaje każdy blok wokół siebie takim, jaki jest, do Resetu widoku lub ponownego wejścia. Używaj tylko jako naprawy; jest to logowane. Klient może zachować odsłonięte bloki. /antixray reset {player}"
+  players-reveal-again: "<red>Kliknij ponownie: odsłoń wszystko dla {player}"
+  players-reset: "Resetuj widok"
+  players-reset-desc: "Maskuje tego gracza od nowa (jego chunki są wysyłane ponownie)"
+  players-forget: "Zapomnij"
+  players-forget-desc: "Znów ukrywa to, co ten gracz już widział (jaskinie, pomieszczenia)"
+  players-memory: "Pamięta {chunks} chunków ({cells} komórek)"
+  players-memory-off: "Pamięć odwiedzin jest wyłączona"
+  players-selected: "Wybrano"
+  players-click: "Kliknij: wybierz"
+  back: "Wstecz"
+switches:
+  protection: "Wszystko pod powierzchnią jest wysyłane jako kamień, dopóki gracze tam nie dotrą (główny przełącznik)"
+  entities: "Moby, przedmioty i gracze w miejscach, do których gracz nie dotarł, nie są mu wysyłane"
+  stuck-check: "Graczowi uwięzionemu w fałszywym kamieniu odsłaniane są bloki wokół"
+  seen-memory: "To, co gracz odsłonił, pozostaje dla niego odsłonięte (także po ponownym wejściu lub restarcie)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Ukryj byty pod ziemią"
+  stuck-check: "Ratunek przy utknięciu"
+  seen-memory: "Pamięć odwiedzin"
+commands:
+  antixray:
+    description: "Anti-xray: status, przełącznik, światy, naprawy"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Przygotuj wybrane światy wokół ich spawnów"
+      status:
+        name: status
+        aliases: []
+        description: "Co anti-xray robi teraz"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Włącz anti-xray dla każdego gracza"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Wyłącz anti-xray"
+      see:
+        name: see
+        aliases: []
+        description: "Zobacz sam prawdziwy świat na jakiś czas (on/off) lub przełącz to dla gracza"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Naprawa: pokaż temu graczowi cały prawdziwy świat"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Zamaskuj tego gracza od nowa"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Zapomnij, co ten gracz (lub wszyscy) widział · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Chroń świat lub nie"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Otwórz swoje menu Anti-Xray"
+      stats:
+        name: stats
+        aliases: []
+        description: "Wszystkie liczniki (do zgłoszeń błędów)"
+
+filter-disconnect: "Połącz się ponownie raz. Jeśli to się powtórzy, powiedz obsłudze, że filtr połączenia AntiXray zawiódł."
+live-failure: "Ochrona jest wyłączona we wszystkich światach po nieudanej kontroli pakietów. Sprawdź diagnostykę konsoli i zrestartuj po usunięciu przyczyny."
+paper-on: "wł."
+paper-off: "wył."
+paper-unknown: "nieznane"
+activation-conflict: "Wyłącz drugi plugin anti-xray lub ustawienie anti-xray Paper w podanym świecie: {names}"
+startup-failure: "Sprawdź obsługiwane wersje serwera i Core, przejrzyj /antixray stats, a potem zrestartuj"
+survey-start: "Survey {world} ({x}, {z}) ±{radius}"
+survey-progress: "Postęp surveya {world} {done}/{total}"
+unsupported-server: "Użyj Paper, Purpur lub Spigot 26.2 albo nowszego (26.x)"
+folia-server: "Folia: zaktualizuj Vystorm Core do 0.88.1 lub nowszego (survey świata działa na Folia od tej wersji)"
+format-failure: "Kontrola formatu chunków nie powiodła się. Sprawdź /antixray stats i zaktualizuj plugin przed włączeniem ochrony."
+reminder-label: "Odstęp przypomnień"
+reminder-desc: "Sekundy między dodatkowymi przypomnieniami. Zero pokazuje tylko ostrzeżenia o aktywacji i wygaśnięciu."
+exclude-label: "Wykluczone światy"
+exclude-desc: "Światy do pominięcia, gdy lista włączeń jest pusta."
+selftest-pending: "Oczekuje"
+repair-overrides: "Prawdziwy świat aktywny dla: {players}"
+compat-protocol: "Nasłuchiwacze ProtocolLib widzą pakiety przed maskowaniem."
+compat-via: "ViaVersion tłumaczy po maskowaniu. Starsi klienci nie były testowani."
+compat-edits: "Core sprawdza edycje {plugin} bez zdarzeń w swoim audycie surveya."
+compat-chunky: "Chunky: użyj /antixray prepare dla pokrycia surveya."

@@ -1,3 +1,7 @@
+## 0.7.0 — 2026-12-27
+
+- New languages: Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek. All texts are translated, 16 languages in total. Players get the language of their Minecraft client automatically or pick one with `/language`. Vystorm Core 0.92.0 has the same languages for its own menus and the language selection.
+
 ## 0.6.2 — 2026-12-26
 
 - A player's anti-xray memory is loaded only after ban and whitelist plugins have decided about the login, and only when the login stays allowed. Before, a login that another plugin refused afterwards still loaded the memory, which then stayed loaded for nothing.

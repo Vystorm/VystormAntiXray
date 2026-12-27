@@ -1,0 +1,193 @@
+bulk-confirm: "Tüm oyuncuların kayıtlı keşifleri silinsin mi? /antixray forget all confirm"
+reveal-confirm: "Kullanım /antixray reveal-all {player} confirm"
+last-world: "{world} dünyasını devre dışı bırakmak korumayı tüm sunucuda kapatır. /antixray world {world} off confirm"
+see-usage: "Kullanım /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Kullanım /antixray world WORLD on|off"
+admin-denied: "Yönetici izni gerekli."
+self-denied: "Kendi görünümünü değiştirmek için vystormantixray.see gerekir."
+hint-off: "<gray>[Anti-Xray] Kuruldu ve <red>kapalı</red>. Herkes için açmak için <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> sana bir süre gerçek dünyayı gösterir). Önce dünyanı önceden hesapla: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Kapalı: {reason}"
+protection-on: "<green>Anti-xray açık: oyuncular mağaralara ve odalara ulaşana kadar yüzeyin altında taş alır."
+protection-off: "<yellow>Anti-xray kapalı: oyuncular yeniden normal dünyayı alır."
+is-off: "<red>Anti-xray bu sunucuda kapalı: {reason}"
+unknown-player: "<red>Bilinmeyen veya çevrimdışı oyuncu: {player}"
+unknown-world: "<red>Bilinmeyen dünya: {world}"
+revealed-all: "<yellow>{player} için her şey gösterildi ({chunks} chunk yeniden gönderildi). /antixray reset {player} yeniden maskeler."
+reset-done: "<green>{player} sıfırdan başlıyor ({chunks} chunk yeniden gönderildi)."
+forget-done: "<green>{player} oyuncusunun gördükleri unutuldu: oraya varana kadar yeniden gizli."
+forget-all: "<green>{players} oyuncunun görülen yerleri unutuldu."
+world-on: "<green>{world} korunuyor."
+world-off: "<yellow>{world} korunmuyor."
+see:
+  needs-player: "<red>Konsoldan oyuncuyu belirt: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Başka bir oyuncu için değiştirmek vystormantixray.admin iznini gerektirir."
+  already-on: "<yellow>{player} zaten gerçek dünyayı alıyor."
+  already-off: "<yellow>{player} zaten her oyuncu gibi maskeli."
+  "on": "<green>Artık gerçek dünyayı görüyorsun (/antixray see). {minutes} dakika sonra, ayrılınca ve yeniden başlatmada kendiliğinden kapanır. /antixray see off seni yeniden maskeler."
+  on-no-limit: "<green>Artık gerçek dünyayı görüyorsun (/antixray see). Ayrılınca ve yeniden başlatmada kendiliğinden kapanır. /antixray see off seni yeniden maskeler."
+  on-other: "<green>{player} artık gerçek dünyayı alıyor, en fazla {minutes} dakika."
+  on-other-no-limit: "<green>{player} artık gerçek dünyayı alıyor; kapatılana, ayrılana veya sunucu yeniden başlayana kadar."
+  "off": "<yellow>Her oyuncu gibi yeniden maskelisin."
+  off-other: "<yellow>{player} yeniden maskelendi."
+  expired: "<yellow>Gerçek dünya {minutes} dakika sonra bitti; yeniden maskelisin. /antixray see tekrar açar."
+  state-on: "<green>Gerçek dünyayı görüyorsun, {minutes} dk kaldı. /antixray see off bitirir."
+  state-on-no-limit: "<green>Gerçek dünyayı görüyorsun. /antixray see off bitirir."
+  state-off: "<gray>Her oyuncu gibi maskelisin. /antixray see sana bir süre gerçek dünyayı gösterir."
+  reminder: "<gold>Anti-Xray: gerçek dünyayı görüyorsun · {minutes} dk kaldı · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: gerçek dünyayı görüyorsun · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>her oyuncu için açık"
+  "off": "<red>kapalı ({reason})"
+  switched-off: "<yellow>kapalı (ana anahtar; /antixray on açar)"
+  selftest: "<gray>Öz test: {result} · {platform}"
+  players: "<gray>Maskelenen oyuncular: <white>{masked}</white> / {online}"
+  chunks: "<gray>Maskelenen chunk'lar: <white>{chunks}</white> · taramasız (fail-closed): {failClosed} · bekletilen {held}, zaman aşımı {timeouts} · kazanılan bayt {saved} · chunk başına µs (medyan/95 %) {micros}"
+  cost: "<gray>Ana iş parçacığı: son dakikada saniyede <white>{ms} ms</white> (sunucu süresinin {share}) · maskelenen oyuncu başına {perPlayer} ms"
+  reveals: "<gray>Açıklamalar: <white>{pairs}</white> oda parçası, {cells} blok, {kb} KB · kazarak {digs} · sıkışma kurtarmaları {rescues} · geç düzeltmeler {corrections}"
+  world: "<gray>{world}: {state} · yüklü chunk taramaları {surveyed}/{loaded} · açık hücreler {cells} · Paper anti-xray {paper}"
+  protected: "korunuyor"
+  unprotected: "korunmuyor"
+  compat: "<yellow>Bu sunucuda ayrıca: {notes}"
+  see: "<gray>Gerçek dünya açık (/antixray see): <white>{players}"
+  memory: "<gray>Görülen bellek: <white>{players}</white> oyuncu yüklü, <white>{chunks}</white> chunk saklı, <white>{hits}</white> chunk bellekten gönderildi"
+  memory-off: "<gray>Görülen bellek: kapalı"
+menu:
+  hub: "Merkeze dön"
+  close: "Kapat"
+  filter: "Ada göre filtrele"
+  forget-question: "{player} için kayıtlı keşifler unutulsun mu?"
+  title: "Anti-Xray"
+  status: "Durum"
+  switches: "Anahtarlar"
+  worlds: "Korunan dünyalar"
+  chest-on: "<green>Anti-xray: AÇIK (kapatmak için tıkla)"
+  chest-off: "<red>Anti-xray: KAPALI (açmak için tıkla)"
+  see: "Gerçek dünyayı görüyorum"
+  see-off: "Kapalı: her oyuncu gibi maskelisin"
+  see-on: "Açık, {minutes} dk kaldı"
+  see-on-no-limit: "Açık, sen kapatana veya ayrılana kadar"
+  chest-see-on: "<gold>Gerçek dünya: senin için AÇIK (bitirmek için tıkla)"
+  chest-see-off: "<gray>Gerçek dünya: kapalı (tıkla: bir süre gör)"
+  players: "Oyuncular"
+  players-desc: "Her çevrimiçi oyuncu: maskeli mi, gerçek dünya, onarımlar"
+  players-title: "Anti-Xray: oyuncular"
+  players-none: "Eşleşen çevrimiçi oyuncu yok."
+  players-pick: "Bir oyuncu seç."
+  players-actions: "Bu oyuncu için"
+  players-masked: "maskeli"
+  players-revealed: "her şey gösterildi (onarım)"
+  players-real: "gerçek dünya"
+  players-seeing: "gerçek dünyayı görüyor"
+  players-see: "Gerçek dünya"
+  players-see-desc: "Bu oyuncu bir süre gerçek dünyayı alır (kaydedilir; çıkışta, yeniden başlatmada veya süre sınırında biter)"
+  players-chest-see-on: "<gold>Gerçek dünya: {player} için AÇIK (bitirmek için tıkla)"
+  players-chest-see-off: "<gray>Gerçek dünya: kapalı (tıkla: {player} oyuncusuna göster)"
+  players-reveal: "Hepsini göster"
+  players-reveal-desc: "Onarım: bu oyuncuya tüm gerçek dünyayı bir kez gönderir"
+  players-reveal-title: "Her şey gösterilsin mi?"
+  players-reveal-question: "{player} oyuncusu çevresindeki her bloğu olduğu gibi alır, Görünümü sıfırla veya yeniden girişe kadar. Yalnızca onarım olarak kullan; kaydedilir. İstemci gösterilen blokları saklayabilir. /antixray reset {player}"
+  players-reveal-again: "<red>Tekrar tıkla: {player} için her şeyi göster"
+  players-reset: "Sıfırla"
+  players-reset-desc: "Bu oyuncuyu sıfırdan yeniden maskeler (chunk'ları yeniden gönderilir)"
+  players-forget: "Unut"
+  players-forget-desc: "Bu oyuncunun daha önce gördüklerini (mağaralar, odalar) yeniden gizler"
+  players-memory: "{chunks} chunk ({cells} hücre) hatırlıyor"
+  players-memory-off: "Görülen bellek kapalı"
+  players-selected: "Seçildi"
+  players-click: "Tıkla: seç"
+  back: "Geri"
+switches:
+  protection: "Oyuncular ulaşana kadar yüzeyin altındaki her şey taş olarak gönderilir (ana anahtar)"
+  entities: "Bir oyuncunun ulaşmadığı yerlerdeki yaratıklar, eşyalar ve oyuncular ona gönderilmez"
+  stuck-check: "Sahte taşa sıkışan oyuncuya çevresindeki bloklar gösterilir"
+  seen-memory: "Bir oyuncunun gösterilenleri onun için gösterilmiş kalır (yeniden girişten veya yeniden başlatmadan sonra da)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Yeraltındaki varlıkları gizle"
+  stuck-check: "Sıkışma kurtarma"
+  seen-memory: "Görülen bellek"
+commands:
+  antixray:
+    description: "Anti-xray: durum, anahtar, dünyalar, onarımlar"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Seçilen dünyaları doğuş noktalarının çevresinde hazırla"
+      status:
+        name: status
+        aliases: []
+        description: "Anti-xray şu an ne yapıyor"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Anti-xray'i her oyuncu için aç"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Anti-xray'i kapat"
+      see:
+        name: see
+        aliases: []
+        description: "Gerçek dünyayı bir süre kendin gör (on/off) veya bir oyuncu için değiştir"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Onarım: bu oyuncuya tüm gerçek dünyayı göster"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Bu oyuncuyu sıfırdan yeniden maskele"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Bu oyuncunun (veya herkesin) gördüklerini unut · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Bir dünyayı koru veya koruma"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Anti-Xray menünü aç"
+      stats:
+        name: stats
+        aliases: []
+        description: "Tüm sayaçlar (hata raporları için)"
+
+filter-disconnect: "Bir kez yeniden bağlan. Bu tekrar olursa yetkililere AntiXray bağlantı filtresinin başarısız olduğunu söyle."
+live-failure: "Bir paket kontrolü başarısız olduğu için koruma tüm dünyalarda kapalı. Konsol tanılamasını kontrol et ve nedeni giderdikten sonra yeniden başlat."
+paper-on: "açık"
+paper-off: "kapalı"
+paper-unknown: "bilinmiyor"
+activation-conflict: "Belirtilen dünyada diğer anti-xray eklentisini veya Paper anti-xray ayarını devre dışı bırak: {names}"
+startup-failure: "Desteklenen sunucu ve Core sürümlerini kontrol et, /antixray stats komutunu incele, sonra yeniden başlat"
+survey-start: "Tarama {world} ({x}, {z}) ±{radius}"
+survey-progress: "Tarama ilerlemesi {world} {done}/{total}"
+unsupported-server: "Paper, Purpur veya Spigot 26.2 ya da daha yenisini kullan (26.x)"
+folia-server: "Folia: Vystorm Core'u 0.88.1 veya daha yenisine güncelle (dünya taraması bu sürümden itibaren Folia'da çalışır)"
+format-failure: "Chunk biçimi kontrolü başarısız oldu. /antixray stats komutunu kontrol et ve korumayı açmadan önce eklentiyi güncelle."
+reminder-label: "Hatırlatma aralığı"
+reminder-desc: "Ek hatırlatmalar arasındaki saniye. Sıfır yalnızca etkinleştirme ve süre sonu uyarılarını gösterir."
+exclude-label: "Hariç tutulan dünyalar"
+exclude-desc: "Dahil etme listesi boşken atlanacak dünyalar."
+selftest-pending: "Bekliyor"
+repair-overrides: "Gerçek dünya etkin: {players}"
+compat-protocol: "ProtocolLib dinleyicileri paketleri maskelemeden önce görür."
+compat-via: "ViaVersion maskelemeden sonra çevirir. Eski istemciler test edilmedi."
+compat-edits: "Core, tarama denetiminde olaysız {plugin} düzenlemelerini kontrol eder."
+compat-chunky: "Chunky: tarama kapsamı için /antixray prepare kullan."

@@ -1,0 +1,193 @@
+bulk-confirm: "Xóa các phát hiện đã lưu của mọi người chơi? /antixray forget all confirm"
+reveal-confirm: "Cách dùng /antixray reveal-all {player} confirm"
+last-world: "Tắt {world} sẽ tắt bảo vệ trên toàn máy chủ. /antixray world {world} off confirm"
+see-usage: "Cách dùng /antixray see [PLAYER] [on|off|renew]"
+world-usage: "Cách dùng /antixray world WORLD on|off"
+admin-denied: "Cần quyền quản trị."
+self-denied: "Đổi chế độ xem của chính bạn cần vystormantixray.see."
+hint-off: "<gray>[Anti-Xray] Đã cài đặt và đang <red>tắt</red>. Bật cho mọi người bằng <yellow>/antixray on</yellow> (<yellow>/antixray see</yellow> cho bạn xem thế giới thật một lúc). Hãy tính trước thế giới: <yellow>/vadmin survey start {world} 3000</yellow>."
+hint-broken: "<red>[Anti-Xray] Tắt: {reason}"
+protection-on: "<green>Anti-xray đang bật: người chơi nhận đá dưới bề mặt cho đến khi tới hang động và phòng."
+protection-off: "<yellow>Anti-xray đang tắt: người chơi lại nhận thế giới bình thường."
+is-off: "<red>Anti-xray đang tắt trên máy chủ này: {reason}"
+unknown-player: "<red>Người chơi không xác định hoặc ngoại tuyến: {player}"
+unknown-world: "<red>Thế giới không xác định: {world}"
+revealed-all: "<yellow>Đã tiết lộ mọi thứ cho {player} (gửi lại {chunks} chunk). /antixray reset {player} che lại."
+reset-done: "<green>{player} bắt đầu lại từ đầu (gửi lại {chunks} chunk)."
+forget-done: "<green>Những gì {player} đã thấy đã bị quên: được giấu lại cho đến khi họ tới đó."
+forget-all: "<green>Đã quên các nơi đã thấy của {players} người chơi."
+world-on: "<green>{world} được bảo vệ."
+world-off: "<yellow>{world} không được bảo vệ."
+see:
+  needs-player: "<red>Từ bảng điều khiển, hãy nêu người chơi: /antixray see PLAYER [on|off|renew]"
+  others-need-admin: "<red>Đổi cho người chơi khác cần quyền vystormantixray.admin."
+  already-on: "<yellow>{player} đã nhận thế giới thật."
+  already-off: "<yellow>{player} đã bị che như mọi người chơi."
+  "on": "<green>Giờ bạn nhận thế giới thật (/antixray see). Tự tắt sau {minutes} phút, khi bạn thoát và khi khởi động lại. /antixray see off che bạn lại."
+  on-no-limit: "<green>Giờ bạn nhận thế giới thật (/antixray see). Tự tắt khi bạn thoát và khi khởi động lại. /antixray see off che bạn lại."
+  on-other: "<green>{player} giờ nhận thế giới thật, tối đa {minutes} phút."
+  on-other-no-limit: "<green>{player} giờ nhận thế giới thật, cho đến khi tắt, họ thoát hoặc máy chủ khởi động lại."
+  "off": "<yellow>Bạn lại bị che như mọi người chơi."
+  off-other: "<yellow>{player} lại bị che."
+  expired: "<yellow>Thế giới thật đã kết thúc sau {minutes} phút; bạn lại bị che. /antixray see bật lại."
+  state-on: "<green>Bạn nhận thế giới thật, còn {minutes} phút. /antixray see off để kết thúc."
+  state-on-no-limit: "<green>Bạn nhận thế giới thật. /antixray see off để kết thúc."
+  state-off: "<gray>Bạn bị che như mọi người chơi. /antixray see cho bạn xem thế giới thật một lúc."
+  reminder: "<gold>Anti-Xray: bạn thấy thế giới thật · còn {minutes} phút · /antixray see off"
+  reminder-no-limit: "<gold>Anti-Xray: bạn thấy thế giới thật · /antixray see off"
+status:
+  title: "<gold>Anti-Xray: {state}"
+  "on": "<green>bật cho mọi người chơi"
+  "off": "<red>tắt ({reason})"
+  switched-off: "<yellow>tắt (công tắc chính; /antixray on để bật)"
+  selftest: "<gray>Tự kiểm tra: {result} · {platform}"
+  players: "<gray>Người chơi bị che: <white>{masked}</white> trên {online}"
+  chunks: "<gray>Chunk bị che: <white>{chunks}</white> · không có khảo sát (fail-closed): {failClosed} · giữ lại {held}, hết chờ {timeouts} · byte tiết kiệm {saved} · µs mỗi chunk (trung vị/95 %) {micros}"
+  cost: "<gray>Luồng chính: <white>{ms} ms</white> mỗi giây trong phút vừa qua ({share} thời gian máy chủ) · {perPlayer} ms mỗi người chơi bị che"
+  reveals: "<gray>Tiết lộ: <white>{pairs}</white> phần phòng, {cells} khối, {kb} KB · do đào {digs} · cứu kẹt {rescues} · chỉnh muộn {corrections}"
+  world: "<gray>{world}: {state} · khảo sát chunk đã tải {surveyed}/{loaded} · ô mở {cells} · Paper anti-xray {paper}"
+  protected: "được bảo vệ"
+  unprotected: "không được bảo vệ"
+  compat: "<yellow>Cũng có trên máy chủ này: {notes}"
+  see: "<gray>Thế giới thật đang bật (/antixray see): <white>{players}"
+  memory: "<gray>Bộ nhớ đã thấy: <white>{players}</white> người chơi đã tải, <white>{chunks}</white> chunk được giữ, <white>{hits}</white> chunk gửi từ bộ nhớ"
+  memory-off: "<gray>Bộ nhớ đã thấy: tắt"
+menu:
+  hub: "Quay lại trung tâm"
+  close: "Đóng"
+  filter: "Lọc theo tên"
+  forget-question: "Quên các phát hiện đã lưu của {player}?"
+  title: "Anti-Xray"
+  status: "Trạng thái"
+  switches: "Công tắc"
+  worlds: "Thế giới được bảo vệ"
+  chest-on: "<green>Anti-xray: BẬT (nhấp để tắt)"
+  chest-off: "<red>Anti-xray: TẮT (nhấp để bật)"
+  see: "Tôi thấy thế giới thật"
+  see-off: "Tắt: bạn bị che như mọi người chơi"
+  see-on: "Bật, còn {minutes} phút"
+  see-on-no-limit: "Bật, cho đến khi bạn tắt hoặc thoát"
+  chest-see-on: "<gold>Thế giới thật: BẬT cho bạn (nhấp để kết thúc)"
+  chest-see-off: "<gray>Thế giới thật: tắt (nhấp: xem một lúc)"
+  players: "Người chơi"
+  players-desc: "Mỗi người chơi trực tuyến: bị che hay không, thế giới thật, sửa chữa"
+  players-title: "Anti-Xray: người chơi"
+  players-none: "Không có người chơi trực tuyến phù hợp."
+  players-pick: "Hãy chọn một người chơi."
+  players-actions: "Cho người chơi này"
+  players-masked: "bị che"
+  players-revealed: "tiết lộ mọi thứ (sửa chữa)"
+  players-real: "thế giới thật"
+  players-seeing: "thấy thế giới thật"
+  players-see: "Thế giới thật"
+  players-see-desc: "Người chơi này nhận thế giới thật một lúc (có ghi nhật ký; kết thúc khi thoát, khởi động lại hoặc hết giới hạn thời gian)"
+  players-chest-see-on: "<gold>Thế giới thật: BẬT cho {player} (nhấp để kết thúc)"
+  players-chest-see-off: "<gray>Thế giới thật: tắt (nhấp: cho {player} xem)"
+  players-reveal: "Tiết lộ tất cả"
+  players-reveal-desc: "Sửa chữa: gửi cho người chơi này toàn bộ thế giới thật một lần"
+  players-reveal-title: "Tiết lộ mọi thứ?"
+  players-reveal-question: "{player} nhận mọi khối quanh mình đúng như thật, cho đến khi Đặt lại chế độ xem hoặc vào lại. Chỉ dùng để sửa chữa; có ghi nhật ký. Máy khách có thể giữ các khối đã tiết lộ. /antixray reset {player}"
+  players-reveal-again: "<red>Nhấp lần nữa: tiết lộ mọi thứ cho {player}"
+  players-reset: "Đặt lại xem"
+  players-reset-desc: "Che người chơi này lại từ đầu (các chunk của họ được gửi lại)"
+  players-forget: "Quên đã thấy"
+  players-forget-desc: "Giấu lại những gì người chơi này đã thấy (hang động, phòng)"
+  players-memory: "Nhớ {chunks} chunk ({cells} ô)"
+  players-memory-off: "Bộ nhớ đã thấy đang tắt"
+  players-selected: "Đã chọn"
+  players-click: "Nhấp: chọn"
+  back: "Quay lại"
+switches:
+  protection: "Mọi thứ dưới bề mặt được gửi dưới dạng đá cho đến khi người chơi tới nơi (công tắc chính)"
+  entities: "Mob, vật phẩm và người chơi ở nơi người chơi chưa tới sẽ không được gửi cho họ"
+  stuck-check: "Người chơi bị kẹt trong đá giả sẽ được tiết lộ các khối xung quanh"
+  seen-memory: "Những gì người chơi đã được tiết lộ vẫn được tiết lộ cho họ (cả sau khi vào lại hoặc khởi động lại)"
+switch-names:
+  protection: "Anti-xray"
+  entities: "Ẩn thực thể dưới lòng đất"
+  stuck-check: "Cứu kẹt"
+  seen-memory: "Bộ nhớ đã thấy"
+commands:
+  antixray:
+    description: "Anti-xray: trạng thái, công tắc, thế giới, sửa chữa"
+    aliases: [vantixray]
+    sub:
+      prepare:
+        name: prepare
+        aliases: []
+        description: "Chuẩn bị các thế giới đã chọn quanh điểm hồi sinh"
+      status:
+        name: status
+        aliases: []
+        description: "Anti-xray đang làm gì lúc này"
+      "on":
+        name: "on"
+        aliases: []
+        description: "Bật anti-xray cho mọi người chơi"
+      "off":
+        name: "off"
+        aliases: []
+        description: "Tắt anti-xray"
+      see:
+        name: see
+        aliases: []
+        description: "Tự xem thế giới thật một lúc (on/off), hoặc đổi cho một người chơi"
+        args:
+          player: PLAYER
+          state: on|off|renew
+      reveal-all:
+        name: reveal-all
+        aliases: []
+        description: "Sửa chữa: cho người chơi này xem toàn bộ thế giới thật"
+        args:
+          player: PLAYER
+      reset:
+        name: reset
+        aliases: []
+        description: "Che người chơi này lại từ đầu"
+        args:
+          player: PLAYER
+      forget:
+        name: forget
+        aliases: []
+        description: "Quên những gì người chơi này (hoặc tất cả) đã thấy · /antixray forget all confirm"
+        args:
+          player: PLAYER
+      world:
+        name: world
+        aliases: []
+        description: "Bảo vệ một thế giới hay không"
+        args:
+          world: WORLD
+          state: on|off
+      menu:
+        name: menu
+        aliases: []
+        description: "Mở menu Anti-Xray của bạn"
+      stats:
+        name: stats
+        aliases: []
+        description: "Mọi bộ đếm (cho báo cáo lỗi)"
+
+filter-disconnect: "Hãy kết nối lại một lần. Nếu điều này lặp lại, hãy báo nhân viên rằng bộ lọc kết nối AntiXray đã thất bại."
+live-failure: "Bảo vệ đã tắt ở mọi thế giới sau khi kiểm tra gói tin thất bại. Hãy kiểm tra chẩn đoán trên bảng điều khiển và khởi động lại sau khi khắc phục nguyên nhân."
+paper-on: "bật"
+paper-off: "tắt"
+paper-unknown: "không rõ"
+activation-conflict: "Hãy tắt plugin anti-xray khác hoặc cài đặt anti-xray của Paper trong thế giới được nêu: {names}"
+startup-failure: "Kiểm tra phiên bản máy chủ và Core được hỗ trợ, xem /antixray stats, rồi khởi động lại"
+survey-start: "Khảo sát {world} ({x}, {z}) ±{radius}"
+survey-progress: "Tiến độ khảo sát {world} {done}/{total}"
+unsupported-server: "Dùng Paper, Purpur hoặc Spigot 26.2 trở lên (26.x)"
+folia-server: "Folia: hãy cập nhật Vystorm Core lên 0.88.1 trở lên (khảo sát thế giới chạy trên Folia từ phiên bản đó)"
+format-failure: "Kiểm tra định dạng chunk thất bại. Hãy xem /antixray stats và cập nhật plugin trước khi bật bảo vệ."
+reminder-label: "Khoảng cách nhắc nhở"
+reminder-desc: "Số giây giữa các lần nhắc thêm. Số không chỉ hiện cảnh báo kích hoạt và hết hạn."
+exclude-label: "Thế giới loại trừ"
+exclude-desc: "Các thế giới bỏ qua khi danh sách bao gồm trống."
+selftest-pending: "Đang chờ"
+repair-overrides: "Thế giới thật đang bật cho: {players}"
+compat-protocol: "Bộ lắng nghe ProtocolLib thấy gói tin trước khi che."
+compat-via: "ViaVersion dịch sau khi che. Máy khách cũ chưa được kiểm thử."
+compat-edits: "Core kiểm tra các chỉnh sửa {plugin} không có sự kiện trong kiểm toán khảo sát."
+compat-chunky: "Chunky: dùng /antixray prepare để phủ khảo sát."
